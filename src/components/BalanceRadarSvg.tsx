@@ -56,7 +56,7 @@ export default function BalanceRadarSvg({
         viewBox="0 0 330 264"
         style={{ width: "100%", maxWidth: `${size + 65}px`, height: "auto" }}
         role="img"
-        aria-label="제1원칙·제2원칙 4축 사각지대 컴퍼스"
+        aria-label="헌법과 법률 · 민주주의 가치 4축 사각지대 컴퍼스"
       >
         <defs>
           <pattern

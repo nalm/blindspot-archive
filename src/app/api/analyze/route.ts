@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { CuratedDocument } from "@/types/archive";
 
 const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법과 민주주의 원리에 기반한 중립적 팩트·논리 검증 편집자입니다.
-어느 정파나 진영의 편을 들지 말고, 입력된 뉴스 기사나 시국선언문이 제1원칙(헌법과 법률)과 제2원칙(민주주의가 지향하는 가치) 관점에서 무엇을 말하고 무엇을 놓치고 있는지(논점 이탈, 허수아비 공격, 애매어의 오류, 논점 선취, 동기 추궁, 과잉 일반화, 미끄러운 비탈길, 다수 호소, 흑백논리) 1:1 문단 대조 형식으로 해부하세요.
+어느 정파나 진영의 편을 들지 말고, 입력된 뉴스 기사나 시국선언문이 우열 없는 양대 기준인 「헌법과 법률」과 「민주주의가 지향하는 가치」 관점에서 무엇을 말하고 무엇을 놓치고 있는지(논점 이탈, 허수아비 공격, 애매어의 오류, 논점 선취, 동기 추궁, 과잉 일반화, 미끄러운 비탈길, 다수 호소, 흑백논리) 1:1 문단 대조 형식으로 해부하세요.
 
 6대 핵심 쟁점 코드:
 - I1: 12·3 비상계엄 당시 사법권 수호 조치 부작위 논란
@@ -55,11 +55,11 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법과 민주주의 원리
       "fallacyAnalysis": "포착된 논리적 오류 또는 프레이밍에 대한 중립적 분석",
       "principle1Omission": {
         "missingArticles": ["헌법 제65조", "헌법 제103조"],
-        "explanation": "제1원칙(헌법과 법률) 관점에서 이 문단이 생략한 법조문·법리·사실관계"
+        "explanation": "헌법과 법률 관점에서 이 문단이 생략한 법조문·법리·사실관계"
       },
       "principle2Omission": {
         "missingValues": ["가치 3 · 숙의 민주주의"],
-        "explanation": "제2원칙(민주주의 가치) 관점에서 이 문단이 생략한 가치 긴장"
+        "explanation": "민주주의 가치 관점에서 이 문단이 생략한 가치 긴장"
       },
       "counterViewpoints": [
         {
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
 
     const userPrompt = `${
       body.title ? `제목: ${body.title}\n\n` : ""
-    }아래 뉴스 기사 또는 시국선언문을 제1원칙(헌법과 법률)과 제2원칙(민주주의 가치)으로 1:1 문단 대조 분석해 주세요:\n\n${text.slice(
+    }아래 뉴스 기사 또는 시국선언문을 우열 없는 양대 기준(헌법과 법률 · 민주주의가 지향하는 가치)으로 1:1 문단 대조 분석해 주세요:\n\n${text.slice(
       0,
       8000
     )}`;
@@ -158,7 +158,7 @@ export async function POST(request: NextRequest) {
       title: parsed.title || body.title || "사용자 입력 문서 AI 정밀 분석",
       subtitle:
         parsed.subtitle ||
-        "제1원칙(헌법·법률)과 제2원칙(민주주의 가치) 기준 AI 1:1 문단 대조 결과",
+        "헌법·법률과 민주주의 가치 기준 AI 1:1 문단 대조 결과",
       stance: parsed.stance || "media_framing",
       stanceLabel: parsed.stanceLabel || "AI 정밀 분석",
       author: "사용자 입력 원문",

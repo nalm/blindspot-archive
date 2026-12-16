@@ -2,14 +2,14 @@ import { PrincipleArticle } from "@/types/archive";
 
 export const PRINCIPLES_META = {
   P1_LAW: {
-    code: "제1원칙",
+    code: "기준 축 · 법치",
     title: "헌법과 법률",
     subtitle: "실정법적 구성요건·권한 범위·사실관계 입증",
     description:
       "탄핵소추의 적법성, 직무집행 중 헌법·법률의 '중대한 위배' 여부, 법관의 재판상 독립 범위, 개별 법령 및 대법원 내규의 적용 기준을 점검합니다.",
   },
   P2_DEMOCRACY: {
-    code: "제2원칙",
+    code: "기준 축 · 민주",
     title: "민주주의가 지향하는 가치",
     subtitle: "권력분립·상호 견제·숙의 정당성·사법 신뢰",
     description:

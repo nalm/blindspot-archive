@@ -139,7 +139,7 @@ export default function LogicFlowDiagram({
                 <button
                   type="button"
                   onClick={() => setSelectedStepId(step.id)}
-                  className={`flex min-h-[118px] cursor-pointer flex-col justify-between rounded-sm border p-3 text-left transition-all ${
+                  className={`flex min-h-[126px] flex-1 cursor-pointer flex-col justify-between rounded-sm border p-3 text-left transition-all ${
                     isFractured
                       ? isSelected
                         ? "border-2 border-[#9b3d26] bg-[#fbf0ec] shadow-sm"

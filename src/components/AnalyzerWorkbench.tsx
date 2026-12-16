@@ -277,7 +277,7 @@ export default function AnalyzerWorkbench() {
                       4-Axis Blindspot Compass
                     </p>
                     <h3 className="font-editorial mt-0.5 text-base font-bold text-[#1a1917]">
-                      제1·제2원칙 사각지대 지도
+                      헌법 · 민주주의 사각지대 지도
                     </h3>
                   </div>
                 </div>
@@ -346,8 +346,8 @@ export default function AnalyzerWorkbench() {
                         </span>
                         <span className="rounded-sm border border-[#d6c2ba] bg-[#fdfbf7] px-1.5 py-0.5 font-mono text-[10px] text-[#7a3724]">
                           {item.principle === "P1_LAW"
-                            ? "제1원칙 · 헌법/법률"
-                            : "제2원칙 · 민주주의 가치"}
+                            ? "기준 축 · 헌법/법률"
+                            : "기준 축 · 민주주의 가치"}
                         </span>
                       </div>
                       <p className="mt-1.5 leading-relaxed text-[#4f2e25]">

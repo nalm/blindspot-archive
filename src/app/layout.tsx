@@ -24,7 +24,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "사각지대 검증실 | 조희대 대법원장 탄핵 논리·누락 아카이브",
   description:
-    "제1원칙(헌법과 법률)과 제2원칙(민주주의 가치)을 기준으로 뉴스와 시국선언문이 놓치고 있는 사실관계·법조문·논리적 오류를 1:1로 대조하는 팩트·논리 검증실.",
+    "우열 없는 양대 기준(헌법과 법률 · 민주주의 가치)으로 뉴스와 시국선언문이 놓치고 있는 사실관계·법조문·논리적 오류를 시각화하는 팩트·논리 검증실.",
 };
 
 export default function RootLayout({
@@ -47,8 +47,8 @@ export default function RootLayout({
                 사각지대 검증실 · Blindspot Archive
               </p>
               <p className="mt-1">
-                특정 진영의 결론을 강요하지 않고, 제1원칙(헌법·법률)과
-                제2원칙(민주주의 가치)에 비추어 모든 주장의 빈틈을 대칭적으로
+                특정 진영의 결론을 강요하지 않고, 우열 없는 양대 기준(헌법과
+                법률 · 민주주의 가치)에 비추어 모든 주장의 빈틈을 대칭적으로
                 드러냅니다.
               </p>
             </div>

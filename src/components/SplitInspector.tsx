@@ -225,7 +225,7 @@ export default function SplitInspector({
           <div className="col-span-7 flex items-center gap-2">
             <Scale className="h-4 w-4" />
             <span>
-              1:1 대조 검증 (논리 오류 · 제1원칙 헌법/법률 누락 · 제2원칙 가치
+              1:1 대조 검증 (논리 오류 · 헌법/법률 누락 · 민주주의 가치
               누락 · 핵심 반론)
             </span>
           </div>
@@ -361,7 +361,7 @@ export default function SplitInspector({
                   <div className="rounded-sm border border-[#c7d4e0] bg-[#f4f7fa] p-3.5">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[#243b53]">
                       <Scale className="h-3.5 w-3.5 shrink-0" />
-                      <span>제1원칙(헌법·법률)에서 빠진 것</span>
+                      <span>헌법 · 법률 관점에서 빠진 것</span>
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1">
                       {para.principle1Omission.missingArticles.map((art) => (
@@ -381,7 +381,7 @@ export default function SplitInspector({
                   <div className="rounded-sm border border-[#c1d6ca] bg-[#f3f8f5] p-3.5">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[#264b3c]">
                       <Landmark className="h-3.5 w-3.5 shrink-0" />
-                      <span>제2원칙(민주주의 가치)에서 빠진 것</span>
+                      <span>민주주의 가치 관점에서 빠진 것</span>
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1">
                       {para.principle2Omission.missingValues.map((val) => (

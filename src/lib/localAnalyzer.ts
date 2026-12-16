@@ -163,7 +163,7 @@ export function analyzeTextLocally(rawText: string): LocalAnalysisResult {
       title: "숙의 민주주의 및 절차적 정당성(보고 하루 만의 표결) 검토 누락",
       principle: "P2_DEMOCRACY",
       reason:
-        "민주적 통제와 책임은 강조했으나, 헌정사 최초 대법원장 탄핵 과정에서 충분한 사실 조사와 공론화가 선행되었는지(제2원칙의 숙의 축)는 짚지 않았습니다.",
+        "민주적 통제와 책임은 강조했으나, 헌정사 최초 대법원장 탄핵 과정에서 충분한 사실 조사와 공론화가 선행되었는지(민주주의의 숙의 축)는 짚지 않았습니다.",
       suggestedReadingDocId: "doc-minbyun-pspd",
     });
   }
@@ -270,7 +270,7 @@ export function analyzeTextLocally(rawText: string): LocalAnalysisResult {
       headline:
         missingChecklist.length > 0
           ? missingChecklist[0].title
-          : "제1·제2원칙 양측 축 동시 언급",
+          : "헌법·민주주의 양대 기준 동시 언급",
       detail:
         missingChecklist.length > 0
           ? `한쪽 헌법·민주주의 축에 집중하면서 맞은편 검증 관문을 건너뛰었습니다.`
@@ -289,7 +289,7 @@ export function analyzeTextLocally(rawText: string): LocalAnalysisResult {
       id: "local-f4",
       stageLabel: "4. 귀결 방향",
       headline: stanceDirection,
-      detail: `제1원칙(책임 ${p1ImpeachmentCount} vs 독립 ${p1IndependenceCount}) · 제2원칙(통제 ${p2ControlCount} vs 숙의 ${p2DeliberationCount}) 비중으로 귀결됩니다.`,
+      detail: `헌법·법률(책임 ${p1ImpeachmentCount} vs 독립 ${p1IndependenceCount}) · 민주주의 가치(통제 ${p2ControlCount} vs 숙의 ${p2DeliberationCount}) 비중으로 귀결됩니다.`,
       status: "solid",
     },
   ];

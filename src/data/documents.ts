@@ -16,7 +16,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
     coveredIssues: ["I1", "I2", "I3", "I4", "I5", "I6"],
     omittedIssues: [],
     overallBlindspotNote:
-      "6대 쟁점을 모두 망라했으나, 도덕적·정치적 책무(제2원칙)와 실정법상 명시적 작위의무(제1원칙)의 경계를 모호하게 처리했고, 소추안 보고 하루 만의 표결 강행에 따른 '숙의 민주주의 결여' 문제를 스스로 다루지 않았습니다.",
+      "6대 쟁점을 모두 망라했으나, 도덕적·정치적 책무(민주주의 가치)와 실정법상 명시적 작위의무(헌법·법률)의 경계를 모호하게 처리했고, 소추안 보고 하루 만의 표결 강행에 따른 '숙의 민주주의 결여' 문제를 스스로 다루지 않았습니다.",
     recommendedCounterDocId: "doc-chief-justice-rebuttal",
     focusProfile: {
       p1Impeachment: 95,
@@ -49,7 +49,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         headline: "징계 불가 → 국회 과반 탄핵 의결 불가피",
         detail: "소추안 보고 하루 만에 별도 사실조사 없이 본회의 가결(169표).",
         status: "fractured",
-        fractureLabel: "⚡ 숙의 절차 생략 (제2원칙 공백)",
+        fractureLabel: "⚡ 숙의 절차 생략 (민주주의 공백)",
         droppedUnderBridge: "충분한 사실조사·청문·공론화 생략 및 직무정지 사법 공백 비용 미검토",
         linkedParagraphId: "p3",
       },
@@ -73,7 +73,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         addressedIssues: ["I1"],
         fallacyIds: ["equivocation", "begging_question"],
         fallacyAnalysis:
-          "‘사법부 수장으로서 대외적으로 규탄했어야 한다’는 규범적·도덕적 당위(제2원칙)를 실정법에 명시된 법적 작위의무 위반(제1원칙)과 동일시하는 애매어의 오류가 나타납니다. 또한 헌재가 판단해야 할 ‘중대한 위반’을 전제로 단정합니다.",
+          "‘사법부 수장으로서 대외적으로 규탄했어야 한다’는 규범적·도덕적 당위(민주주의 가치)를 실정법에 명시된 법적 작위의무 위반(헌법·법률)과 동일시하는 애매어의 오류가 나타납니다. 또한 헌재가 판단해야 할 ‘중대한 위반’을 전제로 단정합니다.",
         principle1Omission: {
           missingArticles: ["헌법 제65조 (중대성 요건)", "부작위 성립의 명시적 법적 근거"],
           explanation:
@@ -176,7 +176,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
     coveredIssues: ["I1", "I2", "I4"],
     omittedIssues: ["I3", "I5", "I6"],
     overallBlindspotNote:
-      "사법부에 대한 역사적 불신과 정치적 개혁 열망(제2원칙의 일면)을 강하게 호소하지만, 헌법 제65조가 요구하는 조희대 개인의 구체적·개별적 법 위반 입증(제1원칙)으로 연결되는 법리적 가교가 비어 있습니다.",
+      "사법부에 대한 역사적 불신과 정치적 개혁 열망(민주주의 가치의 일면)을 강하게 호소하지만, 헌법 제65조가 요구하는 조희대 개인의 구체적·개별적 법 위반 입증(헌법·법률)으로 연결되는 법리적 가교가 비어 있습니다.",
     recommendedCounterDocId: "doc-law-profs-lawyers",
     focusProfile: {
       p1Impeachment: 40,
@@ -201,7 +201,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         headline: "12·3 계엄 침묵과 주요 판결 = 국민 상식 배반",
         detail: "정치적·역사적 평가를 탄핵 사유 입증의 핵심 근거로 사용.",
         status: "fractured",
-        fractureLabel: "⚡ 제1원칙(구체 법리) 공백",
+        fractureLabel: "⚡ 실정법·구체 법리 공백",
         droppedUnderBridge: "I3(제청)·I5(증언)·I6(예산) 검증 누락 및 헌법 제103조 경계 생략",
         linkedParagraphId: "p1",
       },
@@ -302,7 +302,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
     coveredIssues: ["I1", "I2", "I3", "I4", "I5", "I6"],
     omittedIssues: [],
     overallBlindspotNote:
-      "6대 사유 각각에 대한 법리적 방어(제1원칙)는 촘촘히 전개했으나, 형식적 재량·내규 준수만으로 해소되지 않는 '국민적 사법 신뢰 훼손과 민주적 설명 책임'(제2원칙)을 사실상 외면했습니다.",
+      "6대 사유 각각에 대한 법리적 방어(헌법·법률)는 촘촘히 전개했으나, 형식적 재량·내규 준수만으로 해소되지 않는 '국민적 사법 신뢰 훼손과 민주적 설명 책임'(민주주의 가치)을 사실상 외면했습니다.",
     recommendedCounterDocId: "doc-minbyun-pspd",
     focusProfile: {
       p1Impeachment: 20,
@@ -326,7 +326,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         detail: "9일 파기환송의 형평성 의문을 정치적 동기로 일괄 환원.",
         status: "fractured",
         fractureLabel: "⚡ 동기 추궁 · 외관상 공정성 누락",
-        droppedUnderBridge: "유독 선거 직전 사건에 예외를 발동한 이유와 국민적 신뢰 훼손 책임(제2원칙) 생략",
+        droppedUnderBridge: "유독 선거 직전 사건에 예외를 발동한 이유와 국민적 신뢰 훼손 책임(민주주의 가치) 생략",
         linkedParagraphId: "p2",
       },
       {
@@ -359,7 +359,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         addressedIssues: ["I1"],
         fallacyIds: ["equivocation"],
         fallacyAnalysis:
-          "실정법상 명시 조문이 없다는 제1원칙 방어는 법리적으로 유력하나, 헌정 위기 시 사법부 수장이 국민에게 헌법 수호 의지를 공표해야 할 공적 책무와 내부 지시의 실질적 전파 여부(각급 법원 지침 부재)에 대한 의문을 ‘추상적 의무’로 일축합니다.",
+          "실정법상 명시 조문이 없다는 법리 방어는 유력하나, 헌정 위기 시 사법부 수장이 국민에게 헌법 수호 의지를 공표해야 할 공적 책무와 내부 지시의 실질적 전파 여부(각급 법원 지침 부재)에 대한 의문을 ‘추상적 의무’로 일축합니다.",
         principle1Omission: {
           missingArticles: ["헌법 수호 의무 (헌법 전문·제66조·제101조 체계 해석)"],
           explanation:
@@ -491,7 +491,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         headline: "사법부 신뢰 위기 원인에 대한 내부 성찰 부재",
         detail: "외부 정치권의 개입 중지만 요구하고 사법부 책임은 미언급.",
         status: "detour",
-        fractureLabel: "↪ 사법 신뢰 책임(제2원칙) 우회",
+        fractureLabel: "↪ 사법 신뢰 책임(민주주의) 우회",
         droppedUnderBridge: "민변·참여연대가 지적한 ‘자초한 불신’에 대한 설명 책임 생략",
         linkedParagraphId: "p1",
       },
@@ -582,7 +582,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
     coveredIssues: ["I2", "I4"],
     omittedIssues: ["I1", "I3", "I5", "I6"],
     overallBlindspotNote:
-      "헌법 제103조의 제도적 취지(제1원칙·제2원칙의 사법 독립 축)를 설득력 있게 제시하지만, 재판 외 4개 소추 사유 검증을 건너뛰고 헌재의 기각·통제 기능보다 최악의 위축 효과(미끄러운 비탈길)에 무게를 실었습니다.",
+      "헌법 제103조의 제도적 취지(헌법·민주주의의 사법 독립 축)를 설득력 있게 제시하지만, 재판 외 4개 소추 사유 검증을 건너뛰고 헌재의 기각·통제 기능보다 최악의 위축 효과(미끄러운 비탈길)에 무게를 실었습니다.",
     recommendedCounterDocId: "doc-assembly-impeachment",
     focusProfile: {
       p1Impeachment: 18,
@@ -669,7 +669,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         addressedIssues: ["I2"],
         fallacyIds: ["straw_man"],
         fallacyAnalysis:
-          "헌법재판소의 법리 중심 심리를 촉구한 결론은 제1원칙에 충실하지만, 소추안에 포함된 대법관 제청 지연·국회 증언 거부·예산 의혹 등 비(非)재판 사유를 함께 검증해야 한다는 균형점을 생략했습니다.",
+          "헌법재판소의 법리 중심 심리를 촉구한 결론은 헌법·법률 기준에 충실하지만, 소추안에 포함된 대법관 제청 지연·국회 증언 거부·예산 의혹 등 비(非)재판 사유를 함께 검증해야 한다는 균형점을 생략했습니다.",
         principle1Omission: {
           missingArticles: ["헌법 제104조", "국회증언감정법·예산법령"],
           explanation:
@@ -706,7 +706,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
     coveredIssues: ["I2"],
     omittedIssues: ["I1", "I3", "I4", "I5", "I6"],
     overallBlindspotNote:
-      "제2원칙 중 '숙의 민주주의와 다수결의 한계'를 날카롭게 지적했으나, 정작 탄핵 대상자인 조희대 대법원장 측에 제기된 6대 의혹의 구체적 사실관계와 제1원칙(헌법·법률 위반 여부) 검증 자체는 거의 다루지 않았습니다.",
+      "민주주의 가치 중 '숙의 민주주의와 다수결의 한계'를 날카롭게 지적했으나, 정작 탄핵 대상자인 조희대 대법원장 측에 제기된 6대 의혹의 구체적 사실관계와 헌법·법률 위반 여부 검증 자체는 거의 다루지 않았습니다.",
     recommendedCounterDocId: "doc-assembly-impeachment",
     focusProfile: {
       p1Impeachment: 10,
@@ -763,7 +763,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         addressedIssues: ["I2"],
         fallacyIds: [],
         fallacyAnalysis:
-          "이 문단 자체는 논리적 오류라기보다 제2원칙(숙의 민주주의)의 핵심을 정확히 짚은 타당한 비판입니다. 다만 이 정당한 절차 비판이 곧바로 ‘조희대 대법원장은 무결하다’는 실체적 결론으로 자동 연결되지는 않는다는 점을 구분해야 합니다.",
+          "이 문단 자체는 논리적 오류라기보다 숙의 민주주의 가치의 핵심을 정확히 짚은 타당한 비판입니다. 다만 이 정당한 절차 비판이 곧바로 ‘조희대 대법원장은 무결하다’는 실체적 결론으로 자동 연결되지는 않는다는 점을 구분해야 합니다.",
         principle1Omission: {
           missingArticles: ["헌법 제65조 (실체적 소추 사유 검증)"],
           explanation:
@@ -830,7 +830,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
     coveredIssues: ["I1", "I2", "I3", "I4"],
     omittedIssues: ["I5", "I6"],
     overallBlindspotNote:
-      "찬반 양측의 맹점을 동시에 짚어 가장 균형 잡힌 제2원칙(사법 신뢰 + 숙의 + 구조 개혁) 시각을 보여주지만, ‘자진 사퇴를 당사자가 거부할 때 탄핵 외에 어떤 실효적 법적 강제 수단이 있는가’라는 제1원칙의 현실적 딜레마에는 명확한 해법을 내놓지 못했습니다.",
+      "찬반 양측의 맹점을 동시에 짚어 가장 균형 잡힌 민주주의 가치(사법 신뢰 + 숙의 + 구조 개혁) 시각을 보여주지만, ‘자진 사퇴를 당사자가 거부할 때 탄핵 외에 어떤 실효적 법적 강제 수단이 있는가’라는 실정법상 현실 딜레마에는 명확한 해법을 내놓지 못했습니다.",
     recommendedCounterDocId: "doc-assembly-impeachment",
     focusProfile: {
       p1Impeachment: 55,
@@ -861,7 +861,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         headline: "자진 사퇴 거부 시 탄핵 외 법적 강제 수단 공백",
         detail: "‘탄핵 대신 사퇴·구조 개혁’을 제시하나 즉각적 책임 추궁 경로가 비어 있음.",
         status: "fractured",
-        fractureLabel: "⚡ 제1원칙 현실 집행 공백",
+        fractureLabel: "⚡ 실정법 현실 집행 공백",
         droppedUnderBridge: "대법원장 징계 불가 구조 + 국회 증언 거부(I5)·예산(I6) 실정법 쟁점 미분해",
         linkedParagraphId: "p2",
       },
@@ -885,7 +885,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         addressedIssues: ["I1", "I2", "I3", "I4"],
         fallacyIds: [],
         fallacyAnalysis:
-          "반대 진영이 회피하는 조 대법원장의 공적 책임과 신뢰 훼손(제2원칙)을 정면으로 지적합니다. 다만 국회 불출석(I5)과 예산 집행(I6) 등 순수 실정법 위반 쟁점은 비중 있게 다루지 않았습니다.",
+          "반대 진영이 회피하는 조 대법원장의 공적 책임과 사법 신뢰 훼손을 정면으로 지적합니다. 다만 국회 불출석(I5)과 예산 집행(I6) 등 순수 실정법 위반 쟁점은 비중 있게 다루지 않았습니다.",
         principle1Omission: {
           missingArticles: ["국회증언감정법·예산법령 (I5·I6)", "헌법 제65조 파면 요건 구분"],
           explanation:
@@ -919,7 +919,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         principle1Omission: {
           missingArticles: ["헌법 제65조 외 대법원장 통제 수단 부재"],
           explanation:
-            "현행 헌법·법원조직법상 대법원장이 자진 사퇴를 거부하면 징계 절차로도 해임할 수 없어, 결국 탄핵소추 외에 즉각적 법적 책임을 물을 제1원칙상 수단이 존재하지 않는다는 딜레마가 생략되었습니다.",
+            "현행 헌법·법원조직법상 대법원장이 자진 사퇴를 거부하면 징계 절차로도 해임할 수 없어, 결국 탄핵소추 외에 즉각적 법적 책임을 물을 실정법상 수단이 존재하지 않는다는 딜레마가 생략되었습니다.",
         },
         principle2Omission: {
           missingValues: ["가치 1 · 실효적 책임 추궁의 시급성"],
@@ -968,7 +968,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         detail: "법리 검증 대신 표결 수와 시국선언 참여 숫자 대결을 전면에 배치.",
         status: "detour",
         fractureLabel: "↪ 다수에 호소 (경마식 세 대결)",
-        droppedUnderBridge: "헌재 탄핵심판은 여론 숫자가 아닌 헌법·법률 위반 사실로 결정된다는 제1원칙 실종",
+        droppedUnderBridge: "헌재 탄핵심판은 여론 숫자가 아닌 헌법·법률 위반 사실로 결정된다는 법치 기준 실종",
         linkedParagraphId: "p1",
       },
       {
@@ -1007,7 +1007,7 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
         principle1Omission: {
           missingArticles: ["헌법 제65조", "헌법 제103조", "헌법 제104조", "국회증언감정법"],
           explanation:
-            "헌법재판소 탄핵심판은 여론조사나 서명 숫자가 아니라 오직 헌법·법률 위반 사실과 그 중대성으로 결정된다는 제1원칙의 핵심 기준이 기사에서 실종되었습니다.",
+            "헌법재판소 탄핵심판은 여론조사나 서명 숫자가 아니라 오직 헌법·법률 위반 사실과 그 중대성으로 결정된다는 법치의 핵심 기준이 기사에서 실종되었습니다.",
         },
         principle2Omission: {
           missingValues: ["가치 3 · 숙의 민주주의 (질적 논증의 공론장)"],

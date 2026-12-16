@@ -80,7 +80,7 @@ export default function HomeConstellation({
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
         <div className="rounded-sm border border-[#e3dccd] bg-[#faf8f3] p-4 lg:col-span-5">
           <div className="mb-1 text-center font-mono text-[10px] uppercase tracking-wider text-[#6e675c]">
-            제1원칙 × 제2원칙 논거 비중 컴퍼스 (빗금 = 사각지대)
+            헌법과 법률 × 민주주의 가치 4축 컴퍼스 (빗금 = 사각지대)
           </div>
           <BalanceRadarSvg
             primary={primaryDoc.focusProfile}
