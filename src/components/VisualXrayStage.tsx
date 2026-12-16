@@ -80,6 +80,7 @@ export default function VisualXrayStage() {
 
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
+  const [showKeyOverride, setShowKeyOverride] = useState(false);
   const [customApiKey, setCustomApiKey] = useState("");
   const [selectedModel, setSelectedModel] = useState<string>(
     "gemini-3.1-pro-preview"
@@ -1082,19 +1083,6 @@ export default function VisualXrayStage() {
                       ))}
                     </select>
                   </div>
-                  <div>
-                    <label className="flex items-center gap-1 text-xs font-semibold text-[#243b53]">
-                      <KeyRound className="h-3.5 w-3.5" />
-                      <span>임시 Gemini API 키 (서버 설정 시 비워둠)</span>
-                    </label>
-                    <input
-                      type="password"
-                      value={customApiKey}
-                      onChange={(e) => setCustomApiKey(e.target.value)}
-                      placeholder="AIza..."
-                      className="mt-1 w-full rounded-sm border border-[#bfd0df] bg-[#fdfbf7] px-3 py-2 font-mono text-base text-[#1a1917]"
-                    />
-                  </div>
                   <button
                     type="button"
                     onClick={runOptionalGeminiAi}
@@ -1112,6 +1100,29 @@ export default function VisualXrayStage() {
                         : "선택한 모델로 문단 정밀 해부"}
                     </span>
                   </button>
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setShowKeyOverride((prev) => !prev)}
+                      className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#4b6075] hover:text-[#1a2b3c] hover:underline"
+                    >
+                      <KeyRound className="h-3.5 w-3.5" />
+                      <span>
+                        {showKeyOverride
+                          ? "개인 API 키 입력 닫기"
+                          : "개인 Gemini API 키로 직접 실행 (선택)"}
+                      </span>
+                    </button>
+                    {showKeyOverride && (
+                      <input
+                        type="password"
+                        value={customApiKey}
+                        onChange={(e) => setCustomApiKey(e.target.value)}
+                        placeholder="AIza..."
+                        className="mt-1.5 w-full rounded-sm border border-[#bfd0df] bg-[#fdfbf7] px-3 py-2 font-mono text-base text-[#1a1917]"
+                      />
+                    )}
+                  </div>
                   {aiError && (
                     <div className="flex items-start gap-1.5 rounded-sm border border-[#e3b7a8] bg-[#fbf0ec] p-3 text-xs text-[#8d311b]">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
