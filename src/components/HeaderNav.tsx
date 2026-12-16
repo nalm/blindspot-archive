@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { BookOpen, Scale, ScanEye } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "/", label: "URL · 글 점검", icon: ScanEye },
-  { href: "/archive", label: "아카이브 (8)", icon: BookOpen },
-  { href: "/reference", label: "헌법 · 쟁점 사전", icon: Scale },
+  { href: "/", label: "URL · 글 점검", mobileLabel: "URL 점검", icon: ScanEye },
+  { href: "/archive", label: "아카이브 (8)", mobileLabel: "아카이브", icon: BookOpen },
+  { href: "/reference", label: "헌법 · 쟁점 사전", mobileLabel: "헌법 사전", icon: Scale },
 ];
 
 export default function HeaderNav() {
@@ -41,14 +41,15 @@ export default function HeaderNav() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-sm border px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3.5 sm:py-2 sm:text-sm ${
+                  className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border px-2 py-2 text-xs font-semibold transition-colors sm:px-3.5 sm:py-2 sm:text-sm ${
                     isActive
                       ? "border-[#1a1917] bg-[#1a1917] text-[#fdfbf7]"
                       : "border-[#d8d0bf] bg-[#fdfbf7] text-[#3d3932] hover:border-[#8e8575] hover:bg-[#efeae0]"
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span className="truncate">{item.label}</span>
+                  <Icon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                  <span className="sm:hidden">{item.mobileLabel}</span>
+                  <span className="hidden sm:inline">{item.label}</span>
                 </Link>
               );
             })}
