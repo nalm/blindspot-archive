@@ -51,19 +51,19 @@ export default function ReferencePage() {
                 <div className="font-mono text-xs font-semibold text-[#243b53]">
                   {art.code}
                 </div>
-                <h3 className="mt-1 text-sm font-bold text-[#1a1917]">
+                <h3 className="mt-1 text-base font-bold text-[#1a1917]">
                   {art.title}
                 </h3>
                 {art.fullText ? (
-                  <blockquote className="font-editorial mt-2 border-l-2 border-[#243b53] bg-[#f4f7fa] p-2.5 text-xs leading-relaxed text-[#253647]">
+                  <blockquote className="font-editorial mt-2 border-l-2 border-[#243b53] bg-[#f4f7fa] p-3 text-sm leading-relaxed text-[#253647]">
                     {art.fullText}
                   </blockquote>
                 ) : (
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#443f37]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#443f37]">
                     {art.summary}
                   </p>
                 )}
-                <p className="mt-2.5 text-xs leading-relaxed text-[#524c42]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#524c42]">
                   <strong className="text-[#1a1917]">핵심 해석 긴장:</strong>{" "}
                   {art.tensionNote}
                 </p>
@@ -94,13 +94,13 @@ export default function ReferencePage() {
                 <div className="font-mono text-xs font-semibold text-[#264b3c]">
                   {art.code}
                 </div>
-                <h3 className="mt-1 text-sm font-bold text-[#1a1917]">
+                <h3 className="mt-1 text-base font-bold text-[#1a1917]">
                   {art.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#374a41]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#374a41]">
                   {art.summary}
                 </p>
-                <p className="mt-2.5 rounded-sm bg-[#f2f7f4] p-2.5 text-xs leading-relaxed text-[#254236]">
+                <p className="mt-2.5 rounded-sm bg-[#f2f7f4] p-3 text-sm leading-relaxed text-[#254236]">
                   <strong>가치 간 충돌 지점:</strong> {art.tensionNote}
                 </p>
               </article>
@@ -146,31 +146,31 @@ export default function ReferencePage() {
               </div>
 
               <div className="mt-3.5 grid grid-cols-1 gap-3 md:grid-cols-3">
-                <div className="rounded-sm border border-[#c7d4e0] bg-[#f6f9fc] p-3.5 text-xs">
+                <div className="rounded-sm border border-[#c7d4e0] bg-[#f6f9fc] p-4 text-sm">
                   <div className="font-bold text-[#243b53]">
                     소추·찬성 측 논리
                   </div>
                   <p className="mt-1.5 leading-relaxed text-[#2d3b49]">
                     {issue.proClaim}
                   </p>
-                  <p className="mt-2 font-mono text-[10px] text-[#647485]">
+                  <p className="mt-2 font-mono text-xs text-[#647485]">
                     출처: {issue.proSource}
                   </p>
                 </div>
 
-                <div className="rounded-sm border border-[#e3d2b1] bg-[#fcf9f2] p-3.5 text-xs">
+                <div className="rounded-sm border border-[#e3d2b1] bg-[#fcf9f2] p-4 text-sm">
                   <div className="font-bold text-[#8a5a14]">
                     피청구인·반대 측 반박
                   </div>
                   <p className="mt-1.5 leading-relaxed text-[#4b3e29]">
                     {issue.antiRebuttal}
                   </p>
-                  <p className="mt-2 font-mono text-[10px] text-[#7c6a4d]">
+                  <p className="mt-2 font-mono text-xs text-[#7c6a4d]">
                     출처: {issue.antiSource}
                   </p>
                 </div>
 
-                <div className="rounded-sm border border-[#c1d6ca] bg-[#f2f7f4] p-3.5 text-xs">
+                <div className="rounded-sm border border-[#c1d6ca] bg-[#f2f7f4] p-4 text-sm">
                   <div className="font-bold text-[#264b3c]">
                     헌법재판소 심판 핵심 쟁점
                   </div>
@@ -207,16 +207,16 @@ export default function ReferencePage() {
               key={f.id}
               className="rounded-sm border border-[#dec8bf] bg-[#fdfbf7] p-4"
             >
-              <div className="font-mono text-[10px] uppercase tracking-wider text-[#9b3d26]">
+              <div className="font-mono text-xs uppercase tracking-wider text-[#9b3d26]">
                 {f.englishName}
               </div>
-              <h3 className="mt-0.5 text-sm font-bold text-[#1a1917]">
+              <h3 className="mt-1 text-base font-bold text-[#1a1917]">
                 {f.name}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#454038]">
+              <p className="mt-2 text-sm leading-relaxed text-[#454038]">
                 {f.definition}
               </p>
-              <div className="mt-3 rounded-sm bg-[#fbf3ef] p-2.5 text-[11px] leading-relaxed text-[#523229]">
+              <div className="mt-3 rounded-sm bg-[#fbf3ef] p-3 text-xs leading-relaxed text-[#523229] sm:text-sm">
                 <strong>이번 사안에서의 예시:</strong> {f.howItAppearsHere}
               </div>
             </article>

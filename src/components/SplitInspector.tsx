@@ -346,70 +346,70 @@ export default function SplitInspector({
               {/* RIGHT COLUMN: 1:1 Counter-Inspection Panel */}
               <div className="space-y-3.5 p-5 lg:col-span-7">
                 {/* 1. Logical Fallacy / Framing Diagnosis */}
-                <div className="rounded-sm border border-[#e6cbc1] bg-[#fbf4f1] p-3.5">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#9b3d26]">
-                    <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                <div className="rounded-sm border border-[#e6cbc1] bg-[#fbf4f1] p-4">
+                  <div className="flex items-center gap-1.5 text-sm font-bold text-[#9b3d26]">
+                    <AlertTriangle className="h-4 w-4 shrink-0" />
                     <span>논리 구조 · 오류 진단</span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#3e2822]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#3e2822]">
                     {para.fallacyAnalysis}
                   </p>
                 </div>
 
                 {/* 2. Principle 1 & Principle 2 Omissions Side-by-Side */}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-sm border border-[#c7d4e0] bg-[#f4f7fa] p-3.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#243b53]">
-                      <Scale className="h-3.5 w-3.5 shrink-0" />
+                  <div className="rounded-sm border border-[#c7d4e0] bg-[#f4f7fa] p-4">
+                    <div className="flex items-center gap-1.5 text-sm font-bold text-[#243b53]">
+                      <Scale className="h-4 w-4 shrink-0" />
                       <span>헌법 · 법률 관점에서 빠진 것</span>
                     </div>
-                    <div className="mt-2 flex flex-wrap gap-1">
+                    <div className="mt-2 flex flex-wrap gap-1.5">
                       {para.principle1Omission.missingArticles.map((art) => (
                         <span
                           key={art}
-                          className="rounded-sm border border-[#bfd0df] bg-[#e6eef6] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#1e354d]"
+                          className="rounded-sm border border-[#bfd0df] bg-[#e6eef6] px-2 py-0.5 font-mono text-xs font-medium text-[#1e354d]"
                         >
                           {art}
                         </span>
                       ))}
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#2b3f52]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#2b3f52]">
                       {para.principle1Omission.explanation}
                     </p>
                   </div>
 
-                  <div className="rounded-sm border border-[#c1d6ca] bg-[#f3f8f5] p-3.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#264b3c]">
-                      <Landmark className="h-3.5 w-3.5 shrink-0" />
+                  <div className="rounded-sm border border-[#c1d6ca] bg-[#f3f8f5] p-4">
+                    <div className="flex items-center gap-1.5 text-sm font-bold text-[#264b3c]">
+                      <Landmark className="h-4 w-4 shrink-0" />
                       <span>민주주의 가치 관점에서 빠진 것</span>
                     </div>
-                    <div className="mt-2 flex flex-wrap gap-1">
+                    <div className="mt-2 flex flex-wrap gap-1.5">
                       {para.principle2Omission.missingValues.map((val) => (
                         <span
                           key={val}
-                          className="rounded-sm border border-[#b5cfc0] bg-[#e4f0e9] px-1.5 py-0.5 text-[10px] font-medium text-[#1e3f32]"
+                          className="rounded-sm border border-[#b5cfc0] bg-[#e4f0e9] px-2 py-0.5 text-xs font-medium text-[#1e3f32]"
                         >
                           {val}
                         </span>
                       ))}
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#254236]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#254236]">
                       {para.principle2Omission.explanation}
                     </p>
                   </div>
                 </div>
 
                 {/* 3. Counter Viewpoints */}
-                <div className="rounded-sm border border-[#ddd5c5] bg-[#f8f5ee] p-3.5">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#2f2c27]">
-                    <MessageSquareQuote className="h-3.5 w-3.5 shrink-0" />
+                <div className="rounded-sm border border-[#ddd5c5] bg-[#f8f5ee] p-4">
+                  <div className="flex items-center gap-1.5 text-sm font-bold text-[#2f2c27]">
+                    <MessageSquareQuote className="h-4 w-4 shrink-0" />
                     <span>이 문장이 생략한 상대 측 · 제3입장의 핵심 반론</span>
                   </div>
-                  <div className="mt-2 space-y-2">
+                  <div className="mt-2.5 space-y-2.5">
                     {para.counterViewpoints.map((cv, i) => (
                       <div
                         key={i}
-                        className="flex flex-col gap-1 border-l-2 border-[#948a78] pl-3 text-xs"
+                        className="flex flex-col gap-1 border-l-2 border-[#948a78] pl-3.5 text-sm"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="font-semibold text-[#1a1917]">
@@ -418,10 +418,10 @@ export default function SplitInspector({
                           {cv.linkedDocId && !isCustomAi && (
                             <Link
                               href={`/doc/${cv.linkedDocId}`}
-                              className="inline-flex items-center gap-1 text-[11px] font-medium text-[#243b53] hover:underline"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#243b53] hover:underline"
                             >
                               <span>해당 문서 보기</span>
-                              <ExternalLink className="h-3 w-3" />
+                              <ExternalLink className="h-3.5 w-3.5" />
                             </Link>
                           )}
                         </div>

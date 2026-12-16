@@ -235,10 +235,10 @@ export default function VisualXrayStage() {
   // =========================================================================
   if (!inspection) {
     return (
-      <div className="mx-auto max-w-5xl space-y-10 px-4 py-10 sm:px-6 lg:py-14">
+      <div className="mx-auto max-w-5xl space-y-9 px-4 py-8 sm:px-6 sm:py-12">
         {/* Hero + Unified Input */}
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="font-editorial text-3xl font-bold leading-snug tracking-tight text-[#1a1917] sm:text-4xl">
+          <h1 className="font-editorial text-2xl font-bold leading-snug tracking-tight text-[#1a1917] sm:text-4xl">
             기사나 시국선언문 URL을 넣으면
             <br />
             <span className="border-b-2 border-[#9b3d26] pb-0.5">
@@ -248,21 +248,21 @@ export default function VisualXrayStage() {
           </h1>
 
           {/* Input Box */}
-          <div className="mt-7 rounded-sm border-2 border-[#252320] bg-[#fdfbf7] p-4 text-left shadow-sm sm:p-5">
-            <div className="mb-3 flex items-center gap-2 border-b border-[#e5dfd2] pb-2.5 text-xs">
+          <div className="mt-6 rounded-sm border-2 border-[#252320] bg-[#fdfbf7] p-4 text-left shadow-sm sm:mt-7 sm:p-5">
+            <div className="mb-3 flex items-center gap-2 border-b border-[#e5dfd2] pb-2.5 text-sm">
               <button
                 type="button"
                 onClick={() => {
                   setInputMode("url");
                   setFetchError(null);
                 }}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3 py-1.5 font-semibold transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3.5 py-2 font-semibold transition-colors ${
                   inputMode === "url"
                     ? "bg-[#1a1917] text-[#fdfbf7]"
                     : "text-[#5a544a] hover:bg-[#efeae0]"
                 }`}
               >
-                <Link2 className="h-3.5 w-3.5" />
+                <Link2 className="h-4 w-4" />
                 <span>URL 주소 넣기</span>
               </button>
 
@@ -272,13 +272,13 @@ export default function VisualXrayStage() {
                   setInputMode("text");
                   setFetchError(null);
                 }}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3 py-1.5 font-semibold transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3.5 py-2 font-semibold transition-colors ${
                   inputMode === "text"
                     ? "bg-[#1a1917] text-[#fdfbf7]"
                     : "text-[#5a544a] hover:bg-[#efeae0]"
                 }`}
               >
-                <FileText className="h-3.5 w-3.5" />
+                <FileText className="h-4 w-4" />
                 <span>텍스트 직접 붙이기</span>
               </button>
             </div>
@@ -289,19 +289,19 @@ export default function VisualXrayStage() {
                 className="flex flex-col gap-2.5 sm:flex-row"
               >
                 <div className="relative flex-1">
-                  <Globe className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#8a8275]" />
+                  <Globe className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8a8275]" />
                   <input
                     type="text"
                     value={urlInput}
                     onChange={(e) => setUrlInput(e.target.value)}
                     placeholder="https:// 뉴스 기사 또는 시국선언문 URL 입력"
-                    className="w-full rounded-sm border border-[#d4cbb8] bg-[#faf8f3] py-3 pr-3 pl-9 text-sm text-[#1a1917] placeholder:text-[#968e80] focus:border-[#1a1917] focus:outline-none"
+                    className="w-full rounded-sm border border-[#d4cbb8] bg-[#faf8f3] py-3 pr-3.5 pl-10 text-base text-[#1a1917] placeholder:text-[#8c8477] focus:border-[#1a1917] focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={fetchingUrl || !urlInput.trim()}
-                  className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#9b3d26] px-5 py-3 text-sm font-semibold text-[#fdfbf7] transition-colors hover:bg-[#7d2e1b] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#9b3d26] px-5 py-3 text-base font-semibold text-[#fdfbf7] transition-colors hover:bg-[#7d2e1b] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {fetchingUrl ? (
                     <>
@@ -323,13 +323,13 @@ export default function VisualXrayStage() {
                   value={textInput}
                   onChange={(e) => setTextInput(e.target.value)}
                   placeholder="기사나 시국선언문 본문을 붙여넣으세요."
-                  className="w-full rounded-sm border border-[#d4cbb8] bg-[#faf8f3] p-3 text-sm leading-relaxed text-[#1a1917] placeholder:text-[#968e80] focus:border-[#1a1917] focus:outline-none"
+                  className="w-full rounded-sm border border-[#d4cbb8] bg-[#faf8f3] p-3.5 text-base leading-relaxed text-[#1a1917] placeholder:text-[#8c8477] focus:border-[#1a1917] focus:outline-none"
                 />
                 <div className="flex justify-end">
                   <button
                     type="submit"
                     disabled={!textInput.trim()}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#9b3d26] px-5 py-2.5 text-sm font-semibold text-[#fdfbf7] transition-colors hover:bg-[#7d2e1b] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#9b3d26] px-5 py-3 text-base font-semibold text-[#fdfbf7] transition-colors hover:bg-[#7d2e1b] disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
                   >
                     <ScanEye className="h-4 w-4" />
                     <span>빈틈 비추기</span>
@@ -339,15 +339,15 @@ export default function VisualXrayStage() {
             )}
 
             {fetchError && (
-              <div className="mt-3 rounded-sm border border-[#e3b7a8] bg-[#fbf0ec] p-3 text-xs text-[#8d311b]">
+              <div className="mt-3 rounded-sm border border-[#e3b7a8] bg-[#fbf0ec] p-3.5 text-sm text-[#8d311b]">
                 {fetchError}
               </div>
             )}
           </div>
 
-          {/* 1-Click Quick Chips */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-[11px] font-medium text-[#756e62]">
+          {/* 1-Click Quick Chips (Touch-friendly larger text) */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <span className="text-xs font-semibold text-[#6e675c] sm:text-sm">
               바로 체험:
             </span>
             {QUICK_EXAMPLES.map((ex) => (
@@ -355,9 +355,9 @@ export default function VisualXrayStage() {
                 key={ex.id}
                 type="button"
                 onClick={() => loadCuratedExample(ex.id)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#d4cbb8] bg-[#fdfbf7] px-3 py-1 text-xs font-medium text-[#2c2924] transition-all hover:border-[#9b3d26] hover:bg-[#fbf3ef]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#d4cbb8] bg-[#fdfbf7] px-3.5 py-2 text-xs font-semibold text-[#2c2924] transition-all hover:border-[#9b3d26] hover:bg-[#fbf3ef] sm:text-sm"
               >
-                <span className="font-mono text-[10px] text-[#7c7467]">
+                <span className="font-mono text-xs text-[#756e62]">
                   {ex.tag}
                 </span>
                 <span>{ex.label}</span>
@@ -366,13 +366,13 @@ export default function VisualXrayStage() {
           </div>
         </div>
 
-        {/* IMAGE-FIRST ANALYSIS CRITERIA SHOWCASE (Minimal Text, Editorial Art) */}
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#252320] pb-3">
-            <h2 className="font-editorial text-xl font-bold tracking-tight text-[#1a1917] sm:text-2xl">
+        {/* IMAGE-FIRST ANALYSIS CRITERIA SHOWCASE (Larger, crisp mobile-friendly typography) */}
+        <section className="space-y-5">
+          <div className="flex flex-col gap-2.5 border-b-2 border-[#252320] pb-3.5 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="font-editorial text-2xl font-bold tracking-tight text-[#1a1917]">
               이렇게 비춥니다
             </h2>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cfc7b6] bg-[#fdfbf7] px-3 py-1 text-xs font-semibold text-[#3d3932]">
+            <span className="inline-flex self-start items-center gap-1.5 rounded-full border border-[#cfc7b6] bg-[#fdfbf7] px-3.5 py-1.5 text-xs font-semibold text-[#3d3932] sm:self-auto sm:text-sm">
               <span>우열 없는 기준</span>
               <span className="text-[#aba292]">·</span>
               <span className="text-[#264b3c]">민주주의</span>
@@ -391,23 +391,23 @@ export default function VisualXrayStage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-between p-4 text-center">
+              <div className="flex flex-1 flex-col justify-between p-5 text-center">
                 <div>
-                  <span className="font-mono text-[10px] font-bold tracking-widest text-[#756e62]">
+                  <span className="font-mono text-xs font-bold tracking-wider text-[#6e675c]">
                     CRITERION · 우열 없음
                   </span>
-                  <h3 className="font-editorial mt-1 text-lg font-bold text-[#1a1917]">
+                  <h3 className="font-editorial mt-1.5 text-xl font-bold text-[#1a1917]">
                     민주주의 ⚖️ 헌법과 법률
                   </h3>
                 </div>
 
-                <div className="mt-3.5 space-y-1.5 text-[11px] font-semibold">
-                  <div className="flex items-center justify-between rounded-sm bg-[#eef5f1] px-2.5 py-1.5 text-[#204234]">
-                    <span>민주주의</span>
+                <div className="mt-4 space-y-2 text-xs font-semibold sm:text-sm">
+                  <div className="flex items-center justify-between gap-2 rounded-sm bg-[#eef5f1] px-3 py-2 text-[#204234]">
+                    <span className="shrink-0">민주주의</span>
                     <span>통제 · 신뢰 ↔ 숙의 · 절제</span>
                   </div>
-                  <div className="flex items-center justify-between rounded-sm bg-[#eef3f8] px-2.5 py-1.5 text-[#1f354d]">
-                    <span>헌법·법률</span>
+                  <div className="flex items-center justify-between gap-2 rounded-sm bg-[#eef3f8] px-3 py-2 text-[#1f354d]">
+                    <span className="shrink-0">헌법·법률</span>
                     <span>65조 책임 ↕ 103조 독립</span>
                   </div>
                 </div>
@@ -423,22 +423,22 @@ export default function VisualXrayStage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-between p-4 text-center">
+              <div className="flex flex-1 flex-col justify-between p-5 text-center">
                 <div>
-                  <span className="font-mono text-[10px] font-bold tracking-widest text-[#9b3d26]">
+                  <span className="font-mono text-xs font-bold tracking-wider text-[#9b3d26]">
                     X-RAY · 논리 단절
                   </span>
-                  <h3 className="font-editorial mt-1 text-lg font-bold text-[#1a1917]">
+                  <h3 className="font-editorial mt-1.5 text-xl font-bold text-[#1a1917]">
                     어디서 비약 · 이탈했나
                   </h3>
                 </div>
 
-                <div className="mt-3.5 flex flex-wrap justify-center gap-1.5 text-[11px] font-semibold">
+                <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-semibold sm:text-sm">
                   {["논점 이탈", "허수아비 축소", "동기 추궁", "당위 혼동", "미끄러운 비탈길"].map(
                     (tag) => (
                       <span
                         key={tag}
-                        className="rounded-sm border border-[#e3c3b8] bg-[#fbf3ef] px-2 py-1 text-[#8d311b]"
+                        className="rounded-sm border border-[#e3c3b8] bg-[#fbf3ef] px-2.5 py-1.5 text-[#8d311b]"
                       >
                         {tag}
                       </span>
@@ -457,17 +457,17 @@ export default function VisualXrayStage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-between p-4 text-center">
+              <div className="flex flex-1 flex-col justify-between p-5 text-center">
                 <div>
-                  <span className="font-mono text-[10px] font-bold tracking-widest text-[#243b53]">
+                  <span className="font-mono text-xs font-bold tracking-wider text-[#243b53]">
                     BLINDSPOT · 빈칸 체크
                   </span>
-                  <h3 className="font-editorial mt-1 text-lg font-bold text-[#1a1917]">
+                  <h3 className="font-editorial mt-1.5 text-xl font-bold text-[#1a1917]">
                     무엇을 안 말했나
                   </h3>
                 </div>
 
-                <div className="mt-3.5 grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+                <div className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold sm:grid-cols-3 sm:text-sm">
                   {[
                     { label: "계엄", on: true },
                     { label: "선거법", on: true },
@@ -478,7 +478,7 @@ export default function VisualXrayStage() {
                   ].map((item) => (
                     <span
                       key={item.label}
-                      className={`rounded-sm border px-1.5 py-1 ${
+                      className={`rounded-sm border px-2 py-1.5 ${
                         item.on
                           ? "border-[#1a1917] bg-[#1a1917] text-[#fdfbf7]"
                           : "border-dashed border-[#c7755e] bg-[#fbf0ec] text-[#9b3d26]"
@@ -502,10 +502,10 @@ export default function VisualXrayStage() {
   return (
     <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
       {/* Compact Top Source Bar */}
-      <div className="flex flex-col gap-3 rounded-sm border border-[#d6cebc] bg-[#fdfbf7] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-sm border border-[#d6cebc] bg-[#fdfbf7] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
-            <span className="rounded-sm bg-[#1a1917] px-2 py-0.5 font-medium text-[#fdfbf7]">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="rounded-sm bg-[#1a1917] px-2.5 py-0.5 font-semibold text-[#fdfbf7]">
               {inspection.sourceLabel}
             </span>
             {inspection.sourceUrl && (
@@ -519,7 +519,7 @@ export default function VisualXrayStage() {
               </a>
             )}
           </div>
-          <h1 className="font-editorial mt-1 truncate text-lg font-bold text-[#1a1917] sm:text-xl">
+          <h1 className="font-editorial mt-1.5 text-lg font-bold leading-snug text-[#1a1917] sm:text-xl">
             {inspection.title}
           </h1>
         </div>
@@ -527,32 +527,32 @@ export default function VisualXrayStage() {
         <button
           type="button"
           onClick={resetToStart}
-          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border border-[#cfc7b6] bg-[#faf8f3] px-3 py-1.5 text-xs font-semibold text-[#2e2b26] hover:bg-[#efeae0]"
+          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-[#cfc7b6] bg-[#faf8f3] px-3.5 py-2.5 text-sm font-semibold text-[#2e2b26] hover:bg-[#efeae0]"
         >
-          <RotateCcw className="h-3.5 w-3.5" />
+          <RotateCcw className="h-4 w-4" />
           <span>다른 URL · 글 점검</span>
         </button>
       </div>
 
-      {/* 3-GAUGE AT-A-GLANCE VISUAL STRIP (Scannable in 1 second!) */}
+      {/* 3-GAUGE AT-A-GLANCE VISUAL STRIP */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <button
           type="button"
           onClick={() =>
             setOpenDrawer(openDrawer === "sentences" ? null : "sentences")
           }
-          className="flex cursor-pointer items-center justify-between rounded-sm border border-[#e3c3b8] bg-[#fbf4f1] px-4 py-3 text-left transition-colors hover:bg-[#f7e7e1]"
+          className="flex cursor-pointer items-center justify-between rounded-sm border border-[#e3c3b8] bg-[#fbf4f1] px-4 py-3.5 text-left transition-colors hover:bg-[#f7e7e1]"
         >
           <div>
-            <div className="font-mono text-[10px] font-semibold text-[#8d311b]">
+            <div className="font-mono text-xs font-semibold text-[#8d311b]">
               논리 단절 · 비약
             </div>
-            <div className="mt-0.5 text-lg font-bold text-[#9b3d26]">
+            <div className="mt-0.5 text-xl font-bold text-[#9b3d26]">
               {fractureCount}곳 포착
             </div>
           </div>
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#9b3d26] text-[#fdfbf7]">
-            <Zap className="h-4 w-4" />
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#9b3d26] text-[#fdfbf7]">
+            <Zap className="h-5 w-5" />
           </span>
         </button>
 
@@ -561,24 +561,24 @@ export default function VisualXrayStage() {
           onClick={() =>
             setOpenDrawer(openDrawer === "omitted" ? null : "omitted")
           }
-          className="flex cursor-pointer items-center justify-between rounded-sm border border-[#d6cebc] bg-[#fdfbf7] px-4 py-3 text-left transition-colors hover:bg-[#f4f0e6]"
+          className="flex cursor-pointer items-center justify-between rounded-sm border border-[#d6cebc] bg-[#fdfbf7] px-4 py-3.5 text-left transition-colors hover:bg-[#f4f0e6]"
         >
           <div>
-            <div className="font-mono text-[10px] font-semibold text-[#6b6459]">
+            <div className="font-mono text-xs font-semibold text-[#665f54]">
               6대 핵심 쟁점 중 미언급
             </div>
-            <div className="mt-0.5 text-lg font-bold text-[#1a1917]">
+            <div className="mt-0.5 text-xl font-bold text-[#1a1917]">
               {activeOmitted.length} / 6 건너뜀
             </div>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             {SIX_ISSUES.map((issue) => {
               const covered = activeCovered.includes(issue.id);
               return (
                 <span
                   key={issue.id}
                   title={`${issue.id} ${issue.shortTitle}`}
-                  className={`h-3.5 w-3.5 rounded-full ${
+                  className={`h-4 w-4 rounded-full ${
                     covered
                       ? "bg-[#1a1917]"
                       : "border border-dashed border-[#c2593e] bg-[#fbf0ec]"
@@ -601,13 +601,13 @@ export default function VisualXrayStage() {
               );
             }
           }}
-          className="flex cursor-pointer items-center justify-between rounded-sm border border-[#c7d4e0] bg-[#f4f7fa] px-4 py-3 text-left transition-colors hover:bg-[#e8eff6]"
+          className="flex cursor-pointer items-center justify-between rounded-sm border border-[#c7d4e0] bg-[#f4f7fa] px-4 py-3.5 text-left transition-colors hover:bg-[#e8eff6]"
         >
           <div className="min-w-0">
-            <div className="font-mono text-[10px] font-semibold text-[#243b53]">
+            <div className="font-mono text-xs font-semibold text-[#243b53]">
               비워둔 헌법 · 민주주의 축
             </div>
-            <div className="mt-0.5 truncate text-sm font-bold text-[#1a2b3c]">
+            <div className="mt-0.5 truncate text-base font-bold text-[#1a2b3c]">
               {blindAxisNames.length > 0
                 ? blindAxisNames.join(" · ")
                 : "4개 축 고르게 언급"}
@@ -656,24 +656,24 @@ export default function VisualXrayStage() {
             onClick={() =>
               setOpenDrawer(openDrawer === "sentences" ? null : "sentences")
             }
-            className={`flex cursor-pointer items-center justify-between rounded-sm border px-4 py-3.5 text-left transition-all ${
+            className={`flex cursor-pointer items-center justify-between rounded-sm border px-4 py-4 text-left transition-all ${
               openDrawer === "sentences"
                 ? "border-2 border-[#9b3d26] bg-[#fbf0ec]"
                 : "border-[#d6cebc] bg-[#fdfbf7] hover:border-[#9b3d26]"
             }`}
           >
             <div>
-              <div className="font-mono text-[10px] font-bold text-[#9b3d26]">
+              <div className="font-mono text-xs font-bold text-[#9b3d26]">
                 01 · 문장 보기 ({sentenceAlertCount || fractureCount})
               </div>
-              <div className="mt-0.5 text-sm font-bold text-[#1a1917]">
+              <div className="mt-1 text-base font-bold text-[#1a1917]">
                 어느 문장이 문제인가?
               </div>
             </div>
             {openDrawer === "sentences" ? (
-              <ChevronUp className="h-4 w-4 text-[#9b3d26]" />
+              <ChevronUp className="h-5 w-5 shrink-0 text-[#9b3d26]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-[#756e62]" />
+              <ChevronDown className="h-5 w-5 shrink-0 text-[#756e62]" />
             )}
           </button>
 
@@ -682,24 +682,24 @@ export default function VisualXrayStage() {
             onClick={() =>
               setOpenDrawer(openDrawer === "omitted" ? null : "omitted")
             }
-            className={`flex cursor-pointer items-center justify-between rounded-sm border px-4 py-3.5 text-left transition-all ${
+            className={`flex cursor-pointer items-center justify-between rounded-sm border px-4 py-4 text-left transition-all ${
               openDrawer === "omitted"
                 ? "border-2 border-[#243b53] bg-[#ebf0f5]"
                 : "border-[#d6cebc] bg-[#fdfbf7] hover:border-[#243b53]"
             }`}
           >
             <div>
-              <div className="font-mono text-[10px] font-bold text-[#243b53]">
+              <div className="font-mono text-xs font-bold text-[#243b53]">
                 02 · 빈칸 보기 ({activeOmitted.length}/6)
               </div>
-              <div className="mt-0.5 text-sm font-bold text-[#1a1917]">
+              <div className="mt-1 text-base font-bold text-[#1a1917]">
                 뭘 안 다뤘는가?
               </div>
             </div>
             {openDrawer === "omitted" ? (
-              <ChevronUp className="h-4 w-4 text-[#243b53]" />
+              <ChevronUp className="h-5 w-5 shrink-0 text-[#243b53]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-[#756e62]" />
+              <ChevronDown className="h-5 w-5 shrink-0 text-[#756e62]" />
             )}
           </button>
 
@@ -715,24 +715,24 @@ export default function VisualXrayStage() {
                 );
               }
             }}
-            className={`flex cursor-pointer items-center justify-between rounded-sm border px-4 py-3.5 text-left transition-all ${
+            className={`flex cursor-pointer items-center justify-between rounded-sm border px-4 py-4 text-left transition-all ${
               openDrawer === "compare"
                 ? "border-2 border-[#264b3c] bg-[#eaf2ee]"
                 : "border-[#d6cebc] bg-[#fdfbf7] hover:border-[#264b3c]"
             }`}
           >
             <div>
-              <div className="font-mono text-[10px] font-bold text-[#264b3c]">
+              <div className="font-mono text-xs font-bold text-[#264b3c]">
                 03 · 겹쳐 보기
               </div>
-              <div className="mt-0.5 text-sm font-bold text-[#1a1917]">
+              <div className="mt-1 text-base font-bold text-[#1a1917]">
                 반대편은 어떻게 말하나?
               </div>
             </div>
             {openDrawer === "compare" ? (
-              <ChevronUp className="h-4 w-4 text-[#264b3c]" />
+              <ChevronUp className="h-5 w-5 shrink-0 text-[#264b3c]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-[#756e62]" />
+              <ChevronDown className="h-5 w-5 shrink-0 text-[#756e62]" />
             )}
           </button>
 
@@ -741,24 +741,24 @@ export default function VisualXrayStage() {
             onClick={() =>
               setOpenDrawer(openDrawer === "deepdive" ? null : "deepdive")
             }
-            className={`flex cursor-pointer items-center justify-between rounded-sm border px-4 py-3.5 text-left transition-all ${
+            className={`flex cursor-pointer items-center justify-between rounded-sm border px-4 py-4 text-left transition-all ${
               openDrawer === "deepdive"
                 ? "border-2 border-[#1a1917] bg-[#efeae0]"
                 : "border-[#d6cebc] bg-[#fdfbf7] hover:border-[#1a1917]"
             }`}
           >
             <div>
-              <div className="font-mono text-[10px] font-bold text-[#4c473e]">
+              <div className="font-mono text-xs font-bold text-[#4c473e]">
                 04 · 헌법 · AI 심화
               </div>
-              <div className="mt-0.5 text-sm font-bold text-[#1a1917]">
+              <div className="mt-1 text-base font-bold text-[#1a1917]">
                 법조문 · AI 정밀 해부
               </div>
             </div>
             {openDrawer === "deepdive" ? (
-              <ChevronUp className="h-4 w-4 text-[#1a1917]" />
+              <ChevronUp className="h-5 w-5 shrink-0 text-[#1a1917]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-[#756e62]" />
+              <ChevronDown className="h-5 w-5 shrink-0 text-[#756e62]" />
             )}
           </button>
         </div>
@@ -789,28 +789,28 @@ export default function VisualXrayStage() {
                     className="grid grid-cols-1 gap-4 rounded-sm border border-[#e3dccd] bg-[#faf8f3] p-4 lg:grid-cols-12"
                   >
                     <div className="lg:col-span-5">
-                      <span className="font-mono text-[10px] font-semibold text-[#756e62]">
+                      <span className="font-mono text-xs font-semibold text-[#6e675c]">
                         0{para.order} · {para.label}
                       </span>
-                      <blockquote className="font-editorial mt-2 border-l-2 border-[#9b3d26] pl-3 text-sm leading-relaxed text-[#1a1917]">
+                      <blockquote className="font-editorial mt-2 border-l-2 border-[#9b3d26] pl-3.5 text-base leading-relaxed text-[#1a1917]">
                         “{para.excerpt}”
                       </blockquote>
                     </div>
-                    <div className="space-y-2.5 text-xs lg:col-span-7">
-                      <div className="rounded-sm border border-[#e6cbc1] bg-[#fbf4f1] p-3">
+                    <div className="space-y-3 text-sm lg:col-span-7">
+                      <div className="rounded-sm border border-[#e6cbc1] bg-[#fbf4f1] p-3.5 leading-relaxed">
                         <strong className="text-[#9b3d26]">허점 진단:</strong>{" "}
                         <span className="text-[#3e2822]">
                           {para.fallacyAnalysis}
                         </span>
                       </div>
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        <div className="rounded-sm border border-[#c7d4e0] bg-[#f4f7fa] p-2.5">
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        <div className="rounded-sm border border-[#c7d4e0] bg-[#f4f7fa] p-3 leading-relaxed">
                           <strong className="text-[#243b53]">
                             헌법·법률 누락:
                           </strong>{" "}
                           {para.principle1Omission.explanation}
                         </div>
-                        <div className="rounded-sm border border-[#c1d6ca] bg-[#f3f8f5] p-2.5">
+                        <div className="rounded-sm border border-[#c1d6ca] bg-[#f3f8f5] p-3 leading-relaxed">
                           <strong className="text-[#264b3c]">
                             민주주의 가치 누락:
                           </strong>{" "}

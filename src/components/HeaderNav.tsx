@@ -18,15 +18,15 @@ export default function HeaderNav() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-2.5 py-3 sm:flex-row sm:items-center sm:justify-between">
           <Link href="/" className="group flex items-baseline gap-3">
-            <span className="font-editorial text-xl font-bold tracking-tight text-[#1a1917]">
+            <span className="font-editorial text-xl font-bold tracking-tight text-[#1a1917] sm:text-2xl">
               사각지대 검증실
             </span>
-            <span className="hidden border-l border-[#cbc2b0] pl-3 font-mono text-[11px] uppercase tracking-widest text-[#6b6459] md:inline">
+            <span className="hidden border-l border-[#cbc2b0] pl-3 font-mono text-xs uppercase tracking-widest text-[#6b6459] md:inline">
               Blindspot X-Ray
             </span>
           </Link>
 
-          <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <nav className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-2">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive =
@@ -41,14 +41,14 @@ export default function HeaderNav() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-sm border px-2.5 py-2 text-xs font-semibold transition-colors sm:px-3.5 sm:py-2 sm:text-sm ${
                     isActive
                       ? "border-[#1a1917] bg-[#1a1917] text-[#fdfbf7]"
                       : "border-[#d8d0bf] bg-[#fdfbf7] text-[#3d3932] hover:border-[#8e8575] hover:bg-[#efeae0]"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{item.label}</span>
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{item.label}</span>
                 </Link>
               );
             })}

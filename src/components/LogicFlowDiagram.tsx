@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   AlertTriangle,
+  ArrowDown,
   Check,
   CornerDownRight,
   MousePointerClick,
@@ -16,7 +17,7 @@ interface LogicFlowDiagramProps {
   onSelectParagraph?: (paragraphId: string) => void;
 }
 
-function compactText(text: string, max = 28): string {
+function compactText(text: string, max = 38): string {
   if (text.length <= max) return text;
   return `${text.slice(0, max).trim()}…`;
 }
@@ -39,41 +40,41 @@ export default function LogicFlowDiagram({
   const fractureCount = steps.filter((s) => s.status !== "solid").length;
 
   return (
-    <section className="flex h-full flex-col justify-between rounded-sm border border-[#d6cebc] bg-[#fdfbf7] p-5">
-      {/* Compact Header */}
+    <section className="flex h-full flex-col justify-between rounded-sm border border-[#d6cebc] bg-[#fdfbf7] p-4 sm:p-5">
+      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5dfd2] pb-3">
-        <div className="flex items-center gap-2">
-          <h2 className="font-editorial text-base font-bold text-[#1a1917]">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-editorial text-base font-bold text-[#1a1917] sm:text-lg">
             {title}
           </h2>
           {fractureCount > 0 && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#fbf0ec] px-2 py-0.5 font-mono text-[11px] font-bold text-[#9b3d26]">
-              <Zap className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#fbf0ec] px-2.5 py-0.5 font-mono text-xs font-bold text-[#9b3d26]">
+              <Zap className="h-3.5 w-3.5" />
               단절 {fractureCount}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-3 text-[11px] text-[#6b6459]">
-          <span className="inline-flex items-center gap-1">
+        <div className="flex items-center gap-3 text-xs font-medium text-[#5c564c]">
+          <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#1a1917]" />
             연결
           </span>
-          <span className="inline-flex items-center gap-1">
+          <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#b54a30]" />
             비약·단절
           </span>
-          <span className="inline-flex items-center gap-1">
+          <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#a8711c]" />
             이탈
           </span>
         </div>
       </div>
 
-      {/* VISUAL INFOGRAPHIC TRACK (Minimal text, high visual signal) */}
+      {/* VISUAL INFOGRAPHIC TRACK (Responsive Horizontal on Desktop, Vertical Arrow Spine on Mobile) */}
       <div className="my-5">
         <div
-          className={`grid grid-cols-1 gap-4 ${
+          className={`grid grid-cols-1 gap-3 md:gap-4 ${
             steps.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"
           }`}
         >
@@ -86,11 +87,11 @@ export default function LogicFlowDiagram({
 
             return (
               <div key={step.id} className="relative flex flex-col items-stretch">
-                {/* Horizontal SVG Connector to Next Node */}
+                {/* Desktop Horizontal SVG Connector */}
                 {hasNext && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-9 -right-4 z-10 hidden w-4 items-center justify-center md:flex"
+                    className="pointer-events-none absolute top-10 -right-4 z-10 hidden w-4 items-center justify-center md:flex"
                   >
                     <svg
                       width="20"
@@ -135,11 +136,11 @@ export default function LogicFlowDiagram({
                   </div>
                 )}
 
-                {/* Compact Visual Node Card */}
+                {/* Visual Node Card */}
                 <button
                   type="button"
                   onClick={() => setSelectedStepId(step.id)}
-                  className={`flex min-h-[126px] flex-1 cursor-pointer flex-col justify-between rounded-sm border p-3 text-left transition-all ${
+                  className={`flex min-h-[132px] flex-1 cursor-pointer flex-col justify-between rounded-sm border p-3.5 text-left transition-all ${
                     isFractured
                       ? isSelected
                         ? "border-2 border-[#9b3d26] bg-[#fbf0ec] shadow-sm"
@@ -154,11 +155,11 @@ export default function LogicFlowDiagram({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-bold text-[#6e675c]">
+                    <span className="font-mono text-xs font-bold text-[#665f54]">
                       0{index + 1}
                     </span>
                     <span
-                      className={`inline-flex h-6 w-6 items-center justify-center rounded-full ${
+                      className={`inline-flex h-7 w-7 items-center justify-center rounded-full ${
                         isFractured
                           ? "bg-[#b54a30] text-[#fdfbf7]"
                           : isDetour
@@ -167,23 +168,23 @@ export default function LogicFlowDiagram({
                       }`}
                     >
                       {isFractured ? (
-                        <Zap className="h-3.5 w-3.5" />
+                        <Zap className="h-4 w-4" />
                       ) : isDetour ? (
-                        <CornerDownRight className="h-3.5 w-3.5" />
+                        <CornerDownRight className="h-4 w-4" />
                       ) : (
-                        <Check className="h-3.5 w-3.5" />
+                        <Check className="h-4 w-4" />
                       )}
                     </span>
                   </div>
 
-                  <div className="font-editorial mt-2 text-[13px] font-bold leading-snug text-[#1a1917]">
-                    {compactText(step.headline, 34)}
+                  <div className="font-editorial mt-2 text-sm font-bold leading-snug text-[#1a1917] sm:text-[15px]">
+                    {compactText(step.headline, 38)}
                   </div>
 
-                  <div className="mt-2">
+                  <div className="mt-2.5">
                     {step.fractureLabel ? (
                       <span
-                        className={`inline-block rounded-sm px-1.5 py-0.5 text-[10px] font-bold ${
+                        className={`inline-block rounded-sm px-2 py-0.5 text-xs font-bold ${
                           isDetour
                             ? "bg-[#f2e2c2] text-[#73490c]"
                             : "bg-[#f4d8ce] text-[#8d311b]"
@@ -192,14 +193,14 @@ export default function LogicFlowDiagram({
                         {step.fractureLabel.replace(/^[⚡↪]\s*/, "")}
                       </span>
                     ) : (
-                      <span className="font-mono text-[10px] text-[#756e62]">
+                      <span className="font-mono text-xs text-[#6b6459]">
                         {step.stageLabel.replace(/^\d+\.\s*/, "")}
                       </span>
                     )}
                   </div>
                 </button>
 
-                {/* Ultra-Compact Dropped Pill underneath ONLY fractured nodes */}
+                {/* Dropped Pill underneath ONLY fractured/detour nodes */}
                 {step.droppedUnderBridge ? (
                   <button
                     type="button"
@@ -210,16 +211,39 @@ export default function LogicFlowDiagram({
                       aria-hidden="true"
                       className="absolute top-0 left-5 h-2 border-l-2 border-dashed border-[#c2593e]"
                     />
-                    <div className="flex items-center gap-1.5 rounded-sm bg-[#2a2320] px-2.5 py-1.5 text-[10px] font-medium text-[#f2e7e1] hover:bg-[#3a302c]">
-                      <AlertTriangle className="h-3 w-3 shrink-0 text-[#f1a18b]" />
+                    <div className="flex items-center gap-1.5 rounded-sm bg-[#2a2320] px-3 py-2 text-xs font-medium text-[#f2e7e1] hover:bg-[#3a302c]">
+                      <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#f1a18b]" />
                       <span className="truncate">
-                        {compactText(step.droppedUnderBridge, 24)}
+                        {compactText(step.droppedUnderBridge, 28)}
                       </span>
                     </div>
                   </button>
                 ) : (
-                  <div className="mt-2 hidden h-[30px] items-center justify-center rounded-sm border border-dashed border-[#e5dfd2] font-mono text-[10px] text-[#a39c8f] md:flex">
+                  <div className="mt-2 hidden h-[36px] items-center justify-center rounded-sm border border-dashed border-[#e5dfd2] font-mono text-xs text-[#a39c8f] md:flex">
                     —
+                  </div>
+                )}
+
+                {/* Mobile Vertical Connector Arrow between stacked steps */}
+                {hasNext && (
+                  <div
+                    aria-hidden="true"
+                    className="flex justify-center pt-2 md:hidden"
+                  >
+                    {isBroken ? (
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                          isDetour
+                            ? "bg-[#faf3e4] text-[#8a5a14]"
+                            : "bg-[#fbf0ec] text-[#9b3d26]"
+                        }`}
+                      >
+                        <Zap className="h-3 w-3" />
+                        <ArrowDown className="h-3 w-3" />
+                      </span>
+                    ) : (
+                      <ArrowDown className="h-4 w-4 text-[#6e675c]" />
+                    )}
                   </div>
                 )}
               </div>
@@ -228,14 +252,14 @@ export default function LogicFlowDiagram({
         </div>
       </div>
 
-      {/* SINGLE FOCUSED CALLOUT STRIP (Only for the clicked node — keeps screen super clean!) */}
+      {/* SINGLE FOCUSED CALLOUT STRIP (Larger, highly legible 14px text) */}
       {selectedStep && (
-        <div className="rounded-sm border border-[#dfd8c8] bg-[#f6f3ec] px-4 py-3 text-xs">
+        <div className="rounded-sm border border-[#dfd8c8] bg-[#f6f3ec] p-4 text-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 font-bold text-[#1a1917]">
-              <MousePointerClick className="h-3.5 w-3.5 text-[#767066]" />
+              <MousePointerClick className="h-4 w-4 shrink-0 text-[#767066]" />
               <span>
-                선택한 단계 ({selectedStep.stageLabel}): {selectedStep.headline}
+                {selectedStep.stageLabel}: {selectedStep.headline}
               </span>
             </div>
             {selectedStep.linkedParagraphId && onSelectParagraph && (
@@ -244,20 +268,20 @@ export default function LogicFlowDiagram({
                 onClick={() =>
                   onSelectParagraph(selectedStep.linkedParagraphId!)
                 }
-                className="cursor-pointer font-semibold text-[#9b3d26] hover:underline"
+                className="cursor-pointer text-sm font-semibold text-[#9b3d26] hover:underline"
               >
                 원문 문장 바로 보기 →
               </button>
             )}
           </div>
 
-          <p className="mt-1 leading-relaxed text-[#4c473e]">
+          <p className="mt-1.5 leading-relaxed text-[#423d35]">
             {selectedStep.detail}
           </p>
 
           {selectedStep.droppedUnderBridge && (
-            <div className="mt-2 flex items-start gap-1.5 rounded-sm bg-[#2a2320] px-3 py-2 text-[11px] text-[#f3eae5]">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#f1a18b]" />
+            <div className="mt-2.5 flex items-start gap-2 rounded-sm bg-[#2a2320] px-3.5 py-2.5 text-xs leading-relaxed text-[#f3eae5] sm:text-sm">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#f1a18b]" />
               <span>
                 <strong className="text-[#f5b4a2]">생략된 핵심:</strong>{" "}
                 {selectedStep.droppedUnderBridge}

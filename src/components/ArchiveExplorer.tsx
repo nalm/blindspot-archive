@@ -115,12 +115,12 @@ export default function ArchiveExplorer({ documents }: ArchiveExplorerProps) {
                 </p>
 
                 {/* Blindspot Highlight Box */}
-                <div className="mt-4 rounded-sm border border-[#e7cfc6] bg-[#fbf4f1] p-3">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#9b3d26]">
-                    <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                <div className="mt-4 rounded-sm border border-[#e7cfc6] bg-[#fbf4f1] p-3.5">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#9b3d26]">
+                    <AlertTriangle className="h-4 w-4 shrink-0" />
                     <span>이 글이 놓치고 있는 핵심 사각지대</span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#4f322a]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#4f322a]">
                     {doc.overallBlindspotNote}
                   </p>
                 </div>
@@ -166,15 +166,15 @@ export default function ArchiveExplorer({ documents }: ArchiveExplorerProps) {
               </div>
 
               <div className="mt-5 flex items-center justify-between border-t border-[#e5dfd2] pt-3.5">
-                <span className="font-mono text-[11px] text-[#756e62]">
+                <span className="font-mono text-xs text-[#6e675c]">
                   문단 1:1 대조 {doc.paragraphs.length}개 섹션
                 </span>
                 <Link
                   href={`/doc/${doc.id}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1a1917] hover:text-[#9b3d26]"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1a1917] hover:text-[#9b3d26]"
                 >
                   <span>1:1 스플릿 뷰로 해부하기</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </article>

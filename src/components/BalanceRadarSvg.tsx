@@ -15,11 +15,11 @@ export default function BalanceRadarSvg({
   primaryLabel,
   compare,
   compareLabel,
-  size = 250,
+  size = 270,
 }: BalanceRadarSvgProps) {
-  const cx = 165;
-  const cy = 132;
-  const maxR = 78;
+  const cx = 185;
+  const cy = 142;
+  const maxR = 80;
 
   const toPoint = (angleDeg: number, value: number) => {
     const rad = (angleDeg * Math.PI) / 180;
@@ -53,8 +53,8 @@ export default function BalanceRadarSvg({
   return (
     <div className="flex flex-col items-center">
       <svg
-        viewBox="0 0 330 264"
-        style={{ width: "100%", maxWidth: `${size + 65}px`, height: "auto" }}
+        viewBox="0 0 370 284"
+        style={{ width: "100%", maxWidth: `${size + 95}px`, height: "auto" }}
         role="img"
         aria-label="헌법과 법률 · 민주주의 가치 4축 사각지대 컴퍼스"
       >
@@ -72,7 +72,7 @@ export default function BalanceRadarSvg({
               x2="0"
               y2="6"
               stroke="#d9b2a5"
-              strokeWidth="1.3"
+              strokeWidth="1.4"
             />
           </pattern>
         </defs>
@@ -133,7 +133,7 @@ export default function BalanceRadarSvg({
             fill="#264b3c"
             fillOpacity="0.18"
             stroke="#264b3c"
-            strokeWidth="2.2"
+            strokeWidth="2.4"
             strokeDasharray="4 3"
           />
         )}
@@ -144,7 +144,7 @@ export default function BalanceRadarSvg({
           fill="#243b53"
           fillOpacity="0.34"
           stroke="#1a1917"
-          strokeWidth="2.4"
+          strokeWidth="2.5"
         />
 
         {/* Vertex Indicators */}
@@ -161,20 +161,20 @@ export default function BalanceRadarSvg({
               key={i}
               cx={p.x}
               cy={p.y}
-              r={isLow ? 5 : 3.8}
+              r={isLow ? 5.5 : 4}
               fill={isLow ? "#b54a30" : "#1a1917"}
               stroke="#fdfbf7"
-              strokeWidth="1.6"
+              strokeWidth="1.8"
             />
           );
         })}
 
-        {/* Crisp Short Axis Labels */}
+        {/* Larger, Crisp Axis Labels (13px bold) */}
         <text
           x={cx}
-          y={cy - maxR - 14}
+          y={cy - maxR - 16}
           textAnchor="middle"
-          fontSize="11"
+          fontSize="13"
           fontWeight="700"
           fill="#243b53"
         >
@@ -183,9 +183,9 @@ export default function BalanceRadarSvg({
 
         <text
           x={cx}
-          y={cy + maxR + 20}
+          y={cy + maxR + 24}
           textAnchor="middle"
-          fontSize="11"
+          fontSize="13"
           fontWeight="700"
           fill="#8a5a14"
         >
@@ -193,10 +193,10 @@ export default function BalanceRadarSvg({
         </text>
 
         <text
-          x={cx + maxR + 10}
-          y={cy + 4}
+          x={cx + maxR + 12}
+          y={cy + 5}
           textAnchor="start"
-          fontSize="11"
+          fontSize="13"
           fontWeight="700"
           fill="#264b3c"
         >
@@ -204,10 +204,10 @@ export default function BalanceRadarSvg({
         </text>
 
         <text
-          x={cx - maxR - 10}
-          y={cy + 4}
+          x={cx - maxR - 12}
+          y={cy + 5}
           textAnchor="end"
-          fontSize="11"
+          fontSize="13"
           fontWeight="700"
           fill="#4c3d5c"
         >
@@ -215,26 +215,26 @@ export default function BalanceRadarSvg({
         </text>
       </svg>
 
-      {/* Ultra-compact legend */}
-      <div className="mt-1 flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#524c42]">
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 border border-[#1a1917] bg-[#243b53]/40" />
+      {/* Legible Legend */}
+      <div className="mt-1 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-[#4a453c] sm:text-sm">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="inline-block h-3 w-3 border border-[#1a1917] bg-[#243b53]/40" />
           {primaryLabel}
         </span>
         {compare && compareLabel && (
-          <span className="inline-flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 border border-dashed border-[#264b3c] bg-[#264b3c]/20" />
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-3 w-3 border border-dashed border-[#264b3c] bg-[#264b3c]/20" />
             {compareLabel}
           </span>
         )}
-        <span className="inline-flex items-center gap-1 text-[#9b3d26]">
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#b54a30]" />
+        <span className="inline-flex items-center gap-1.5 text-[#9b3d26]">
+          <span className="inline-block h-3 w-3 rounded-full bg-[#b54a30]" />
           비워둔 축
         </span>
       </div>
 
       {blindAxes.length > 0 && (
-        <div className="mt-2 w-full rounded-sm bg-[#fbf0ec] px-3 py-1.5 text-center text-[11px] font-semibold text-[#8d311b]">
+        <div className="mt-2.5 w-full rounded-sm bg-[#fbf0ec] px-3.5 py-2 text-center text-xs font-semibold text-[#8d311b] sm:text-sm">
           빈 축: {blindAxes.map((a) => a.name).join(" · ")}
         </div>
       )}
