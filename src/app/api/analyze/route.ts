@@ -1,8 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
 import { CuratedDocument } from "@/types/archive";
 
-const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법과 민주주의 원리에 기반한 중립적 팩트·논리 검증 편집자입니다.
-어느 정파나 진영의 편을 들지 말고, 입력된 뉴스 기사나 시국선언문이 우열 없는 양대 기준인 「헌법과 법률」과 「민주주의가 지향하는 가치」 관점에서 무엇을 말하고 무엇을 놓치고 있는지(논점 이탈, 허수아비 공격, 애매어의 오류, 논점 선취, 동기 추궁, 과잉 일반화, 미끄러운 비탈길, 다수 호소, 흑백논리) 1:1 문단 대조 형식으로 해부하세요.
+export const maxDuration = 60;
+
+const ALLOWED_MODELS = [
+  "gemini-3.1-pro-preview",
+  "gemini-3.8-flash",
+  "gemini-2.5-pro",
+] as const;
+
+type AllowedModel = (typeof ALLOWED_MODELS)[number];
+
+const DEFAULT_MODEL: AllowedModel = "gemini-3.1-pro-preview";
+
+const FALLBACK_CHAIN: Record<AllowedModel, AllowedModel[]> = {
+  "gemini-3.1-pro-preview": ["gemini-3.8-flash", "gemini-2.5-pro"],
+  "gemini-3.8-flash": ["gemini-2.5-pro"],
+  "gemini-2.5-pro": ["gemini-3.8-flash"],
+};
+
+const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이론·비판적 사고(논리학)에 정통한 초당파적 팩트·논리 검증 편집자입니다.
+이 사안(조희대 대법원장 탄핵 및 사법부·국회 권한 충돌)은 극도로 민감한 헌정 쟁점이므로 아래 4대 중립성 수칙을 절대적으로 준수하세요.
+
+[절대 중립성 및 검증 수칙]
+1. 우열 없는 양대 기준: 「민주주의가 지향하는 가치」와 「헌법과 법률」 사이에 순위나 우열을 두지 말고, 두 대등한 기둥에서 누락된 지점을 동등한 강도로 짚으세요.
+2. 판정 금지 · 귀속 명시: "이 주장은 틀렸다 / 탄핵이 옳다 / 반대가 옳다"고 판정하지 마세요. 모든 반론과 법리 쟁점은 반드시 "피청구인·법조계 측에서는 ~라고 반박한다", "소추·시민사회 측에서는 ~라고 지적한다"처럼 출처·관점을 귀속시켜 서술하세요.
+3. 강철인간화(Steel-Manning) 후 허점 지적: 오류나 비약을 지적하기 전에 해당 문장이 의지하는 합당한 법리·가치 출발점도 짧게 인정한 뒤, 정확히 어느 지점에서 논리적 비약·생략·논점 이탈이 발생하는지 분리해 설명하세요.
+4. 원문 인용 엄격성: excerpt와 highlightSpan은 반드시 사용자가 입력한 원문에 실제로 존재하는 텍스트만 그대로 사용하며, 원문에 없는 발언이나 사실을 지어내지 마세요.
 
 6대 핵심 쟁점 코드:
 - I1: 12·3 비상계엄 당시 사법권 수호 조치 부작위 논란
@@ -15,15 +39,15 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법과 민주주의 원리
 허용된 fallacyIds 값 (이 목록 외의 문자열 금지):
 "red_herring", "straw_man", "equivocation", "begging_question", "appeal_to_motive", "overgeneralization", "slippery_slope", "ad_populum", "false_dilemma"
 
-반드시 아래 JSON 스키마만 출력하세요 (마크다운 펜스 없이 순수 JSON):
+반드시 아래 JSON 스키마만 출력하세요 (마크다운 코드 펜스 없이 순수 JSON):
 {
-  "title": "입력 텍스트의 요약 제목",
+  "title": "입력 텍스트의 중립적 요약 제목",
   "subtitle": "핵심 논지 한 줄 요약",
   "stance": "pro_impeachment" | "anti_impeachment" | "third_position" | "media_framing",
   "stanceLabel": "추정 입장 라벨 (예: 탄핵 찬성 성향 / 탄핵 반대 성향 / 복합 비판 / 언론 보도)",
-  "summary": "2문장 이내의 중립적 요약",
-  "coveredIssues": ["I1", ...],
-  "omittedIssues": ["I3", ...],
+  "summary": "2문장 이내의 건조하고 중립적인 요약",
+  "coveredIssues": ["I1"],
+  "omittedIssues": ["I3"],
   "overallBlindspotNote": "이 글만 읽었을 때 독자가 놓치기 쉬운 핵심 사각지대 2~3문장",
   "focusProfile": {
     "p1Impeachment": 0~100 숫자 (헌법 제65조·위법 책임 언급 비중),
@@ -35,11 +59,11 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법과 민주주의 원리
     {
       "id": "ai-f1",
       "stageLabel": "1. 출발 전제",
-      "headline": "짧은 핵심 명제",
-      "detail": "1문장 설명",
+      "headline": "25자 이내의 짧고 선명한 핵심 명제",
+      "detail": "1~2문장 중립 설명",
       "status": "solid" | "fractured" | "detour",
       "fractureLabel": "오류나 비약이 있을 때만 예: ⚡ 애매어의 오류",
-      "droppedUnderBridge": "이 단계에서 생략된 법조문이나 반론(있을 때만)",
+      "droppedUnderBridge": "이 단계에서 생략된 법조문이나 반론(있을 때만, 45자 이내)",
       "linkedParagraphId": "ai-p1"
     }
   ],
@@ -52,7 +76,7 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법과 민주주의 원리
       "highlightSpan": "오류나 비약이 두드러진 원문 내 정확한 부분 문자열(없으면 빈 문자열)",
       "addressedIssues": ["I1"],
       "fallacyIds": ["equivocation"],
-      "fallacyAnalysis": "포착된 논리적 오류 또는 프레이밍에 대한 중립적 분석",
+      "fallacyAnalysis": "강철인간화 + 포착된 논리적 오류 또는 프레이밍에 대한 중립적 분석",
       "principle1Omission": {
         "missingArticles": ["헌법 제65조", "헌법 제103조"],
         "explanation": "헌법과 법률 관점에서 이 문단이 생략한 법조문·법리·사실관계"
@@ -71,12 +95,43 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법과 민주주의 원리
   ]
 }`;
 
+async function callGeminiModel(
+  model: string,
+  apiKey: string,
+  userPrompt: string
+) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+    model
+  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  return fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: SYSTEM_INSTRUCTION }],
+      },
+      contents: [
+        {
+          role: "user",
+          parts: [{ text: userPrompt }],
+        },
+      ],
+      generationConfig: {
+        temperature: 0.1,
+        responseMimeType: "application/json",
+      },
+    }),
+  });
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as {
       text?: string;
       title?: string;
       apiKey?: string;
+      model?: string;
     };
 
     const text = body.text?.trim();
@@ -98,49 +153,62 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-      resolvedKey
-    )}`;
+    const envDefault = process.env.GEMINI_MODEL as AllowedModel | undefined;
+    const requestedModel: AllowedModel = ALLOWED_MODELS.includes(
+      body.model as AllowedModel
+    )
+      ? (body.model as AllowedModel)
+      : envDefault && ALLOWED_MODELS.includes(envDefault)
+        ? envDefault
+        : DEFAULT_MODEL;
+
+    const candidateModels: AllowedModel[] = [
+      requestedModel,
+      ...FALLBACK_CHAIN[requestedModel],
+    ];
 
     const userPrompt = `${
       body.title ? `제목: ${body.title}\n\n` : ""
-    }아래 뉴스 기사 또는 시국선언문을 우열 없는 양대 기준(헌법과 법률 · 민주주의가 지향하는 가치)으로 1:1 문단 대조 분석해 주세요:\n\n${text.slice(
+    }아래 뉴스 기사 또는 시국선언문을 우열 없는 양대 기준(민주주의가 지향하는 가치 · 헌법과 법률)으로 1:1 문단 대조 분석해 주세요:\n\n${text.slice(
       0,
       8000
     )}`;
 
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: SYSTEM_INSTRUCTION }],
-        },
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: userPrompt }],
-          },
-        ],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: "application/json",
-        },
-      }),
-    });
+    let finalRes: Response | null = null;
+    let usedModel: string = requestedModel;
+    let lastErrText = "";
 
-    if (!res.ok) {
-      const errText = await res.text();
+    for (const candidate of candidateModels) {
+      const res = await callGeminiModel(candidate, resolvedKey, userPrompt);
+      if (res.ok) {
+        finalRes = res;
+        usedModel = candidate;
+        break;
+      }
+      lastErrText = await res.text();
+      // Only auto-fallback on 404 (model unavailable on key tier) or 429/503 transient capacity
+      if (res.status !== 404 && res.status !== 429 && res.status !== 503) {
+        return NextResponse.json(
+          {
+            error: `Gemini API 호출에 실패했습니다 (HTTP ${res.status}, 모델: ${candidate}). API 키 유효성을 확인해 주세요.`,
+            detail: lastErrText.slice(0, 300),
+          },
+          { status: 502 }
+        );
+      }
+    }
+
+    if (!finalRes) {
       return NextResponse.json(
         {
-          error: `Gemini API 호출에 실패했습니다 (HTTP ${res.status}). API 키 유효성 또는 할당량을 확인해 주세요.`,
-          detail: errText.slice(0, 300),
+          error: `요청한 모델(${candidateModels.join(" → ")}) 호출에 실패했습니다. API 키 권한 또는 할당량을 확인해 주세요.`,
+          detail: lastErrText.slice(0, 300),
         },
         { status: 502 }
       );
     }
 
-    const data = await res.json();
+    const data = await finalRes.json();
     const rawJsonText: string | undefined =
       data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
@@ -158,13 +226,12 @@ export async function POST(request: NextRequest) {
       title: parsed.title || body.title || "사용자 입력 문서 AI 정밀 분석",
       subtitle:
         parsed.subtitle ||
-        "헌법·법률과 민주주의 가치 기준 AI 1:1 문단 대조 결과",
+        "민주주의 가치와 헌법·법률 기준 AI 1:1 문단 대조 결과",
       stance: parsed.stance || "media_framing",
-      stanceLabel: parsed.stanceLabel || "AI 정밀 분석",
+      stanceLabel: parsed.stanceLabel || `AI 정밀 분석 (${usedModel})`,
       author: "사용자 입력 원문",
       date: new Date().toISOString().slice(0, 10).replace(/-/g, "."),
-      sourceNote:
-        "사용자가 직접 붙여넣은 텍스트를 Gemini AI가 구조화한 결과입니다. 최종 사실관계는 1차 원문과 대조해 확인하세요.",
+      sourceNote: `사용자가 입력한 텍스트를 ${usedModel} 모델로 구조화한 결과입니다. 최종 사실관계는 1차 원문과 대조해 확인하세요.`,
       summary: parsed.summary || "",
       coveredIssues: Array.isArray(parsed.coveredIssues)
         ? parsed.coveredIssues
@@ -184,7 +251,12 @@ export async function POST(request: NextRequest) {
       paragraphs: Array.isArray(parsed.paragraphs) ? parsed.paragraphs : [],
     };
 
-    return NextResponse.json({ document: normalized });
+    return NextResponse.json({
+      document: normalized,
+      usedModel,
+      requestedModel,
+      fellBack: usedModel !== requestedModel,
+    });
   } catch (err) {
     return NextResponse.json(
       {

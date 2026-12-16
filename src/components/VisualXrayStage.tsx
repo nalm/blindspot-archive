@@ -41,7 +41,23 @@ interface ActiveInspection {
   curatedDoc?: CuratedDocument;
   localResult?: LocalAnalysisResult;
   aiDoc?: CuratedDocument;
+  usedAiModel?: string;
 }
+
+const AI_MODEL_OPTIONS = [
+  {
+    id: "gemini-3.1-pro-preview",
+    label: "Gemini 3.1 Pro (권장 · 민감 사안 심층 추론)",
+  },
+  {
+    id: "gemini-3.8-flash",
+    label: "Gemini 3.8 Flash (고속 안정형)",
+  },
+  {
+    id: "gemini-2.5-pro",
+    label: "Gemini 2.5 Pro (안정 호환형)",
+  },
+] as const;
 
 const QUICK_EXAMPLES = [
   { id: "doc-assembly-impeachment", label: "국회 탄핵소추안", tag: "찬성" },
@@ -65,6 +81,9 @@ export default function VisualXrayStage() {
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [customApiKey, setCustomApiKey] = useState("");
+  const [selectedModel, setSelectedModel] = useState<string>(
+    "gemini-3.1-pro-preview"
+  );
 
   async function handleUrlSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -160,6 +179,7 @@ export default function VisualXrayStage() {
           title: inspection.title,
           text: inspection.rawText,
           apiKey: customApiKey.trim() || undefined,
+          model: selectedModel,
         }),
       });
       const data = await res.json();
@@ -167,8 +187,15 @@ export default function VisualXrayStage() {
         setAiError(data.error || "AI 정밀 분석에 실패했습니다.");
       } else if (data.document) {
         setInspection((prev) =>
-          prev ? { ...prev, aiDoc: data.document } : prev
+          prev
+            ? {
+                ...prev,
+                aiDoc: data.document,
+                usedAiModel: data.usedModel || selectedModel,
+              }
+            : prev
         );
+        setOpenDrawer("sentences");
       }
     } catch {
       setAiError("AI 분석 서버에 연결하지 못했습니다.");
@@ -508,6 +535,21 @@ export default function VisualXrayStage() {
             <span className="rounded-sm bg-[#1a1917] px-2.5 py-0.5 font-semibold text-[#fdfbf7]">
               {inspection.sourceLabel}
             </span>
+            {inspection.usedAiModel ? (
+              <span className="inline-flex items-center gap-1 rounded-sm border border-[#bfd0df] bg-[#ebf0f5] px-2 py-0.5 font-mono font-semibold text-[#243b53]">
+                <Sparkles className="h-3 w-3" />
+                {inspection.usedAiModel} 정밀 분석 완료
+              </span>
+            ) : inspection.kind === "custom" ? (
+              <button
+                type="button"
+                onClick={() => setOpenDrawer("deepdive")}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-sm border border-[#bfd0df] bg-[#f4f7fa] px-2 py-0.5 font-semibold text-[#243b53] hover:bg-[#e5eef6]"
+              >
+                <Sparkles className="h-3 w-3" />
+                <span>로컬 규칙 분석 중 · Pro AI 정밀 해부 열기 →</span>
+              </button>
+            ) : null}
             {inspection.sourceUrl && (
               <a
                 href={inspection.sourceUrl}
@@ -1018,14 +1060,31 @@ export default function VisualXrayStage() {
                   </Link>
                 </div>
               ) : (
-                <div className="mt-2 space-y-3">
+                <div className="mt-2.5 space-y-3 text-sm">
                   <p className="leading-relaxed text-[#354c63]">
-                    가져온 본문의 문맥적 비약과 문단별 반론을 Gemini AI로 1:1
-                    해부합니다.
+                    민감한 헌정 사안의 맥락적 비약과 양측 반론을 놓치지 않도록
+                    기본 추론 모델로 <strong>Gemini 3.1 Pro</strong>를
+                    사용합니다. (API 키 권한에 따라 자동 폴백 지원)
                   </p>
                   <div>
-                    <label className="flex items-center gap-1 font-medium text-[#243b53]">
-                      <KeyRound className="h-3 w-3" />
+                    <label className="block text-xs font-semibold text-[#243b53]">
+                      분석 모델 선택
+                    </label>
+                    <select
+                      value={selectedModel}
+                      onChange={(e) => setSelectedModel(e.target.value)}
+                      className="mt-1 w-full rounded-sm border border-[#bfd0df] bg-[#fdfbf7] px-2.5 py-2 text-sm font-medium text-[#1a1917]"
+                    >
+                      {AI_MODEL_OPTIONS.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="flex items-center gap-1 text-xs font-semibold text-[#243b53]">
+                      <KeyRound className="h-3.5 w-3.5" />
                       <span>임시 Gemini API 키 (서버 설정 시 비워둠)</span>
                     </label>
                     <input
@@ -1033,27 +1092,29 @@ export default function VisualXrayStage() {
                       value={customApiKey}
                       onChange={(e) => setCustomApiKey(e.target.value)}
                       placeholder="AIza..."
-                      className="mt-1 w-full rounded-sm border border-[#bfd0df] bg-[#fdfbf7] px-2.5 py-1.5 font-mono text-xs text-[#1a1917]"
+                      className="mt-1 w-full rounded-sm border border-[#bfd0df] bg-[#fdfbf7] px-3 py-2 font-mono text-base text-[#1a1917]"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={runOptionalGeminiAi}
                     disabled={aiLoading}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#243b53] px-4 py-2 font-semibold text-[#fdfbf7] hover:bg-[#1a2b3c] disabled:opacity-50"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#243b53] px-4 py-2.5 text-sm font-semibold text-[#fdfbf7] hover:bg-[#1a2b3c] disabled:opacity-50"
                   >
                     {aiLoading ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      <Sparkles className="h-3.5 w-3.5" />
+                      <Sparkles className="h-4 w-4" />
                     )}
                     <span>
-                      {aiLoading ? "AI 분석 생성 중..." : "Gemini AI로 해부"}
+                      {aiLoading
+                        ? "Pro 모델로 문맥 심층 해부 중..."
+                        : "선택한 모델로 문단 정밀 해부"}
                     </span>
                   </button>
                   {aiError && (
-                    <div className="flex items-start gap-1.5 rounded-sm border border-[#e3b7a8] bg-[#fbf0ec] p-2.5 text-[#8d311b]">
-                      <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    <div className="flex items-start gap-1.5 rounded-sm border border-[#e3b7a8] bg-[#fbf0ec] p-3 text-xs text-[#8d311b]">
+                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>{aiError}</span>
                     </div>
                   )}
