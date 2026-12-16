@@ -564,17 +564,21 @@ export default function VisualXrayStage() {
               </div>
 
               <div className="my-4 flex flex-col items-center justify-center gap-2.5 py-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="rounded-sm border-2 border-[#1a1917] bg-[#fdfbf7] px-2.5 py-1.5 text-xs font-bold text-[#1a1917]">
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="shrink-0 rounded-sm border-2 border-[#1a1917] bg-[#fdfbf7] px-2.5 py-1.5 text-xs font-bold text-[#1a1917]">
                     전제
                   </span>
-                  <span className="text-sm font-bold text-[#1a1917]">→</span>
-                  <span className="inline-flex items-center gap-1 rounded-sm border-2 border-dashed border-[#b54a30] bg-[#fbf0ec] px-2.5 py-1.5 text-xs font-bold text-[#9b3d26]">
-                    <Zap className="h-3.5 w-3.5" />
+                  <span className="shrink-0 text-sm font-bold text-[#1a1917]">
+                    →
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-sm border-2 border-dashed border-[#b54a30] bg-[#fbf0ec] px-2 py-1.5 text-xs font-bold text-[#9b3d26]">
+                    <Zap className="h-3.5 w-3.5 shrink-0" />
                     비약·이탈
                   </span>
-                  <span className="text-sm font-bold text-[#b54a30]">⚡→</span>
-                  <span className="rounded-sm border-2 border-[#1a1917] bg-[#fdfbf7] px-2.5 py-1.5 text-xs font-bold text-[#1a1917]">
+                  <span className="shrink-0 text-sm font-bold text-[#b54a30]">
+                    ⚡→
+                  </span>
+                  <span className="shrink-0 rounded-sm border-2 border-[#1a1917] bg-[#fdfbf7] px-2.5 py-1.5 text-xs font-bold text-[#1a1917]">
                     결론
                   </span>
                 </div>
