@@ -10,12 +10,10 @@ import {
   FileText,
   Globe,
   KeyRound,
-  Landmark,
   Layers,
   Link2,
   Loader2,
   RotateCcw,
-  Scale,
   ScanEye,
   Sparkles,
   Zap,
@@ -368,269 +366,130 @@ export default function VisualXrayStage() {
           </div>
         </div>
 
-        {/* HERO-SCALE VISUAL ANALYSIS CRITERIA (Prominent, No Hierarchy!) */}
-        <section className="rounded-sm border-2 border-[#252320] bg-[#fdfbf7] p-6 shadow-sm sm:p-8">
-          {/* Bold Section Header */}
-          <div className="flex flex-col gap-2 border-b-2 border-[#252320] pb-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span className="inline-block rounded-sm bg-[#1a1917] px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#fdfbf7]">
-                ANALYSIS CRITERIA · 우열 없는 양대 기준
-              </span>
-              <h2 className="font-editorial mt-2 text-2xl font-bold tracking-tight text-[#1a1917] sm:text-[26px]">
-                어느 편도 먼저 세우지 않고, 두 기둥을 나란히 비춥니다
-              </h2>
-            </div>
-            <p className="text-xs font-medium text-[#5a544a] sm:text-right">
-              순위를 매기지 않는 대등한 검증 프레임
-              <br />
-              <span className="text-[#9b3d26]">
-                찬·반 판정 대신 비워둔 논리만 표시
-              </span>
-            </p>
+        {/* IMAGE-FIRST ANALYSIS CRITERIA SHOWCASE (Minimal Text, Editorial Art) */}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#252320] pb-3">
+            <h2 className="font-editorial text-xl font-bold tracking-tight text-[#1a1917] sm:text-2xl">
+              이렇게 비춥니다
+            </h2>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cfc7b6] bg-[#fdfbf7] px-3 py-1 text-xs font-semibold text-[#3d3932]">
+              <span>우열 없는 기준</span>
+              <span className="text-[#aba292]">·</span>
+              <span className="text-[#264b3c]">민주주의</span>
+              <span>⚖️</span>
+              <span className="text-[#243b53]">헌법과 법률</span>
+            </span>
           </div>
 
-          {/* TWO CO-EQUAL PILLARS (No 1st/2nd Ranking!) */}
-          <div className="mt-6 grid grid-cols-1 items-stretch gap-4 md:grid-cols-11">
-            {/* Pillar: 민주주의가 지향하는 가치 */}
-            <div className="flex flex-col justify-between rounded-sm border border-[#b9d2c4] border-t-4 border-t-[#264b3c] bg-[#f3f8f5] p-5 md:col-span-5">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-[#264b3c]">
-                    대등 기준 · 민주주의
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {/* Card 1: Co-Equal Balance */}
+            <article className="flex flex-col overflow-hidden rounded-sm border border-[#d6cebc] bg-[#fdfbf7] transition-shadow hover:shadow-md">
+              <div className="aspect-video w-full overflow-hidden border-b border-[#e5dfd2] bg-[#faf8f3]">
+                <img
+                  src="/images/criteria-balance.jpg"
+                  alt="민주주의와 헌법과 법률이 수평을 이루는 균형 저울 일러스트"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-4 text-center">
+                <div>
+                  <span className="font-mono text-[10px] font-bold tracking-widest text-[#756e62]">
+                    CRITERION · 우열 없음
                   </span>
-                  <Landmark className="h-5 w-5 text-[#264b3c]" />
+                  <h3 className="font-editorial mt-1 text-lg font-bold text-[#1a1917]">
+                    민주주의 ⚖️ 헌법과 법률
+                  </h3>
                 </div>
-                <h3 className="font-editorial mt-1.5 text-xl font-bold text-[#183328]">
-                  민주주의가 지향하는 가치
-                </h3>
-              </div>
 
-              <div className="my-4 flex items-center justify-between gap-2 rounded-sm border border-[#c3d9cc] bg-[#fdfbf7] px-3 py-2.5 text-xs font-bold">
-                <span className="text-[#264b3c]">민주적 통제 · 신뢰</span>
-                <span className="font-mono text-[#7c7467]">↔</span>
-                <span className="text-[#4c3d5c]">숙의 절차 · 권력 절제</span>
-              </div>
-
-              <p className="text-xs leading-relaxed text-[#2d4a3d] sm:text-[13px]">
-                선출되지 않은 권력에 대한 견제와 사법 신뢰 회복, 그리고 다수결
-                이전의 충분한 공론화·절차적 정당성이 함께 살아 있는지 살핍니다.
-              </p>
-            </div>
-
-            {/* Center Equal Fulcrum */}
-            <div className="flex items-center justify-center md:col-span-1">
-              <div className="flex flex-row items-center gap-2 rounded-full border border-[#cfc7b6] bg-[#efeae0] px-3 py-1.5 text-center md:flex-col md:rounded-sm md:px-2 md:py-4">
-                <span className="text-lg leading-none">⚖️</span>
-                <span className="font-mono text-[10px] font-bold leading-tight text-[#4a453c]">
-                  우열
-                  <br className="hidden md:inline" /> 없음
-                </span>
-              </div>
-            </div>
-
-            {/* Pillar: 헌법과 법률 */}
-            <div className="flex flex-col justify-between rounded-sm border border-[#c2d1df] border-t-4 border-t-[#243b53] bg-[#f3f7fb] p-5 md:col-span-5">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-[#243b53]">
-                    대등 기준 · 법치주의
-                  </span>
-                  <Scale className="h-5 w-5 text-[#243b53]" />
+                <div className="mt-3.5 space-y-1.5 text-[11px] font-semibold">
+                  <div className="flex items-center justify-between rounded-sm bg-[#eef5f1] px-2.5 py-1.5 text-[#204234]">
+                    <span>민주주의</span>
+                    <span>통제 · 신뢰 ↔ 숙의 · 절제</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-sm bg-[#eef3f8] px-2.5 py-1.5 text-[#1f354d]">
+                    <span>헌법·법률</span>
+                    <span>65조 책임 ↕ 103조 독립</span>
+                  </div>
                 </div>
-                <h3 className="font-editorial mt-1.5 text-xl font-bold text-[#192c40]">
-                  헌법과 법률
-                </h3>
               </div>
+            </article>
 
-              <div className="my-4 flex items-center justify-between gap-2 rounded-sm border border-[#c5d4e2] bg-[#fdfbf7] px-3 py-2.5 text-xs font-bold">
-                <span className="text-[#243b53]">헌법 제65조 (위법 책임)</span>
-                <span className="font-mono text-[#7c7467]">↕</span>
-                <span className="text-[#8a5a14]">헌법 제103조 (재판 독립)</span>
+            {/* Card 2: Logic Fracture X-Ray */}
+            <article className="flex flex-col overflow-hidden rounded-sm border border-[#d6cebc] bg-[#fdfbf7] transition-shadow hover:shadow-md">
+              <div className="aspect-video w-full overflow-hidden border-b border-[#e5dfd2] bg-[#faf8f3]">
+                <img
+                  src="/images/criteria-xray.jpg"
+                  alt="끊어진 아치 다리의 틈을 돋보기 X-Ray로 비춰 빠진 돌을 드러내는 일러스트"
+                  className="h-full w-full object-cover"
+                />
               </div>
-
-              <p className="text-xs leading-relaxed text-[#2c4257] sm:text-[13px]">
-                탄핵 요건인 ‘중대한 헌법·법률 위반’ 입증 여부와 법관의 재판상
-                독립, 대법관 제청·국회 증언·예산 관련 실정법 근거를 대조합니다.
-              </p>
-            </div>
-          </div>
-
-          {/* 3 AMPLIFIED VISUAL LENSES */}
-          <div className="mt-6 grid grid-cols-1 gap-5 border-t border-[#e2dacb] pt-6 md:grid-cols-3">
-            {/* Lens 1: 4-Axis Compass Schematic */}
-            <div className="flex flex-col justify-between rounded-sm border border-[#d9d1c0] bg-[#faf8f3] p-5">
-              <div>
-                <div className="font-mono text-[11px] font-bold text-[#243b53]">
-                  LENS A · 4축 사각지대 지도
+              <div className="flex flex-1 flex-col justify-between p-4 text-center">
+                <div>
+                  <span className="font-mono text-[10px] font-bold tracking-widest text-[#9b3d26]">
+                    X-RAY · 논리 단절
+                  </span>
+                  <h3 className="font-editorial mt-1 text-lg font-bold text-[#1a1917]">
+                    어디서 비약 · 이탈했나
+                  </h3>
                 </div>
-                <h3 className="mt-1 text-base font-bold text-[#1a1917]">
-                  어느 축을 비워두었는가
-                </h3>
-              </div>
 
-              <div className="my-4 flex justify-center">
-                <svg viewBox="0 0 220 132" className="h-32 w-56">
-                  <polygon
-                    points="110,18 166,66 110,114 54,66"
-                    fill="#fbf0ec"
-                    stroke="#d4b5aa"
-                    strokeWidth="1.2"
-                    strokeDasharray="3 2"
-                  />
-                  <line
-                    x1="110"
-                    y1="18"
-                    x2="110"
-                    y2="114"
-                    stroke="#bfb7a7"
-                    strokeWidth="1"
-                  />
-                  <line
-                    x1="54"
-                    y1="66"
-                    x2="166"
-                    y2="66"
-                    stroke="#bfb7a7"
-                    strokeWidth="1"
-                  />
-                  <polygon
-                    points="110,26 156,66 110,74 96,66"
-                    fill="#243b53"
-                    fillOpacity="0.34"
-                    stroke="#1a1917"
-                    strokeWidth="2"
-                  />
-                  <circle cx="110" cy="74" r="4.2" fill="#b54a30" />
-                  <circle cx="96" cy="66" r="4.2" fill="#b54a30" />
-                  <text
-                    x="110"
-                    y="12"
-                    textAnchor="middle"
-                    fontSize="9.5"
-                    fontWeight="700"
-                    fill="#243b53"
-                  >
-                    헌법 65조(책임)
-                  </text>
-                  <text
-                    x="110"
-                    y="128"
-                    textAnchor="middle"
-                    fontSize="9.5"
-                    fontWeight="700"
-                    fill="#8a5a14"
-                  >
-                    헌법 103조(독립)
-                  </text>
-                  <text
-                    x="171"
-                    y="70"
-                    textAnchor="start"
-                    fontSize="9.5"
-                    fontWeight="700"
-                    fill="#264b3c"
-                  >
-                    통제
-                  </text>
-                  <text
-                    x="49"
-                    y="70"
-                    textAnchor="end"
-                    fontSize="9.5"
-                    fontWeight="700"
-                    fill="#4c3d5c"
-                  >
-                    숙의
-                  </text>
-                </svg>
-              </div>
-
-              <p className="text-xs leading-relaxed text-[#4b453c]">
-                한쪽 축에만 치우치면 반대편에{" "}
-                <strong className="text-[#9b3d26]">빗금 사각지대</strong>와 붉은
-                점이 즉시 드러납니다.
-              </p>
-            </div>
-
-            {/* Lens 2: Logic Fracture Bridge Schematic */}
-            <div className="flex flex-col justify-between rounded-sm border border-[#d9d1c0] bg-[#faf8f3] p-5">
-              <div>
-                <div className="font-mono text-[11px] font-bold text-[#9b3d26]">
-                  LENS B · 논리 단절 X-Ray
+                <div className="mt-3.5 flex flex-wrap justify-center gap-1.5 text-[11px] font-semibold">
+                  {["논점 이탈", "허수아비 축소", "동기 추궁", "당위 혼동", "미끄러운 비탈길"].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-sm border border-[#e3c3b8] bg-[#fbf3ef] px-2 py-1 text-[#8d311b]"
+                      >
+                        {tag}
+                      </span>
+                    )
+                  )}
                 </div>
-                <h3 className="mt-1 text-base font-bold text-[#1a1917]">
-                  어디서 비약·논점 이탈이 생겼나
-                </h3>
               </div>
+            </article>
 
-              <div className="my-4 flex flex-col items-center justify-center gap-2.5 py-2">
-                <div className="flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="shrink-0 rounded-sm border-2 border-[#1a1917] bg-[#fdfbf7] px-2.5 py-1.5 text-xs font-bold text-[#1a1917]">
-                    전제
+            {/* Card 3: Missing Issue Slots */}
+            <article className="flex flex-col overflow-hidden rounded-sm border border-[#d6cebc] bg-[#fdfbf7] transition-shadow hover:shadow-md">
+              <div className="aspect-video w-full overflow-hidden border-b border-[#e5dfd2] bg-[#faf8f3]">
+                <img
+                  src="/images/criteria-missing.jpg"
+                  alt="일부 퍼즐만 채워지고 나머지 빈칸이 점선으로 표시된 쟁점 보드 일러스트"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between p-4 text-center">
+                <div>
+                  <span className="font-mono text-[10px] font-bold tracking-widest text-[#243b53]">
+                    BLINDSPOT · 빈칸 체크
                   </span>
-                  <span className="shrink-0 text-sm font-bold text-[#1a1917]">
-                    →
-                  </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-sm border-2 border-dashed border-[#b54a30] bg-[#fbf0ec] px-2 py-1.5 text-xs font-bold text-[#9b3d26]">
-                    <Zap className="h-3.5 w-3.5 shrink-0" />
-                    비약·이탈
-                  </span>
-                  <span className="shrink-0 text-sm font-bold text-[#b54a30]">
-                    ⚡→
-                  </span>
-                  <span className="shrink-0 rounded-sm border-2 border-[#1a1917] bg-[#fdfbf7] px-2.5 py-1.5 text-xs font-bold text-[#1a1917]">
-                    결론
-                  </span>
+                  <h3 className="font-editorial mt-1 text-lg font-bold text-[#1a1917]">
+                    무엇을 안 말했나
+                  </h3>
                 </div>
-                <div className="h-4 border-l-2 border-dashed border-[#c2593e]" />
-                <span className="rounded-sm bg-[#2a2320] px-3 py-1.5 text-[11px] font-semibold text-[#f4d8ce]">
-                  ↓ 다리 아래 빠진 반론 · 법조문
-                </span>
-              </div>
 
-              <p className="text-xs leading-relaxed text-[#4b453c]">
-                논점 이탈·허수아비 축소·동기 추궁·당위 혼동 등{" "}
-                <strong>9가지 오류 지점</strong>을 끊어진 선으로 찍습니다.
-              </p>
-            </div>
-
-            {/* Lens 3: 6-Issue Missing Slots Schematic */}
-            <div className="flex flex-col justify-between rounded-sm border border-[#d9d1c0] bg-[#faf8f3] p-5">
-              <div>
-                <div className="font-mono text-[11px] font-bold text-[#264b3c]">
-                  LENS C · 6대 쟁점 빈칸 체크
-                </div>
-                <h3 className="mt-1 text-base font-bold text-[#1a1917]">
-                  무엇을 슬쩍 건너뛰었나
-                </h3>
-              </div>
-
-              <div className="my-4 grid grid-cols-2 gap-2">
-                {SIX_ISSUES.map((issue, idx) => {
-                  const sampleCovered = idx === 0 || idx === 1;
-                  return (
-                    <div
-                      key={issue.id}
-                      className={`flex items-center justify-between rounded-sm border px-2 py-1.5 text-[11px] font-semibold ${
-                        sampleCovered
+                <div className="mt-3.5 grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+                  {[
+                    { label: "계엄", on: true },
+                    { label: "선거법", on: true },
+                    { label: "제청", on: false },
+                    { label: "내란재판", on: false },
+                    { label: "증언거부", on: false },
+                    { label: "예산", on: false },
+                  ].map((item) => (
+                    <span
+                      key={item.label}
+                      className={`rounded-sm border px-1.5 py-1 ${
+                        item.on
                           ? "border-[#1a1917] bg-[#1a1917] text-[#fdfbf7]"
                           : "border-dashed border-[#c7755e] bg-[#fbf0ec] text-[#9b3d26]"
                       }`}
                     >
-                      <span className="truncate">{issue.shortTitle}</span>
-                      <span className="ml-1 font-mono">
-                        {sampleCovered ? "●" : "○"}
-                      </span>
-                    </div>
-                  );
-                })}
+                      {item.on ? "●" : "○"} {item.label}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              <p className="text-xs leading-relaxed text-[#4b453c]">
-                계엄·재판·제청·증언·예산 <strong>6대 핵심 쟁점</strong> 중
-                다룬 칸(●)과 생략한 칸(○)을 즉시 대조합니다.
-              </p>
-            </div>
+            </article>
           </div>
         </section>
       </div>
