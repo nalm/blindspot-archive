@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper-bg: #f6f3ec;
+  --paper-card: #fdfbf7;
+  --paper-subtle: #ede8dc;
+  --ink-primary: #1a1917;
+  --ink-secondary: #4e4940;
+  --ink-muted: #767066;
+  --rule-light: #ddd6c7;
+  --rule-dark: #252320;
+  --p1-color: #243b53;
+  --p1-tint: #ebf0f5;
+  --p2-color: #264b3c;
+  --p2-tint: #eaf2ee;
+  --alert-color: #9b3d26;
+  --alert-tint: #fbf0ec;
+  --warn-color: #8a5a14;
+  --warn-tint: #faf3e4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--paper-bg);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-noto-sans-kr), "Noto Sans KR", sans-serif;
+  --font-serif: var(--font-noto-serif-kr), "Noto Serif KR", Georgia, serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-noto-sans-kr), "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: var(--font-noto-serif-kr), "Noto Serif KR", Georgia, serif;
+}
+
+.double-rule-top {
+  border-top: 3px double var(--rule-dark);
+}
+
+.double-rule-bottom {
+  border-bottom: 3px double var(--rule-dark);
+}
+
+/* Highlight underline for logical fallacy / blindspot spans */
+.blindspot-mark {
+  background-color: #f9e4dc;
+  border-bottom: 2px solid #b54a30;
+  padding: 0 2px;
+  border-radius: 2px;
 }

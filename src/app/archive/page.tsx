@@ -1,0 +1,28 @@
+import { CURATED_DOCUMENTS } from "@/data/documents";
+import HomeConstellation from "@/components/HomeConstellation";
+import CoverageMatrix from "@/components/CoverageMatrix";
+import ArchiveExplorer from "@/components/ArchiveExplorer";
+
+export default function ArchivePage() {
+  return (
+    <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 lg:px-8">
+      <header className="double-rule-top double-rule-bottom py-6">
+        <p className="font-mono text-xs uppercase tracking-widest text-[#767066]">
+          Curated Archive · 2026.12.10 조희대 대법원장 탄핵 공론장
+        </p>
+        <h1 className="font-editorial mt-2 text-2xl font-bold text-[#1a1917] sm:text-3xl">
+          8개 대표 문서 아카이브 &amp; 6대 쟁점 커버리지
+        </h1>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#4f493f]">
+          국회 탄핵소추안, 대법원장 측 반박, 법원장회의·법조계·대학가 시국선언,
+          민변·참여연대 제3입장, 언론 보도 프레이밍을 한곳에서 비교하고 문단별
+          1:1 스플릿 뷰로 탐색합니다.
+        </p>
+      </header>
+
+      <HomeConstellation documents={CURATED_DOCUMENTS} />
+      <CoverageMatrix documents={CURATED_DOCUMENTS} />
+      <ArchiveExplorer documents={CURATED_DOCUMENTS} />
+    </div>
+  );
+}

@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 사각지대 검증실 (Blindspot Archive)
 
-## Getting Started
+하나의 주장·시국선언문·뉴스 기사가 **제1원칙(헌법과 법률)**과 **제2원칙(민주주의가 지향하는 가치)** 관점에서 무엇을 말하고 무엇을 놓치고 있는지(논점 이탈, 허수아비 공격, 애매어의 오류, 미끄러운 비탈길 등) 1:1 문단 대조로 드러내는 큐레이션 아카이브 & 하이브리드 검증 웹앱입니다.
 
-First, run the development server:
+## 주요 기능
+- **큐레이션 아카이브 & 6대 쟁점 커버리지 매트릭스 (`/`)**: 탄핵 찬성·반대·복합 비판(제3입장)·언론 프레이밍 보도 8개 대표 문서가 6대 소추 사유(`I1`~`I6`) 중 무엇을 다루고 무엇을 생략했는지 한눈에 비교합니다.
+- **1:1 대조 스플릿 뷰 (`/doc/[id]`)**: 원문 문단(좌) 옆에 논리 오류 진단, 제1원칙(헌법·법률) 누락, 제2원칙(민주주의 가치) 누락, 상대 측·제3입장 핵심 반론(우)을 나란히 배치합니다.
+- **헌법·6대 쟁점·논리 오류 기준 사전 (`/reference`)**: 헌법 제65조·제103조·제104조 원문, 6대 쟁점 3열 대조표, 9대 논리 오류 사전을 제공합니다.
+- **직접 글 점검실 (`/analyze`)**:
+  - **즉시 로컬 점검 (API 키 불필요)**: 뉴스 기사나 시국선언문을 붙여넣으면 6대 쟁점 누락, 제1·2원칙 언급 균형도, 논리 오류 의심 표현을 즉시 진단합니다.
+  - **선택적 Gemini AI 1:1 정밀 해부**: `.env.local`에 `GEMINI_API_KEY`를 설정하거나 화면에서 임시 키를 입력하면 문단별 1:1 대조 스플릿 뷰를 자동 생성합니다.
+
+## 로컬 실행 방법
 
 ```bash
+# Windows 환경에서 C:\Users\user\.gemini가 다른 드라이브(D:\DevData\.gemini)로의 Junction인 경우,
+# Next.js 16 경로 결합 오류 방지를 위해 실제 경로에서 실행하는 것을 권장합니다.
+cd D:\DevData\.gemini\antigravity\scratch\blindspot-archive
+
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 또는 프로덕션 빌드 후 실행
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+선택적으로 Gemini AI 정밀 분석을 서버 키로 활성화하려면 `.env.example`을 복사해 `.env.local`을 만들고 `GEMINI_API_KEY`를 입력합니다.
