@@ -3,16 +3,22 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { CURATED_DOCUMENTS, DOC_MAP } from "@/data/documents";
 import SplitInspector from "@/components/SplitInspector";
+import { pageMetadata } from "@/lib/site";
+
+type DocumentProps = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: DocumentProps) {
+  const { id } = await params;
+  const doc = DOC_MAP[id];
+  if (!doc) notFound();
+  return pageMetadata(`/doc/${doc.id}`, doc.title, doc.subtitle);
+}
 
 export function generateStaticParams() {
   return CURATED_DOCUMENTS.map((doc) => ({ id: doc.id }));
 }
 
-export default async function DocumentDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function DocumentDetailPage({ params }: DocumentProps) {
   const { id } = await params;
   const doc = DOC_MAP[id];
 

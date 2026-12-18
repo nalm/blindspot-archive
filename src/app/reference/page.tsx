@@ -3,6 +3,13 @@ import { BookOpenCheck, Landmark, Scale, ShieldAlert } from "lucide-react";
 import { PRINCIPLE_ARTICLES, PRINCIPLES_META } from "@/data/principles";
 import { SIX_ISSUES } from "@/data/issues";
 import { FALLACIES, FALLACY_CATEGORIES } from "@/data/fallacies";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "/reference",
+  "헌법과 쟁점 사전",
+  "탄핵 논쟁을 읽을 때 참고할 헌법 조항과 민주주의 원칙, 여섯 가지 쟁점과 논리 오류 유형을 살펴봅니다."
+);
 
 export default function ReferencePage() {
   const p1Articles = PRINCIPLE_ARTICLES.filter((a) => a.principle === "P1_LAW");

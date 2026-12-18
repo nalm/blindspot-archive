@@ -2,6 +2,13 @@ import { CURATED_DOCUMENTS } from "@/data/documents";
 import HomeConstellation from "@/components/HomeConstellation";
 import CoverageMatrix from "@/components/CoverageMatrix";
 import ArchiveExplorer from "@/components/ArchiveExplorer";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "/archive",
+  "조희대 대법원장 탄핵 관련 문서 아카이브",
+  "탄핵소추안과 반박문, 시국선언문, 언론 보도에서 다룬 쟁점과 빠진 쟁점을 비교합니다."
+);
 
 export default function ArchivePage() {
   return (

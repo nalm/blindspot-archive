@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 import HeaderNav from "@/components/HeaderNav";
+import { SITE_URL, shareImage } from "@/lib/site";
 import "./globals.css";
 
 const notoSansKr = Noto_Sans_KR({
@@ -21,8 +22,6 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
-const SITE_URL = "https://impeach.nalm.info";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "사각지대 검증실 | 뉴스·시국선언문 논리·누락 X-Ray 아카이브",
@@ -31,26 +30,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     siteName: "사각지대 검증실 · Blindspot Archive",
     title: "사각지대 검증실 — 기사·시국선언문의 논리 빈틈을 한눈에",
     description:
       "우열 없는 기준(민주주의 ⚖️ 헌법과 법률)으로 어디서 비약·이탈했는지, 무엇을 안 말했는지 시각화합니다.",
-    images: [
-      {
-        url: "/images/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "사각지대 검증실 — 민주주의와 헌법과 법률 기준, 16종 논리 단절 X-Ray, 쟁점 빈칸 체크",
-      },
-    ],
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "사각지대 검증실 — 기사·시국선언문의 논리 빈틈을 한눈에",
     description:
       "우열 없는 기준(민주주의 ⚖️ 헌법과 법률)으로 뉴스·시국선언문의 논리 단절과 누락 쟁점을 비춥니다.",
-    images: ["/images/og-image.png"],
+    images: [shareImage.url],
   },
 };
 
