@@ -6,16 +6,29 @@ export type StanceCategory =
 
 export type IssueId = "I1" | "I2" | "I3" | "I4" | "I5" | "I6";
 
+export type FallacyCategory =
+  | "framing"
+  | "inference"
+  | "evidence"
+  | "rhetoric";
+
 export type FallacyId =
   | "red_herring"
   | "straw_man"
+  | "false_dilemma"
+  | "tu_quoque"
+  | "overgeneralization"
+  | "false_cause"
+  | "false_analogy"
+  | "slippery_slope"
   | "equivocation"
   | "begging_question"
+  | "cherry_picking"
+  | "shifting_burden"
   | "appeal_to_motive"
-  | "overgeneralization"
-  | "slippery_slope"
   | "ad_populum"
-  | "false_dilemma";
+  | "appeal_to_authority"
+  | "appeal_to_emotion";
 
 export interface PrincipleArticle {
   id: string;
@@ -43,6 +56,7 @@ export interface IssueItem {
 
 export interface FallacyDefinition {
   id: FallacyId;
+  category: FallacyCategory;
   name: string;
   englishName: string;
   definition: string;

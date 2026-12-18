@@ -23,13 +23,20 @@ const VALID_ISSUES: readonly IssueId[] = ["I1", "I2", "I3", "I4", "I5", "I6"];
 const VALID_FALLACIES: readonly FallacyId[] = [
   "red_herring",
   "straw_man",
+  "false_dilemma",
+  "tu_quoque",
+  "overgeneralization",
+  "false_cause",
+  "false_analogy",
+  "slippery_slope",
   "equivocation",
   "begging_question",
+  "cherry_picking",
+  "shifting_burden",
   "appeal_to_motive",
-  "overgeneralization",
-  "slippery_slope",
   "ad_populum",
-  "false_dilemma",
+  "appeal_to_authority",
+  "appeal_to_emotion",
 ];
 
 const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이론·비판적 사고(논리학)에 정통한 초당파적 팩트·논리 검증 편집자입니다.
@@ -55,16 +62,27 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이�
 - "I5": 국회 출석·국정감사 증인선서 및 증언 거부 (국회증언감정법)
 - "I6": 대법관 격려금 부당 지급 및 업무추진비 부정 집행 의혹
 
-[허용된 fallacyIds 코드 9종 (반드시 이 9개 영문 코드 중에서만 선택)]
+[허용된 fallacyIds 코드 16종 — 4대 영역 (반드시 이 16개 영문 코드 중에서만 선택)]
+1) 논점 · 프레임 왜곡:
 - "red_herring": 논점 이탈 (핵심 법리·사실 쟁점에서 벗어나 과거사, 주변 감정, 무관한 집단 비판으로 초점을 옮김)
-- "straw_man": 허수아비 공격·논점 축소 (복합적 주장이나 다수 사유 중 일부만 뽑아 전체인 것처럼 단순화하거나 핵심 반대 논거를 통째로 생략한 채 단정함)
-- "equivocation": 애매어의 오류·당위↔실정법 혼동 (정치적·도덕적 책무를 별도 법리 논증 없이 실정법상 위헌·위법 요건 충족과 곧바로 등치시킴)
-- "begging_question": 논점 선취·순환 논증 (심판이나 조사로 입증해야 할 결론인 '명백한 위헌', '명백한 불법·남용'을 이미 확정된 전제로 깔고 전개함)
-- "appeal_to_motive": 동기 추궁·원천 봉쇄 (개별 사실·법리 검증 대신 상대의 정치적 동기·배후·집단 이기주의 규정만으로 주장을 기각함)
+- "straw_man": 허수아비 공격·논점 축소 (복합적 주장이나 다수 사유 중 공격하기 쉬운 일부만 뽑아 전체인 것처럼 단순화·왜곡함)
+- "false_dilemma": 흑백논리·거짓 이분법 (제3의 복합적·절충적 대안이 존재함에도 사안을 양자택일 구도로만 압축함)
+- "tu_quoque": 피장파장·내로남불 물타기 (비판에 정면 답하지 않고 '과거 너희 진영도 똑같았다'며 상대의 위선을 공격해 본질 검증을 회피함)
+2) 근거 · 인과 비약:
 - "overgeneralization": 원칙의 과잉·성급한 일반화 (전체 통계나 특정 영역 원칙을 개별 사건이나 인접 영역 전체로 경계 없이 확장함)
-- "slippery_slope": 미끄러운 비탈길 (중간 제도적 견제 장치를 생략한 채 곧바로 체제·민주주의·제도 붕괴 같은 파국을 단정함)
+- "false_cause": 인과관계 오인·전후 즉 인과 (시간적 선후나 단순 상관만으로 중간 입증 없이 앞 사건을 뒤 사건의 직접 원인·고의적 결과로 단정함)
+- "false_analogy": 거짓 유비·과도한 비유 (시대적·제도적 조건이 본질적으로 다른 과거 독재 탄압이나 타 사례를 현재 사안과 억지로 동일시함)
+- "slippery_slope": 미끄러운 비탈길 (헌재 심판·제도적 견제 장치를 생략한 채 곧바로 체제·민주주의·제도 붕괴 같은 파국을 단정함)
+3) 전제 선취 · 증거 누락:
+- "equivocation": 애매어의 오류·당위↔실정법 혼동 (정치적·도덕적 책무를 별도 법리 논증 없이 실정법상 위헌·위법 요건 충족과 곧바로 등치시킴)
+- "begging_question": 논점 선취·순환 논증 (심판이나 조사로 입증해야 할 결론인 '명백한 위헌·불법·남용'을 이미 확정된 전제로 깔고 전개함)
+- "cherry_picking": 선택적 인용·확증 편향 (자기 입장에 유리한 통계·발언·조항만 취사선택하고 불리한 반증·단서·핵심 반론을 통째로 생략함)
+- "shifting_burden": 입증 책임 전가·무지에 호소 (구체적 증거 없이 의혹을 제기한 뒤 '결백을 스스로 입증하라 / 해명 못 했으니 사실'이라며 책임을 떠넘김)
+4) 동기 · 권위 · 감정 호소:
+- "appeal_to_motive": 동기 추궁·원천 봉쇄 (개별 사실·법리 검증 대신 상대의 정치적 동기·배후·집단 이기주의 규정만으로 주장을 기각함)
 - "ad_populum": 다수에 호소 (법리·사실 논증 대신 표 수, 참여 인원수, 여론조사 지지율 등 숫자의 크기를 정당성 근거로 삼음)
-- "false_dilemma": 흑백논리·거짓 이분법 (제3의 복합적·절충적 대안이 존재함에도 사안을 양자택일 구도로만 압축함)`;
+- "appeal_to_authority": 부적절한 권위 호소 (논증 대신 직함, 학벌, 원로·석학·명문대·단체 명성 등 권위 타이틀에 의존해 결론을 정당화함)
+- "appeal_to_emotion": 감정·공포 호소 (사실·법리 검토 대신 공포, 분노, '볼모', '역사의 죄인' 등 극단적 정서 자극어로 판단을 압박함)`;
 
 const ANALYSIS_WIRE_SCHEMA = {
   type: "object",
@@ -196,7 +214,7 @@ const ANALYSIS_WIRE_SCHEMA = {
           addressedIssues: { type: "array", items: { type: "string" } },
           fallacyIds: {
             type: "array",
-            description: "허용된 9종 영문 오류 코드 중 해당되는 1~2개 (비약이 전혀 없으면 빈 배열)",
+            description: "허용된 16종 영문 오류 코드 중 해당되는 1~2개 (비약이 전혀 없으면 빈 배열)",
             items: { type: "string" },
           },
           fallacyAnalysis: {

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BookOpenCheck, Landmark, Scale, ShieldAlert } from "lucide-react";
 import { PRINCIPLE_ARTICLES, PRINCIPLES_META } from "@/data/principles";
 import { SIX_ISSUES } from "@/data/issues";
-import { FALLACIES } from "@/data/fallacies";
+import { FALLACIES, FALLACY_CATEGORIES } from "@/data/fallacies";
 
 export default function ReferencePage() {
   const p1Articles = PRINCIPLE_ARTICLES.filter((a) => a.principle === "P1_LAW");
@@ -22,8 +22,8 @@ export default function ReferencePage() {
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#4f493f]">
           선언문이나 뉴스 기사가 어떤 법조문과 민주주의 가치를 생략했는지
           판단할 때 기준으로 삼는 우열 없는 양대 기준(헌법과 법률 · 민주주의
-          가치), 6대 소추 사유별 양측 논리, 그리고 공론장에서 반복되는 9가지
-          논리 오류 분류표입니다.
+          가치), 6대 소추 사유별 양측 논리, 그리고 공론장에서 반복되는 4대 영역
+          {FALLACIES.length}가지 논리 오류 분류표입니다.
         </p>
       </header>
 
@@ -184,43 +184,63 @@ export default function ReferencePage() {
         </div>
       </section>
 
-      {/* 9 Fallacies Dictionary */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between border-b-2 border-[#9b3d26] pb-2">
+      {/* 16 Fallacies Dictionary (Grouped into 4 Categories) */}
+      <section className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#9b3d26] pb-2">
           <div className="flex items-center gap-2">
             <ShieldAlert className="h-5 w-5 text-[#9b3d26]" />
             <h2 className="font-editorial text-xl font-bold text-[#1a1917]">
-              뉴스·시국선언문에서 자주 나타나는 9가지 논리적 오류
+              뉴스·시국선언문에서 자주 나타나는 {FALLACIES.length}가지 논리적 오류 (4대 영역)
             </h2>
           </div>
           <Link
-            href="/analyze"
-            className="text-xs font-semibold text-[#243b53] hover:underline"
+            href="/"
+            className="text-xs font-semibold text-[#243b53] hover:underline sm:text-sm"
           >
             내 글에 이 오류가 있는지 점검하기 →
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {FALLACIES.map((f) => (
-            <article
-              key={f.id}
-              className="rounded-sm border border-[#dec8bf] bg-[#fdfbf7] p-4"
-            >
-              <div className="font-mono text-xs uppercase tracking-wider text-[#9b3d26]">
-                {f.englishName}
+        <div className="space-y-7">
+          {FALLACY_CATEGORIES.map((cat) => {
+            const items = FALLACIES.filter((f) => f.category === cat.id);
+            return (
+              <div key={cat.id} className="space-y-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e5dfd2] pb-2">
+                  <h3 className="font-editorial text-lg font-bold text-[#1a1917]">
+                    {cat.title}
+                  </h3>
+                  <span className="text-xs font-medium text-[#6e675c] sm:text-sm">
+                    {cat.subtitle}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+                  {items.map((f) => (
+                    <article
+                      key={f.id}
+                      className="flex flex-col justify-between rounded-sm border border-[#dec8bf] bg-[#fdfbf7] p-4"
+                    >
+                      <div>
+                        <div className="font-mono text-[11px] uppercase tracking-wider text-[#9b3d26]">
+                          {f.englishName}
+                        </div>
+                        <h4 className="mt-1 text-base font-bold text-[#1a1917]">
+                          {f.name}
+                        </h4>
+                        <p className="mt-2 text-sm leading-relaxed text-[#454038]">
+                          {f.definition}
+                        </p>
+                      </div>
+                      <div className="mt-3 rounded-sm bg-[#fbf3ef] p-3 text-xs leading-relaxed text-[#523229]">
+                        <strong>담론 예시:</strong> {f.howItAppearsHere}
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
-              <h3 className="mt-1 text-base font-bold text-[#1a1917]">
-                {f.name}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#454038]">
-                {f.definition}
-              </p>
-              <div className="mt-3 rounded-sm bg-[#fbf3ef] p-3 text-xs leading-relaxed text-[#523229] sm:text-sm">
-                <strong>이번 사안에서의 예시:</strong> {f.howItAppearsHere}
-              </div>
-            </article>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>
