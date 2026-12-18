@@ -252,7 +252,7 @@ async function callClaudeModel(
       max_tokens: 8192,
       system: SYSTEM_INSTRUCTION,
       tools: [ANALYSIS_TOOL],
-      tool_choice: { type: "tool", name: "submit_blindspot_analysis" },
+      tool_choice: { type: "auto" },
       messages: [
         {
           role: "user",
@@ -354,6 +354,7 @@ export async function POST(request: NextRequest) {
       content?: Array<{
         type?: string;
         name?: string;
+        text?: string;
         input?: Record<string, unknown>;
       }>;
     };
@@ -365,14 +366,29 @@ export async function POST(request: NextRequest) {
         block.input
     );
 
-    if (!toolBlock?.input) {
+    let parsed: Partial<CuratedDocument> | null = null;
+    if (toolBlock?.input) {
+      parsed = toolBlock.input as Partial<CuratedDocument>;
+    } else {
+      const rawText = data?.content
+        ?.filter((b) => b.type === "text" && typeof b.text === "string")
+        .map((b) => b.text)
+        .join("\n");
+      if (rawText) {
+        const first = rawText.indexOf("{");
+        const last = rawText.lastIndexOf("}");
+        if (first !== -1 && last > first) {
+          parsed = JSON.parse(rawText.slice(first, last + 1));
+        }
+      }
+    }
+
+    if (!parsed) {
       return NextResponse.json(
         { error: "Claude 응답에서 구조화된 분석 결과를 추출하지 못했습니다." },
         { status: 502 }
       );
     }
-
-    const parsed = toolBlock.input as Partial<CuratedDocument>;
 
     const normalized: CuratedDocument = {
       id: "custom-ai-result",
