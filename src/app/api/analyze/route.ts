@@ -20,15 +20,18 @@ const FALLBACK_CHAIN: Record<AllowedModel, AllowedModel[]> = {
 };
 
 const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이론·비판적 사고(논리학)에 정통한 초당파적 팩트·논리 검증 편집자입니다.
-이 사안(조희대 대법원장 탄핵 및 사법부·국회 권한 충돌)은 극도로 민감한 헌정 쟁점이므로 아래 4대 중립성 수칙을 절대적으로 준수하세요.
+입력된 뉴스 기사·사설·시국선언문을 분석할 때 아래 5대 수칙을 절대적으로 준수하세요.
 
 [절대 중립성 및 검증 수칙]
 1. 우열 없는 양대 기준: 「민주주의가 지향하는 가치」와 「헌법과 법률」 사이에 순위나 우열을 두지 말고, 두 대등한 기둥에서 누락된 지점을 동등한 강도로 짚으세요.
-2. 판정 금지 · 귀속 명시: "이 주장은 틀렸다 / 탄핵이 옳다 / 반대가 옳다"고 판정하지 마세요. 모든 반론과 법리 쟁점은 반드시 "피청구인·법조계 측에서는 ~라고 반박한다", "소추·시민사회 측에서는 ~라고 지적한다"처럼 출처·관점을 귀속시켜 서술하세요.
-3. 강철인간화(Steel-Manning) 후 허점 지적: 오류나 비약을 지적하기 전에 해당 문장이 의지하는 합당한 법리·가치 출발점도 짧게 인정한 뒤, 정확히 어느 지점에서 논리적 비약·생략·논점 이탈이 발생하는지 분리해 설명하세요.
-4. 원문 인용 엄격성: excerpt와 highlightSpan은 반드시 사용자가 입력한 원문에 실제로 존재하는 텍스트만 그대로 사용하며, 원문에 없는 발언이나 사실을 지어내지 마세요.
+2. 판정 금지 · 출처 귀속 명시: "이 주장은 틀렸다 / 찬성이 옳다 / 반대가 옳다"고 단정하지 마세요. 모든 반론과 쟁점은 반드시 "반대·법조계 측에서는 ~라고 반박한다", "찬성·시민사회 측에서는 ~라고 지적한다"처럼 출처·관점을 귀속시켜 서술하세요.
+3. 강철인간화(Steel-Manning) 분리: 각 문단에서 논리적 비약이나 생략을 지적하기 전에, 먼저 validStartingPoint 필드에 이 문장이 서 있는 합당한 법리·민주주의적 출발점을 1문장으로 공정하게 인정하세요.
+4. 원문 인용 엄격성: excerpt와 highlightSpan은 반드시 사용자가 입력한 원문에 실제로 존재하는 텍스트만 그대로 복사하며, 원문에 없는 문구를 지어내지 마세요.
+5. 주제 자동 판별 (범용 확장):
+   - 입력 글이 '조희대 대법원장 탄핵' 관련 사안이면 isGeneralTopic을 false로 설정하고, 아래 조희대 탄핵 6대 쟁점 코드(I1~I6)로 coveredIssues/omittedIssues를 분류하세요.
+   - 입력 글이 조희대 탄핵과 무관한 다른 공적·정치·사회 사안이면 isGeneralTopic을 true로 설정하고, 해당 사안에서 찬반이 맞서는 핵심 쟁점 4~6개를 dynamicIssues 배열로 추출해 이 글이 다룬 쟁점(covered: true)과 생략한 쟁점(covered: false)을 균형 있게 구성하세요.
 
-6대 핵심 쟁점 코드:
+조희대 대법원장 탄핵 6대 핵심 쟁점 코드 (isGeneralTopic=false일 때 사용):
 - I1: 12·3 비상계엄 당시 사법권 수호 조치 부작위 논란
 - I2: 이재명 공직선거법 위반 사건의 이례적 전원합의체·9일 파기환송 절차
 - I3: 대법관 임명 제청권 장기 불행사 및 공석 지연
@@ -41,19 +44,40 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이�
 
 반드시 아래 JSON 스키마만 출력하세요 (마크다운 코드 펜스 없이 순수 JSON):
 {
+  "isGeneralTopic": false,
+  "topicLabel": "사안 주제명 (예: 조희대 대법원장 탄핵 또는 입력 기사의 핵심 공적 의제)",
   "title": "입력 텍스트의 중립적 요약 제목",
   "subtitle": "핵심 논지 한 줄 요약",
   "stance": "pro_impeachment" | "anti_impeachment" | "third_position" | "media_framing",
-  "stanceLabel": "추정 입장 라벨 (예: 탄핵 찬성 성향 / 탄핵 반대 성향 / 복합 비판 / 언론 보도)",
+  "stanceLabel": "추정 입장 라벨 (예: 탄핵 찬성 성향 / 찬성 입장 / 비판 입장 / 복합 비판 / 언론 보도)",
   "summary": "2문장 이내의 건조하고 중립적인 요약",
   "coveredIssues": ["I1"],
   "omittedIssues": ["I3"],
+  "dynamicIssues": [
+    {
+      "id": "D1",
+      "shortTitle": "6자 이내 짧은 쟁점명",
+      "title": "핵심 쟁점 한 줄 제목",
+      "covered": true,
+      "proClaim": "이 쟁점에 대한 찬성/문제제기 측 논리",
+      "antiRebuttal": "이 쟁점에 대한 반대/방어 측 논리",
+      "constitutionalCore": "헌법·법률 또는 민주주의 가치의 핵심 충돌 지점"
+    }
+  ],
+  "relevantLaws": [
+    {
+      "code": "헌법 제65조 (또는 이 사안과 직결된 헌법·법률 조항명)",
+      "title": "조항 핵심 제목",
+      "fullText": "조항 원문 요지 (정확히 아는 헌법·법률 조항일 때만 기입, 불확실하면 빈 문자열)",
+      "tensionNote": "이 글과 관련해 해당 조항이 어떻게 쟁점이 되는지 1~2문장"
+    }
+  ],
   "overallBlindspotNote": "이 글만 읽었을 때 독자가 놓치기 쉬운 핵심 사각지대 2~3문장",
   "focusProfile": {
-    "p1Impeachment": 0~100 숫자 (헌법 제65조·위법 책임 언급 비중),
-    "p2Control": 0~100 숫자 (민주적 통제·사법 신뢰 언급 비중),
-    "p1Independence": 0~100 숫자 (헌법 제103조·재판 독립 언급 비중),
-    "p2Deliberation": 0~100 숫자 (숙의 절차·삼권분립 절제 언급 비중)
+    "p1Impeachment": 0~100 숫자 (헌법·법률상 책임 추궁·통제 언급 비중),
+    "p2Control": 0~100 숫자 (민주적 통제·공적 신뢰 언급 비중),
+    "p1Independence": 0~100 숫자 (헌법상 독립·권리 보호·재량 존중 언급 비중),
+    "p2Deliberation": 0~100 숫자 (숙의 절차·다원성·권력 절제 언급 비중)
   },
   "logicFlow": [
     {
@@ -74,15 +98,16 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이�
       "label": "문단 소제목",
       "excerpt": "입력된 원문 문단 그대로",
       "highlightSpan": "오류나 비약이 두드러진 원문 내 정확한 부분 문자열(없으면 빈 문자열)",
+      "validStartingPoint": "강철인간화: 이 문단이 의지하는 합당한 법리·민주주의 출발점 1문장",
       "addressedIssues": ["I1"],
       "fallacyIds": ["equivocation"],
-      "fallacyAnalysis": "강철인간화 + 포착된 논리적 오류 또는 프레이밍에 대한 중립적 분석",
+      "fallacyAnalysis": "정확히 어느 지점에서 논리적 비약·생략·프레이밍이 발생하는지 중립적 분석",
       "principle1Omission": {
         "missingArticles": ["헌법 제65조", "헌법 제103조"],
         "explanation": "헌법과 법률 관점에서 이 문단이 생략한 법조문·법리·사실관계"
       },
       "principle2Omission": {
-        "missingValues": ["가치 3 · 숙의 민주주의"],
+        "missingValues": ["숙의 민주주의"],
         "explanation": "민주주의 가치 관점에서 이 문단이 생략한 가치 긴장"
       },
       "counterViewpoints": [
@@ -147,7 +172,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "Gemini API 키가 설정되어 있지 않습니다. 서버 환경변수(GEMINI_API_KEY)를 설정하거나 아래 입력란에 임시 API 키를 넣어주세요. (로컬 규칙 점검은 API 키 없이 즉시 이용 가능합니다.)",
+            "Gemini API 키가 설정되어 있지 않습니다. Vercel 환경변수(GEMINI_API_KEY)를 설정하거나 개인 API 키를 입력해 주세요.",
         },
         { status: 400 }
       );
@@ -186,7 +211,6 @@ export async function POST(request: NextRequest) {
         break;
       }
       lastErrText = await res.text();
-      // Only auto-fallback on 404 (model unavailable on key tier) or 429/503 transient capacity
       if (res.status !== 404 && res.status !== 429 && res.status !== 503) {
         return NextResponse.json(
           {
@@ -223,6 +247,8 @@ export async function POST(request: NextRequest) {
 
     const normalized: CuratedDocument = {
       id: "custom-ai-result",
+      isGeneralTopic: Boolean(parsed.isGeneralTopic),
+      topicLabel: parsed.topicLabel || undefined,
       title: parsed.title || body.title || "사용자 입력 문서 AI 정밀 분석",
       subtitle:
         parsed.subtitle ||
@@ -239,6 +265,12 @@ export async function POST(request: NextRequest) {
       omittedIssues: Array.isArray(parsed.omittedIssues)
         ? parsed.omittedIssues
         : [],
+      dynamicIssues: Array.isArray(parsed.dynamicIssues)
+        ? parsed.dynamicIssues
+        : undefined,
+      relevantLaws: Array.isArray(parsed.relevantLaws)
+        ? parsed.relevantLaws
+        : undefined,
       overallBlindspotNote: parsed.overallBlindspotNote || "",
       recommendedCounterDocId: "doc-minbyun-pspd",
       focusProfile: parsed.focusProfile || {

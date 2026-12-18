@@ -8,6 +8,7 @@ interface BalanceRadarSvgProps {
   compare?: FocusProfile;
   compareLabel?: string;
   size?: number;
+  isGeneralTopic?: boolean;
 }
 
 export default function BalanceRadarSvg({
@@ -16,6 +17,7 @@ export default function BalanceRadarSvg({
   compare,
   compareLabel,
   size = 270,
+  isGeneralTopic = false,
 }: BalanceRadarSvgProps) {
   const cx = 185;
   const cy = 142;
@@ -42,10 +44,17 @@ export default function BalanceRadarSvg({
 
   const ringLevels = [33, 66, 100];
 
+  const topAxisLabel = isGeneralTopic
+    ? "헌법·법률 · 책임"
+    : "헌법 제65조 · 책임";
+  const bottomAxisLabel = isGeneralTopic
+    ? "헌법·법률 · 권리·독립"
+    : "헌법 제103조 · 독립";
+
   const axes = [
-    { name: "헌법 제65조(책임)", val: primary.p1Impeachment },
+    { name: topAxisLabel, val: primary.p1Impeachment },
     { name: "민주 통제·신뢰", val: primary.p2Control },
-    { name: "헌법 제103조(독립)", val: primary.p1Independence },
+    { name: bottomAxisLabel, val: primary.p1Independence },
     { name: "숙의·절제", val: primary.p2Deliberation },
   ];
   const blindAxes = axes.filter((a) => a.val <= 25);
@@ -178,7 +187,7 @@ export default function BalanceRadarSvg({
           fontWeight="700"
           fill="#243b53"
         >
-          헌법 제65조 · 책임
+          {topAxisLabel}
         </text>
 
         <text
@@ -189,7 +198,7 @@ export default function BalanceRadarSvg({
           fontWeight="700"
           fill="#8a5a14"
         >
-          헌법 제103조 · 독립
+          {bottomAxisLabel}
         </text>
 
         <text

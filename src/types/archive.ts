@@ -63,6 +63,7 @@ export interface AnalyzedParagraph {
   label: string;
   excerpt: string;
   highlightSpan?: string;
+  validStartingPoint?: string;
   addressedIssues: IssueId[];
   fallacyIds: FallacyId[];
   fallacyAnalysis: string;
@@ -75,6 +76,23 @@ export interface AnalyzedParagraph {
     explanation: string;
   };
   counterViewpoints: CounterViewpoint[];
+}
+
+export interface DynamicIssueSlot {
+  id: string;
+  shortTitle: string;
+  title: string;
+  covered: boolean;
+  proClaim: string;
+  antiRebuttal: string;
+  constitutionalCore: string;
+}
+
+export interface RelevantLawRef {
+  code: string;
+  title: string;
+  fullText?: string;
+  tensionNote: string;
 }
 
 export interface LogicFlowStep {
@@ -113,6 +131,10 @@ export interface CuratedDocument {
   focusProfile: FocusProfile;
   logicFlow: LogicFlowStep[];
   paragraphs: AnalyzedParagraph[];
+  isGeneralTopic?: boolean;
+  topicLabel?: string;
+  dynamicIssues?: DynamicIssueSlot[];
+  relevantLaws?: RelevantLawRef[];
 }
 
 export interface LocalAnalysisResult {
