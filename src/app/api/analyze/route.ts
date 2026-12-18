@@ -1,21 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { CuratedDocument } from "@/types/archive";
 
-export const maxDuration = 60;
+export const maxDuration = 180;
 
 const ALLOWED_MODELS = [
-  "claude-opus-5-5",
   "claude-sonnet-5-5",
+  "claude-opus-5-5",
   "claude-haiku-5-5",
 ] as const;
 
 type AllowedModel = (typeof ALLOWED_MODELS)[number];
 
-const DEFAULT_MODEL: AllowedModel = "claude-opus-5-5";
+const DEFAULT_MODEL: AllowedModel = "claude-sonnet-5-5";
 
 const FALLBACK_CHAIN: Record<AllowedModel, AllowedModel[]> = {
+  "claude-sonnet-5-5": ["claude-haiku-5-5", "claude-opus-5-5"],
   "claude-opus-5-5": ["claude-sonnet-5-5", "claude-haiku-5-5"],
-  "claude-sonnet-5-5": ["claude-haiku-5-5"],
   "claude-haiku-5-5": ["claude-sonnet-5-5"],
 };
 

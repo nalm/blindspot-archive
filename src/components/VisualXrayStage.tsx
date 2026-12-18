@@ -68,12 +68,12 @@ interface FailedScanState {
 
 const AI_MODEL_OPTIONS = [
   {
-    id: "claude-opus-5-5",
-    label: "Claude Opus 5.5 (권장 · 심층 추론)",
+    id: "claude-sonnet-5-5",
+    label: "Claude Sonnet 5.5 (권장 · 균형·빠름)",
   },
   {
-    id: "claude-sonnet-5-5",
-    label: "Claude Sonnet 5.5 (균형 · 빠름)",
+    id: "claude-opus-5-5",
+    label: "Claude Opus 5.5 (심층 추론 · 다소 느림)",
   },
   {
     id: "claude-haiku-5-5",
@@ -130,7 +130,7 @@ export default function VisualXrayStage() {
   const [compareDocId, setCompareDocId] = useState<string>("none");
   const hydratedRef = useRef(false);
 
-  const [selectedModel, setSelectedModel] = useState<string>("claude-opus-5-5");
+  const [selectedModel, setSelectedModel] = useState<string>("claude-sonnet-5-5");
   const [showModelPopover, setShowModelPopover] = useState(false);
   const [customApiKey, setCustomApiKey] = useState("");
   const [copiedSummary, setCopiedSummary] = useState(false);
