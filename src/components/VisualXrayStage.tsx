@@ -86,6 +86,46 @@ export default function VisualXrayStage() {
     "gemini-3.1-pro-preview"
   );
 
+  async function triggerAiAnalysis(
+    targetTitle: string,
+    targetText: string,
+    modelToUse: string
+  ) {
+    setAiLoading(true);
+    setAiError(null);
+    try {
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: targetTitle,
+          text: targetText,
+          apiKey: customApiKey.trim() || undefined,
+          model: modelToUse,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAiError(data.error || "AI 정밀 분석에 실패했습니다.");
+      } else if (data.document) {
+        setInspection((prev) =>
+          prev
+            ? {
+                ...prev,
+                title: data.document.title || prev.title,
+                aiDoc: data.document,
+                usedAiModel: data.usedModel || modelToUse,
+              }
+            : prev
+        );
+      }
+    } catch {
+      setAiError("AI 분석 서버에 연결하지 못했습니다. 기본 규칙 분석 결과를 표시합니다.");
+    } finally {
+      setAiLoading(false);
+    }
+  }
+
   async function handleUrlSubmit(e: React.FormEvent) {
     e.preventDefault();
     const trimmed = urlInput.trim();
@@ -122,11 +162,14 @@ export default function VisualXrayStage() {
       setOpenDrawer(null);
       setCompareDocId("none");
       setAiError(null);
+      setFetchingUrl(false);
+
+      // Immediately launch Gemini Pro AI analysis automatically
+      void triggerAiAnalysis(data.title, data.text, selectedModel);
     } catch {
       setFetchError(
         "네트워크 오류로 URL을 불러오지 못했습니다. '텍스트 직접 붙이기' 탭을 이용해 주세요."
       );
-    } finally {
       setFetchingUrl(false);
     }
   }
@@ -141,9 +184,12 @@ export default function VisualXrayStage() {
     setFetchError(null);
     const localResult = analyzeTextLocally(trimmed);
     const firstLine = trimmed.split(/\n/)[0].slice(0, 48);
+    const derivedTitle =
+      firstLine.length < trimmed.length ? `${firstLine}…` : firstLine;
+
     setInspection({
       kind: "custom",
-      title: firstLine.length < trimmed.length ? `${firstLine}…` : firstLine,
+      title: derivedTitle,
       sourceLabel: "직접 입력한 텍스트",
       rawText: trimmed,
       localResult,
@@ -151,6 +197,9 @@ export default function VisualXrayStage() {
     setOpenDrawer(null);
     setCompareDocId("none");
     setAiError(null);
+
+    // Immediately launch Gemini Pro AI analysis automatically
+    void triggerAiAnalysis(derivedTitle, trimmed, selectedModel);
   }
 
   function loadCuratedExample(docId: string) {
@@ -166,43 +215,12 @@ export default function VisualXrayStage() {
     setOpenDrawer(null);
     setCompareDocId("none");
     setAiError(null);
+    setAiLoading(false);
   }
 
   async function runOptionalGeminiAi() {
     if (!inspection?.rawText) return;
-    setAiLoading(true);
-    setAiError(null);
-    try {
-      const res = await fetch("/api/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: inspection.title,
-          text: inspection.rawText,
-          apiKey: customApiKey.trim() || undefined,
-          model: selectedModel,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setAiError(data.error || "AI 정밀 분석에 실패했습니다.");
-      } else if (data.document) {
-        setInspection((prev) =>
-          prev
-            ? {
-                ...prev,
-                aiDoc: data.document,
-                usedAiModel: data.usedModel || selectedModel,
-              }
-            : prev
-        );
-        setOpenDrawer("sentences");
-      }
-    } catch {
-      setAiError("AI 분석 서버에 연결하지 못했습니다.");
-    } finally {
-      setAiLoading(false);
-    }
+    await triggerAiAnalysis(inspection.title, inspection.rawText, selectedModel);
   }
 
   function resetToStart() {
@@ -240,12 +258,17 @@ export default function VisualXrayStage() {
     compareDocId !== "none" ? DOC_MAP[compareDocId] : undefined;
 
   const fractureCount = activeFlow.filter((s) => s.status !== "solid").length;
-  const sentenceAlertCount = inspection?.curatedDoc
-    ? inspection.curatedDoc.paragraphs.reduce(
+  const sentenceAlertCount = inspection?.aiDoc
+    ? inspection.aiDoc.paragraphs.reduce(
         (acc, p) => acc + p.fallacyIds.length,
         0
       )
-    : (inspection?.localResult?.detectedFallacies.length ?? 0);
+    : inspection?.curatedDoc
+      ? inspection.curatedDoc.paragraphs.reduce(
+          (acc, p) => acc + p.fallacyIds.length,
+          0
+        )
+      : (inspection?.localResult?.detectedFallacies.length ?? 0);
 
   const blindAxisNames = activeProfile
     ? [
@@ -277,38 +300,56 @@ export default function VisualXrayStage() {
 
           {/* Input Box */}
           <div className="mt-6 rounded-sm border-2 border-[#252320] bg-[#fdfbf7] p-4 text-left shadow-sm sm:mt-7 sm:p-5">
-            <div className="mb-3 flex items-center gap-2 border-b border-[#e5dfd2] pb-2.5 text-sm">
-              <button
-                type="button"
-                onClick={() => {
-                  setInputMode("url");
-                  setFetchError(null);
-                }}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3.5 py-2 font-semibold transition-colors ${
-                  inputMode === "url"
-                    ? "bg-[#1a1917] text-[#fdfbf7]"
-                    : "text-[#5a544a] hover:bg-[#efeae0]"
-                }`}
-              >
-                <Link2 className="h-4 w-4" />
-                <span>URL 주소 넣기</span>
-              </button>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#e5dfd2] pb-2.5 text-sm">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInputMode("url");
+                    setFetchError(null);
+                  }}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3.5 py-2 font-semibold transition-colors ${
+                    inputMode === "url"
+                      ? "bg-[#1a1917] text-[#fdfbf7]"
+                      : "text-[#5a544a] hover:bg-[#efeae0]"
+                  }`}
+                >
+                  <Link2 className="h-4 w-4" />
+                  <span>URL 주소 넣기</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setInputMode("text");
-                  setFetchError(null);
-                }}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3.5 py-2 font-semibold transition-colors ${
-                  inputMode === "text"
-                    ? "bg-[#1a1917] text-[#fdfbf7]"
-                    : "text-[#5a544a] hover:bg-[#efeae0]"
-                }`}
-              >
-                <FileText className="h-4 w-4" />
-                <span>텍스트 직접 붙이기</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInputMode("text");
+                    setFetchError(null);
+                  }}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-3.5 py-2 font-semibold transition-colors ${
+                    inputMode === "text"
+                      ? "bg-[#1a1917] text-[#fdfbf7]"
+                      : "text-[#5a544a] hover:bg-[#efeae0]"
+                  }`}
+                >
+                  <FileText className="h-4 w-4" />
+                  <span>텍스트 직접 붙이기</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1.5 text-xs">
+                <Sparkles className="h-3.5 w-3.5 text-[#243b53]" />
+                <select
+                  aria-label="AI 분석 모델 선택"
+                  value={selectedModel}
+                  onChange={(e) => setSelectedModel(e.target.value)}
+                  className="rounded-sm border border-[#c7d4e0] bg-[#f4f7fa] px-2 py-1.5 text-xs font-semibold text-[#243b53]"
+                >
+                  {AI_MODEL_OPTIONS.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             {inputMode === "url" ? (
@@ -536,7 +577,12 @@ export default function VisualXrayStage() {
             <span className="rounded-sm bg-[#1a1917] px-2.5 py-0.5 font-semibold text-[#fdfbf7]">
               {inspection.sourceLabel}
             </span>
-            {inspection.usedAiModel ? (
+            {aiLoading ? (
+              <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#bfd0df] bg-[#ebf0f5] px-2.5 py-0.5 font-mono font-semibold text-[#243b53]">
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                {selectedModel} 심층 분석 중... (1차 프리뷰 표시 중)
+              </span>
+            ) : inspection.usedAiModel ? (
               <span className="inline-flex items-center gap-1 rounded-sm border border-[#bfd0df] bg-[#ebf0f5] px-2 py-0.5 font-mono font-semibold text-[#243b53]">
                 <Sparkles className="h-3 w-3" />
                 {inspection.usedAiModel} 정밀 분석 완료
@@ -544,11 +590,11 @@ export default function VisualXrayStage() {
             ) : inspection.kind === "custom" ? (
               <button
                 type="button"
-                onClick={() => setOpenDrawer("deepdive")}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-sm border border-[#bfd0df] bg-[#f4f7fa] px-2 py-0.5 font-semibold text-[#243b53] hover:bg-[#e5eef6]"
+                onClick={() => void runOptionalGeminiAi()}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-sm border border-[#e3b7a8] bg-[#fbf0ec] px-2 py-0.5 font-semibold text-[#9b3d26] hover:bg-[#f6dfd6]"
               >
                 <Sparkles className="h-3 w-3" />
-                <span>로컬 규칙 분석 중 · Pro AI 정밀 해부 열기 →</span>
+                <span>AI 재시도 ({selectedModel})</span>
               </button>
             ) : null}
             {inspection.sourceUrl && (
@@ -576,6 +622,38 @@ export default function VisualXrayStage() {
           <span>다른 URL · 글 점검</span>
         </button>
       </div>
+
+      {/* Live AI Progress / Error Banner (for instant URL/Text auto-analysis) */}
+      {aiLoading && (
+        <div className="flex items-center justify-between gap-3 rounded-sm border border-[#bfd0df] bg-[#ebf0f5] px-4 py-3 text-sm text-[#1e354d]">
+          <div className="flex items-center gap-2.5">
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#243b53]" />
+            <span>
+              <strong>{selectedModel}</strong> 모델이 문맥적 논리 비약과 양측
+              반론을 정밀 해부하고 있습니다. 완료되면 아래 흐름도와 4축 지도가
+              자동으로 정밀 결과로 업데이트됩니다.
+            </span>
+          </div>
+        </div>
+      )}
+
+      {aiError && !aiLoading && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm border border-[#e3b7a8] bg-[#fbf0ec] px-4 py-3 text-sm text-[#8d311b]">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <span>{aiError}</span>
+          </div>
+          {inspection.kind === "custom" && (
+            <button
+              type="button"
+              onClick={() => void runOptionalGeminiAi()}
+              className="cursor-pointer rounded-sm bg-[#9b3d26] px-3 py-1 text-xs font-semibold text-[#fdfbf7] hover:bg-[#7d2e1b]"
+            >
+              AI 분석 다시 시도
+            </button>
+          )}
+        </div>
+      )}
 
       {/* 3-GAUGE AT-A-GLANCE VISUAL STRIP */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

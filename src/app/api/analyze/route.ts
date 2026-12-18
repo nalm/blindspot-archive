@@ -142,7 +142,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const resolvedKey = process.env.GEMINI_API_KEY || body.apiKey?.trim();
+    const resolvedKey = body.apiKey?.trim() || process.env.GEMINI_API_KEY;
     if (!resolvedKey) {
       return NextResponse.json(
         {
