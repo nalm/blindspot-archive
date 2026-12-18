@@ -4,19 +4,19 @@ import { CuratedDocument } from "@/types/archive";
 export const maxDuration = 60;
 
 const ALLOWED_MODELS = [
-  "gemini-3.1-pro-preview",
-  "gemini-3.8-flash",
-  "gemini-2.5-pro",
+  "claude-opus-5-5",
+  "claude-sonnet-5-5",
+  "claude-haiku-5-5",
 ] as const;
 
 type AllowedModel = (typeof ALLOWED_MODELS)[number];
 
-const DEFAULT_MODEL: AllowedModel = "gemini-3.1-pro-preview";
+const DEFAULT_MODEL: AllowedModel = "claude-opus-5-5";
 
 const FALLBACK_CHAIN: Record<AllowedModel, AllowedModel[]> = {
-  "gemini-3.1-pro-preview": ["gemini-3.8-flash", "gemini-2.5-pro"],
-  "gemini-3.8-flash": ["gemini-2.5-pro"],
-  "gemini-2.5-pro": ["gemini-3.8-flash"],
+  "claude-opus-5-5": ["claude-sonnet-5-5", "claude-haiku-5-5"],
+  "claude-sonnet-5-5": ["claude-haiku-5-5"],
+  "claude-haiku-5-5": ["claude-sonnet-5-5"],
 };
 
 const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이론·비판적 사고(논리학)에 정통한 초당파적 팩트·논리 검증 편집자입니다.
@@ -42,7 +42,7 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이�
 허용된 fallacyIds 값 (이 목록 외의 문자열 금지):
 "red_herring", "straw_man", "equivocation", "begging_question", "appeal_to_motive", "overgeneralization", "slippery_slope", "ad_populum", "false_dilemma"
 
-반드시 아래 JSON 스키마만 출력하세요 (마크다운 코드 펜스 없이 순수 JSON):
+반드시 아래 JSON 스키마만 출력하세요. 마크다운 코드 펜스(\`\`\`)나 앞뒤 설명 문장 없이 순수 JSON 객체({ ... })만 응답하세요:
 {
   "isGeneralTopic": false,
   "topicLabel": "사안 주제명 (예: 조희대 대법원장 탄핵 또는 입력 기사의 핵심 공적 의제)",
@@ -120,32 +120,41 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이�
   ]
 }`;
 
-async function callGeminiModel(
+function extractJsonObject(raw: string): string {
+  const trimmed = raw.trim();
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(trimmed);
+  const candidate = fenced ? fenced[1].trim() : trimmed;
+  const firstBrace = candidate.indexOf("{");
+  const lastBrace = candidate.lastIndexOf("}");
+  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+    return candidate.slice(firstBrace, lastBrace + 1);
+  }
+  return candidate;
+}
+
+async function callClaudeModel(
   model: string,
   apiKey: string,
   userPrompt: string
 ) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model
-  )}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-  return fetch(endpoint, {
+  return fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "content-type": "application/json",
+      "x-api-key": apiKey,
+      "anthropic-version": "2023-06-01",
+    },
     body: JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: SYSTEM_INSTRUCTION }],
-      },
-      contents: [
+      model,
+      max_tokens: 4096,
+      temperature: 0.1,
+      system: SYSTEM_INSTRUCTION,
+      messages: [
         {
           role: "user",
-          parts: [{ text: userPrompt }],
+          content: userPrompt,
         },
       ],
-      generationConfig: {
-        temperature: 0.1,
-        responseMimeType: "application/json",
-      },
     }),
   });
 }
@@ -167,18 +176,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const resolvedKey = body.apiKey?.trim() || process.env.GEMINI_API_KEY;
+    const resolvedKey = body.apiKey?.trim() || process.env.ANTHROPIC_API_KEY;
     if (!resolvedKey) {
       return NextResponse.json(
         {
           error:
-            "Gemini API 키가 설정되어 있지 않습니다. Vercel 환경변수(GEMINI_API_KEY)를 설정하거나 개인 API 키를 입력해 주세요.",
+            "Claude(Anthropic) API 키가 설정되어 있지 않습니다. Vercel 환경변수(ANTHROPIC_API_KEY)를 설정하거나 개인 API 키를 입력해 주세요.",
         },
         { status: 400 }
       );
     }
 
-    const envDefault = process.env.GEMINI_MODEL as AllowedModel | undefined;
+    const envDefault = process.env.ANTHROPIC_MODEL as AllowedModel | undefined;
     const requestedModel: AllowedModel = ALLOWED_MODELS.includes(
       body.model as AllowedModel
     )
@@ -194,7 +203,7 @@ export async function POST(request: NextRequest) {
 
     const userPrompt = `${
       body.title ? `제목: ${body.title}\n\n` : ""
-    }아래 뉴스 기사 또는 시국선언문을 우열 없는 양대 기준(민주주의가 지향하는 가치 · 헌법과 법률)으로 1:1 문단 대조 분석해 주세요:\n\n${text.slice(
+    }아래 뉴스 기사 또는 시국선언문을 우열 없는 양대 기준(민주주의가 지향하는 가치 · 헌법과 법률)으로 1:1 문단 대조 분석하고, 요청된 순수 JSON 객체만 출력해 주세요:\n\n${text.slice(
       0,
       8000
     )}`;
@@ -204,17 +213,22 @@ export async function POST(request: NextRequest) {
     let lastErrText = "";
 
     for (const candidate of candidateModels) {
-      const res = await callGeminiModel(candidate, resolvedKey, userPrompt);
+      const res = await callClaudeModel(candidate, resolvedKey, userPrompt);
       if (res.ok) {
         finalRes = res;
         usedModel = candidate;
         break;
       }
       lastErrText = await res.text();
-      if (res.status !== 404 && res.status !== 429 && res.status !== 503) {
+      if (
+        res.status !== 404 &&
+        res.status !== 429 &&
+        res.status !== 503 &&
+        res.status !== 529
+      ) {
         return NextResponse.json(
           {
-            error: `Gemini API 호출에 실패했습니다 (HTTP ${res.status}, 모델: ${candidate}). API 키 유효성을 확인해 주세요.`,
+            error: `Claude API 호출에 실패했습니다 (HTTP ${res.status}, 모델: ${candidate}). API 키 유효성 또는 잔액을 확인해 주세요.`,
             detail: lastErrText.slice(0, 300),
           },
           { status: 502 }
@@ -225,36 +239,40 @@ export async function POST(request: NextRequest) {
     if (!finalRes) {
       return NextResponse.json(
         {
-          error: `요청한 모델(${candidateModels.join(" → ")}) 호출에 실패했습니다. API 키 권한 또는 할당량을 확인해 주세요.`,
+          error: `요청한 Claude 모델(${candidateModels.join(" → ")}) 호출에 실패했습니다. API 키 권한 또는 할당량을 확인해 주세요.`,
           detail: lastErrText.slice(0, 300),
         },
         { status: 502 }
       );
     }
 
-    const data = await finalRes.json();
-    const rawJsonText: string | undefined =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const data = (await finalRes.json()) as {
+      content?: Array<{ type?: string; text?: string }>;
+    };
+    const rawText = data?.content
+      ?.filter((block) => block.type === "text" && typeof block.text === "string")
+      .map((block) => block.text)
+      .join("\n");
 
-    if (!rawJsonText) {
+    if (!rawText) {
       return NextResponse.json(
-        { error: "AI 응답에서 구조화된 JSON 결과를 추출하지 못했습니다." },
+        { error: "Claude 응답에서 텍스트 결과를 추출하지 못했습니다." },
         { status: 502 }
       );
     }
 
-    const parsed = JSON.parse(rawJsonText);
+    const parsed = JSON.parse(extractJsonObject(rawText));
 
     const normalized: CuratedDocument = {
       id: "custom-ai-result",
       isGeneralTopic: Boolean(parsed.isGeneralTopic),
       topicLabel: parsed.topicLabel || undefined,
-      title: parsed.title || body.title || "사용자 입력 문서 AI 정밀 분석",
+      title: parsed.title || body.title || "사용자 입력 문서 Claude 정밀 분석",
       subtitle:
         parsed.subtitle ||
-        "민주주의 가치와 헌법·법률 기준 AI 1:1 문단 대조 결과",
+        "민주주의 가치와 헌법·법률 기준 Claude 1:1 문단 대조 결과",
       stance: parsed.stance || "media_framing",
-      stanceLabel: parsed.stanceLabel || `AI 정밀 분석 (${usedModel})`,
+      stanceLabel: parsed.stanceLabel || `Claude 정밀 분석 (${usedModel})`,
       author: "사용자 입력 원문",
       date: new Date().toISOString().slice(0, 10).replace(/-/g, "."),
       sourceNote: `사용자가 입력한 텍스트를 ${usedModel} 모델로 구조화한 결과입니다. 최종 사실관계는 1차 원문과 대조해 확인하세요.`,

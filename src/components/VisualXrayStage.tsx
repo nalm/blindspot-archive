@@ -68,16 +68,16 @@ interface FailedScanState {
 
 const AI_MODEL_OPTIONS = [
   {
-    id: "gemini-3.1-pro-preview",
-    label: "Gemini 3.1 Pro (권장 · 심층 추론)",
+    id: "claude-opus-5-5",
+    label: "Claude Opus 5.5 (권장 · 심층 추론)",
   },
   {
-    id: "gemini-3.8-flash",
-    label: "Gemini 3.8 Flash (고속 안정형)",
+    id: "claude-sonnet-5-5",
+    label: "Claude Sonnet 5.5 (균형 · 빠름)",
   },
   {
-    id: "gemini-2.5-pro",
-    label: "Gemini 2.5 Pro (안정 호환형)",
+    id: "claude-haiku-5-5",
+    label: "Claude Haiku 5.5 (초고속)",
   },
 ] as const;
 
@@ -130,9 +130,7 @@ export default function VisualXrayStage() {
   const [compareDocId, setCompareDocId] = useState<string>("none");
   const hydratedRef = useRef(false);
 
-  const [selectedModel, setSelectedModel] = useState<string>(
-    "gemini-3.1-pro-preview"
-  );
+  const [selectedModel, setSelectedModel] = useState<string>("claude-opus-5-5");
   const [showModelPopover, setShowModelPopover] = useState(false);
   const [customApiKey, setCustomApiKey] = useState("");
   const [copiedSummary, setCopiedSummary] = useState(false);
@@ -1014,13 +1012,13 @@ export default function VisualXrayStage() {
             <div className="flex-1">
               <label className="flex items-center gap-1 text-xs font-semibold text-[#5a544a]">
                 <KeyRound className="h-3.5 w-3.5" />
-                <span>개인 Gemini API 키 덮어쓰기 (선택)</span>
+                <span>개인 Anthropic API 키 덮어쓰기 (선택)</span>
               </label>
               <input
                 type="password"
                 value={customApiKey}
                 onChange={(e) => setCustomApiKey(e.target.value)}
-                placeholder="비워 두면 서버 키 사용"
+                placeholder="sk-ant-... (비워 두면 서버 키 사용)"
                 className="mt-1 w-full rounded-sm border border-[#d4cbb8] bg-[#faf8f3] px-3 py-2 font-mono text-base text-[#1a1917]"
               />
             </div>
