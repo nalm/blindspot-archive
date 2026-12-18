@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Clock,
   Copy,
   FileText,
   Globe,
@@ -22,6 +23,7 @@ import {
   ScanEye,
   SlidersHorizontal,
   Sparkles,
+  X,
   Zap,
 } from "lucide-react";
 import { CURATED_DOCUMENTS, DOC_MAP } from "@/data/documents";
@@ -79,12 +81,22 @@ const AI_MODEL_OPTIONS = [
   },
 ] as const;
 
+interface RecentHistoryItem {
+  id: string;
+  savedAt: string;
+  inspection: ActiveInspection;
+}
+
+const ACTIVE_STORAGE_KEY = "blindspot_active_state_v1";
+const HISTORY_STORAGE_KEY = "blindspot_recent_history_v1";
+const MAX_HISTORY_ITEMS = 5;
+
 const QUICK_EXAMPLES = [
   { id: "doc-assembly-impeachment", label: "국회 탄핵소추안", tag: "찬성" },
-  { id: "doc-court-presidents", label: "전국법원장회의 입장문", tag: "반대" },
-  { id: "doc-university-declarations", label: "대학가 시국선언", tag: "반대" },
+  { id: "doc-civic-350-coalition", label: "350여 시민사회 연대", tag: "찬성" },
+  { id: "doc-korea-univ-assembly", label: "고려대 학생총회(12.18)", tag: "반대" },
+  { id: "doc-kba-snu-lawschool", label: "대한변협·서울대 로스쿨", tag: "반대" },
   { id: "doc-minbyun-pspd", label: "민변·참여연대 논평", tag: "제3입장" },
-  { id: "doc-media-framing", label: "언론 '169표 vs 100대학' 보도", tag: "보도" },
 ];
 
 function renderHighlightedExcerpt(excerpt: string, highlightSpan?: string) {
@@ -113,8 +125,10 @@ export default function VisualXrayStage() {
   const abortRef = useRef<AbortController | null>(null);
 
   const [inspection, setInspection] = useState<ActiveInspection | null>(null);
+  const [recentHistory, setRecentHistory] = useState<RecentHistoryItem[]>([]);
   const [openDrawer, setOpenDrawer] = useState<DrawerKey>(null);
   const [compareDocId, setCompareDocId] = useState<string>("none");
+  const hydratedRef = useRef(false);
 
   const [selectedModel, setSelectedModel] = useState<string>(
     "gemini-3.1-pro-preview"
@@ -122,6 +136,98 @@ export default function VisualXrayStage() {
   const [showModelPopover, setShowModelPopover] = useState(false);
   const [customApiKey, setCustomApiKey] = useState("");
   const [copiedSummary, setCopiedSummary] = useState(false);
+
+  // Restore active inspection & recent history across page navigation
+  useEffect(() => {
+    try {
+      const savedActive = window.localStorage.getItem(ACTIVE_STORAGE_KEY);
+      if (savedActive) {
+        const parsed = JSON.parse(savedActive) as {
+          inspection?: ActiveInspection | null;
+          openDrawer?: DrawerKey;
+          compareDocId?: string;
+        };
+        if (parsed.inspection) {
+          setInspection(parsed.inspection);
+          setOpenDrawer(parsed.openDrawer ?? null);
+          setCompareDocId(parsed.compareDocId ?? "none");
+        }
+      }
+
+      const savedHistory = window.localStorage.getItem(HISTORY_STORAGE_KEY);
+      if (savedHistory) {
+        const parsedHistory = JSON.parse(savedHistory) as RecentHistoryItem[];
+        if (Array.isArray(parsedHistory)) {
+          setRecentHistory(parsedHistory.slice(0, MAX_HISTORY_ITEMS));
+        }
+      }
+    } catch {
+      // Ignore storage parsing errors
+    } finally {
+      hydratedRef.current = true;
+    }
+  }, []);
+
+  // Persist active state whenever inspection / drawer / compare changes
+  useEffect(() => {
+    if (!hydratedRef.current) return;
+    try {
+      if (inspection) {
+        window.localStorage.setItem(
+          ACTIVE_STORAGE_KEY,
+          JSON.stringify({ inspection, openDrawer, compareDocId })
+        );
+      } else {
+        window.localStorage.removeItem(ACTIVE_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore quota errors
+    }
+  }, [inspection, openDrawer, compareDocId]);
+
+  function saveToRecentHistory(nextInspection: ActiveInspection) {
+    if (nextInspection.kind === "curated") return;
+    const entryId =
+      nextInspection.sourceUrl ||
+      `${nextInspection.title}-${nextInspection.rawText?.slice(0, 40) ?? ""}`;
+    const newItem: RecentHistoryItem = {
+      id: entryId,
+      savedAt: new Date().toLocaleTimeString("ko-KR", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      inspection: nextInspection,
+    };
+
+    setRecentHistory((prev) => {
+      const deduped = prev.filter((item) => item.id !== entryId);
+      const updated = [newItem, ...deduped].slice(0, MAX_HISTORY_ITEMS);
+      try {
+        window.localStorage.setItem(
+          HISTORY_STORAGE_KEY,
+          JSON.stringify(updated)
+        );
+      } catch {
+        // Ignore storage errors
+      }
+      return updated;
+    });
+  }
+
+  function removeHistoryItem(id: string) {
+    setRecentHistory((prev) => {
+      const updated = prev.filter((item) => item.id !== id);
+      try {
+        window.localStorage.setItem(
+          HISTORY_STORAGE_KEY,
+          JSON.stringify(updated)
+        );
+      } catch {
+        // Ignore storage errors
+      }
+      return updated;
+    });
+  }
 
   function cancelOngoingScan() {
     abortRef.current?.abort();
@@ -173,7 +279,7 @@ export default function VisualXrayStage() {
         return;
       }
 
-      setInspection({
+      const nextInspection: ActiveInspection = {
         kind: "ai",
         title: data.document.title || params.title,
         sourceLabel: params.sourceLabel,
@@ -181,7 +287,9 @@ export default function VisualXrayStage() {
         rawText: params.rawText,
         aiDoc: data.document,
         usedAiModel: data.usedModel || params.modelToUse,
-      });
+      };
+      setInspection(nextInspection);
+      saveToRecentHistory(nextInspection);
       setOpenDrawer(null);
       setCompareDocId("none");
       setScanPhase("idle");
@@ -271,14 +379,16 @@ export default function VisualXrayStage() {
   function openLocalFallbackFromFailure() {
     if (!failedScan) return;
     const localResult = analyzeTextLocally(failedScan.rawText);
-    setInspection({
+    const nextInspection: ActiveInspection = {
       kind: "local_fallback",
       title: failedScan.title,
       sourceLabel: failedScan.sourceLabel,
       sourceUrl: failedScan.sourceUrl,
       rawText: failedScan.rawText,
       localResult,
-    });
+    };
+    setInspection(nextInspection);
+    saveToRecentHistory(nextInspection);
     setFailedScan(null);
     setOpenDrawer(null);
     setCompareDocId("none");
@@ -590,6 +700,49 @@ export default function VisualXrayStage() {
               </div>
             )}
           </div>
+
+          {/* Recent Custom Analyses History (persisted in localStorage!) */}
+          {recentHistory.length > 0 && (
+            <div className="mt-5 rounded-sm border border-[#dfd7c7] bg-[#faf8f3] p-3.5 text-left">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#4a453c]">
+                <Clock className="h-3.5 w-3.5 text-[#243b53]" />
+                <span>내가 최근 분석한 글 (페이지 이동 후에도 보관됨)</span>
+              </div>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {recentHistory.map((item) => (
+                  <div
+                    key={item.id}
+                    className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#c7d4e0] bg-[#fdfbf7] py-1 pr-1.5 pl-3 text-xs font-semibold text-[#1f354d]"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInspection(item.inspection);
+                        setOpenDrawer(null);
+                        setCompareDocId("none");
+                      }}
+                      className="flex min-w-0 cursor-pointer items-center gap-1.5 hover:underline"
+                    >
+                      <span className="truncate max-w-[200px] sm:max-w-[260px]">
+                        {item.inspection.title}
+                      </span>
+                      <span className="shrink-0 font-mono text-[11px] font-normal text-[#6e7f91]">
+                        {item.savedAt}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="기록 삭제"
+                      onClick={() => removeHistoryItem(item.id)}
+                      className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#7c7467] hover:bg-[#efeae0] hover:text-[#9b3d26]"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* 1-Click Quick Chips */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
@@ -1099,10 +1252,14 @@ export default function VisualXrayStage() {
           >
             <div>
               <div className="font-mono text-xs font-bold text-[#264b3c]">
-                03 · 반론 · 비교
+                {isGeneralTopic
+                  ? "03 · 다른 시각"
+                  : `03 · 아카이브 비교 (${CURATED_DOCUMENTS.length})`}
               </div>
               <div className="mt-1 text-base font-bold text-[#1a1917]">
-                반대편은 어떻게 말하나?
+                {isGeneralTopic
+                  ? "이 글과 다른 관점은?"
+                  : `아카이브 ${CURATED_DOCUMENTS.length}개와 겹쳐 보기`}
               </div>
             </div>
             {openDrawer === "compare" ? (
@@ -1362,11 +1519,17 @@ export default function VisualXrayStage() {
             ) : (
               <>
                 <div className="flex flex-col gap-3 border-b border-[#e5dfd2] pb-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-2">
-                    <Layers className="h-5 w-5 text-[#264b3c]" />
-                    <h3 className="font-editorial text-lg font-bold text-[#1a1917]">
-                      상단 4축 지도에 다른 관점을 겹쳐 비교 중입니다
-                    </h3>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <Layers className="h-5 w-5 text-[#264b3c]" />
+                      <h3 className="font-editorial text-lg font-bold text-[#1a1917]">
+                        아카이브 {CURATED_DOCUMENTS.length}개 문서와 4축 지도 겹쳐 비교
+                      </h3>
+                    </div>
+                    <p className="mt-1 text-xs text-[#5a544a]">
+                      반대 입장은 물론, 같은 진영의 다른 선언문과도 논리 차이를
+                      나란히 비교할 수 있습니다.
+                    </p>
                   </div>
 
                   <select

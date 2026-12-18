@@ -293,10 +293,10 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
     subtitle: "6대 소추 사유 전면 부인 및 국회의 '소추권 남용'에 따른 각하 논리",
     stance: "anti_impeachment",
     stanceLabel: "탄핵 반대 · 피청구인 측",
-    author: "조희대 대법원장 측 및 대리인단",
-    date: "2026.12",
+    author: "조희대 대법원장 측 및 대리인단 (이종석 전 헌재소장 등)",
+    date: "2026.12.10 ~ 12.18",
     sourceNote:
-      "2026년 12월 탄핵 가결 직후 및 헌재 심판 준비 과정 언론 보도(한겨레·아이뉴스24·법률신문·데일리안 등)에 공개된 피청구인 측 반박 요지 재구성",
+      "2026년 12월 탄핵 가결 직후 및 12월 18일 헌재 답변서 방향 발표 보도(한겨레·아이뉴스24·법률신문·데일리안 등) 피청구인 측 반박 요지 재구성",
     summary:
       "계엄 당시 내부 긴급 간부회의로 위헌성을 지적했고, 재판 심리 속도는 헌법 제103조 및 내규상 정당한 권한이며, 제청·국회 불출석·예산 사유 역시 재량 또는 실무 착오일 뿐이므로 정치적 소추권 남용으로 각하되어야 한다고 주장합니다.",
     coveredIssues: ["I1", "I2", "I3", "I4", "I5", "I6"],
@@ -443,14 +443,14 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
   },
   {
     id: "doc-court-presidents",
-    title: "전국법원장회의 공동 입장문 & 일선 판사회의 성명",
-    subtitle: "사법부 내부에서 나온 '재판 독립 침해 및 부당한 정치적 탄핵 반대' 선언",
+    title: "전국법원장회의 · 전국법관대표회의 & 일선 판사회의 성명",
+    subtitle: "사법부 내부에서 나온 '재판 독립 침해 및 부당한 정치적 탄핵 반대' 공식 입장",
     stance: "anti_impeachment",
     stanceLabel: "탄핵 반대 · 사법부 내부",
-    author: "전국법원장회의(12.04) 및 전국 각급 법원 판사회의",
-    date: "2026.12.04 ~ 12.15",
+    author: "전국법원장회의(12.04) · 전국법관대표회의 · 각급 법원 판사회의",
+    date: "2026.12.04 ~ 12.18",
     sourceNote:
-      "2026년 12월 4일 전국법원장회의 공동 입장 및 12월 10일 이후 서울중앙지법·서울북부지법 등 일선 판사회의 성명 보도(법률신문·연합뉴스·한겨레) 요지",
+      "2026년 12월 4일 전국법원장회의 공동 입장, 전국법관대표회의 정기회의 공식 입장 및 서울중앙·북부지법 등 일선 판사회의 성명 보도(법률신문·MBC·연합뉴스) 요지",
     summary:
       "국회의 대법원장 탄핵 추진과 가결에 대해 '헌법이 보장하는 재판의 독립을 심대하게 침해하는 부당한 정치적 시도'로 규정하고 단호히 반대한다는 사법부 공식 우려를 표명했습니다.",
     coveredIssues: ["I2", "I4"],
@@ -996,10 +996,10 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
       {
         id: "p1",
         order: 1,
-        label: "경마식 세 대결 헤드라인 · 숫자 호소",
+        label: "경마식 세 대결 · 여론조사 숫자 호소",
         excerpt:
-          "‘169표 압도적 가결’에 맞서 전국 100여 개 대학 시국선언과 변호사 895명·로스쿨생 1,000여 명·법학 교수 160여 명의 반대 성명이 봇물처럼 터져 나오며 찬반 여론전이 최고조에 달했다. 각계각층의 서명 운동이 확산되며 헌법재판소를 향한 압박 수위도 거세지고 있다.",
-        highlightSpan: "169표 압도적 가결에 맞서 전국 100여 개 대학 ... 변호사 895명·로스쿨생 1,000여 명",
+          "‘169표 압도적 가결’에 맞서 전국 100여 개 대학 시국선언과 변호사 895명·법학 교수 180여 명의 반대 성명이 터져 나오고, 한국갤럽 여론조사에서도 반대 54% 대 찬성 32%로 집계되며 헌법재판소를 향한 여론전 압박 수위가 최고조에 달했다.",
+        highlightSpan: "169표 압도적 가결에 맞서 ... 반대 54% 대 찬성 32%로 집계되며",
         addressedIssues: ["I2"],
         fallacyIds: ["ad_populum"],
         fallacyAnalysis:
@@ -1050,6 +1050,516 @@ export const CURATED_DOCUMENTS: CuratedDocument[] = [
             summary:
               "‘조희대 책임 비판’과 ‘국회 속전속결 탄핵 우려’는 모순되지 않으며, 두 원칙의 긴장을 동시에 직시해야 사법개혁으로 나아갈 수 있다고 제시했습니다.",
             linkedDocId: "doc-minbyun-pspd",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "doc-civic-350-coalition",
+    title: "350여 개 시민사회단체 연대 공동 성명 요지",
+    subtitle: "“조희대 파면이 곧 삼권분립과 헌법을 바로 세우는 길” — 헌재 신속 인용 촉구",
+    stance: "pro_impeachment",
+    stanceLabel: "탄핵 찬성 · 시민사회 연대",
+    author: "350여 개 진보·시민사회단체 연대체",
+    date: "2026.12 중순",
+    sourceNote:
+      "2026년 12월 중순 가톨릭평화방송·평화뉴스 등 보도에 소개된 350여 개 시민사회단체 연명 탄핵 인용 촉구 공동 성명 요지 재구성",
+    summary:
+      "12·3 비상계엄 당시의 침묵과 주요 내란·선거 재판의 공정성 훼손을 헌정 질서 위협으로 규정하고, 조희대 대법원장의 파면이야말로 무너진 삼권분립과 헌법을 복원하는 길이라며 헌법재판소의 신속한 인용 결정을 촉구했습니다.",
+    coveredIssues: ["I1", "I2", "I4"],
+    omittedIssues: ["I3", "I5", "I6"],
+    overallBlindspotNote:
+      "대규모 시민사회 연명(350여 단체)과 규범적 당위(민주적 책임)를 앞세우지만, 6대 사유 중 재판 외 실정법 쟁점(제청·국회 증언·예산) 검증과 국회 속전속결 표결의 숙의 부족 문제를 함께 다루지 않았습니다.",
+    recommendedCounterDocId: "doc-kba-snu-lawschool",
+    focusProfile: {
+      p1Impeachment: 58,
+      p2Control: 94,
+      p1Independence: 12,
+      p2Deliberation: 15,
+    },
+    logicFlow: [
+      {
+        id: "f1",
+        stageLabel: "1. 출발 전제",
+        headline: "계엄 침묵 · 내란/선거 재판으로 사법부 헌정 책무 훼손",
+        detail: "사법 신뢰 붕괴의 핵심 책임을 조희대 대법원장에게 귀속.",
+        status: "solid",
+        linkedParagraphId: "p1",
+      },
+      {
+        id: "f2",
+        stageLabel: "2. 규범 전환",
+        headline: "대법원장 파면 = 삼권분립과 헌법 복원의 유일한 길",
+        detail: "사법 신뢰 회복이라는 민주주의 목표를 곧바로 탄핵 인용으로 등치.",
+        status: "fractured",
+        fractureLabel: "⚡ 애매어의 오류 · 흑백논리",
+        droppedUnderBridge: "헌법 제65조 파면 중대성 법리 기준 및 제도 개혁 대안 논의 생략",
+        linkedParagraphId: "p1",
+      },
+      {
+        id: "f3",
+        stageLabel: "3. 연대 압박",
+        headline: "350여 개 시민사회단체 연명으로 헌재 신속 인용 촉구",
+        detail: "대규모 시민사회 연명의 무게를 근거로 신속 파면 결정을 요구.",
+        status: "detour",
+        fractureLabel: "↪ 다수에 호소 · 숙의 절차 생략",
+        droppedUnderBridge: "국회 보고 하루 만의 의결 논란 및 헌재의 독립적 증거 심리 존중 공백",
+        linkedParagraphId: "p2",
+      },
+      {
+        id: "f4",
+        stageLabel: "4. 최종 결론",
+        headline: "헌법재판소의 조속한 파면 인용 결정 요구",
+        detail: "헌정 질서 정상화를 위한 파면 선고 촉구.",
+        status: "solid",
+        linkedParagraphId: "p2",
+      },
+    ],
+    paragraphs: [
+      {
+        id: "p1",
+        order: 1,
+        label: "파면을 통한 삼권분립 복원 주장",
+        excerpt:
+          "12·3 비상계엄 앞에서의 침묵과 선거·내란 관련 재판의 편파적 진행으로 사법부의 신뢰는 회복 불가능할 정도로 무너졌다. 조희대 대법원장의 파면이야말로 무너진 삼권분립과 헌법을 바로 세우는 유일한 길이다.",
+        highlightSpan: "조희대 대법원장의 파면이야말로 무너진 삼권분립과 헌법을 바로 세우는 유일한 길",
+        validStartingPoint:
+          "사법부 수장이 헌정 위기와 공정성 논란 속에서 국민적 신뢰를 잃었을 때 민주적 책임 추궁이 필요하다는 문제의식은 타당합니다.",
+        addressedIssues: ["I1", "I2", "I4"],
+        fallacyIds: ["false_dilemma", "equivocation"],
+        fallacyAnalysis:
+          "‘파면만이 유일한 헌법 복원 경로’라는 흑백논리와, 사법 신뢰 훼손(민주주의 책임)을 실정법상 중대한 위법(헌법 제65조 요건)과 곧바로 동일시하는 애매어의 오류가 나타납니다.",
+        principle1Omission: {
+          missingArticles: ["헌법 제65조 (중대성 입증)", "헌법 제103조 (재판 독립)"],
+          explanation:
+            "헌재 탄핵심판은 정치적 신뢰 상실 여부가 아니라 구체적 법률 위반 사실과 그 중대성으로 판단하며, 재판 관련 사유는 헌법 제103조와의 충돌을 엄격히 가려야 합니다.",
+        },
+        principle2Omission: {
+          missingValues: ["가치 3 · 숙의 민주주의", "가치 4 · 구조적 사법개혁"],
+          explanation:
+            "국회 보고 하루 만의 속전속결 탄핵 절차에 대한 숙의 부족 비판과, 인물 교체만으로 해결되지 않는 제왕적 대법원장 체제 개혁 논의가 빠졌습니다.",
+        },
+        counterViewpoints: [
+          {
+            attribution: "대한변호사협회 · 전국법관대표회의",
+            summary:
+              "탄핵은 중대한 위헌·위법 행위에 대한 최후의 법적 수단이지 사법 신뢰 불만을 해소하기 위한 정치적 수단이 되어서는 안 된다고 반박합니다.",
+            linkedDocId: "doc-kba-snu-lawschool",
+          },
+        ],
+      },
+      {
+        id: "p2",
+        order: 2,
+        label: "350여 단체 연명 및 신속 인용 촉구",
+        excerpt:
+          "전국 350여 개 시민사회단체는 한목소리로 헌법재판소가 사법 권력의 눈치를 보지 말고 주권자의 요구에 부응해 신속히 파면을 인용할 것을 촉구한다.",
+        highlightSpan: "350여 개 시민사회단체는 한목소리로 ... 주권자의 요구에 부응해 신속히 파면을 인용",
+        validStartingPoint:
+          "시민사회가 헌법재판소의 엄정하고 신속한 심리를 촉구하며 공론장에 참여하는 것은 민주적 표현의 자유에 속합니다.",
+        addressedIssues: ["I1"],
+        fallacyIds: ["ad_populum"],
+        fallacyAnalysis:
+          "단체 연명 규모(350여 개)와 ‘주권자의 요구’를 결론의 정당성 근거로 제시하는 다수에 호소하는 오류가 나타나며, 탄핵 반대 여론(한국갤럽 54%)과 대학가·법조계의 우려는 배제됩니다.",
+        principle1Omission: {
+          missingArticles: ["I3(제청)·I5(증언)·I6(예산) 개별 검증 누락"],
+          explanation:
+            "재판 외 실정법 쟁점들에 대한 구체적 증거 검토 없이 결론(신속 인용)만을 압박하는 구조입니다.",
+        },
+        principle2Omission: {
+          missingValues: ["가치 2 · 헌재 심판의 정치적·여론적 독립"],
+          explanation:
+            "사법부 독립과 마찬가지로 헌법재판소 역시 찬반 여론 동원이나 단체 숫자가 아니라 헌법과 증거만으로 판단해야 한다는 원리가 희미해집니다.",
+        },
+        counterViewpoints: [
+          {
+            attribution: "민변 (2026.12.01) · 참여연대 (2026.12.10)",
+            summary:
+              "찬반이 첨예하게 갈리는 대법원장 탄핵 사안일수록 여론 압박보다 충분한 조사와 사회적 숙의, 구조 개혁 논의가 선행되어야 한다고 강조합니다.",
+            linkedDocId: "doc-minbyun-pspd",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "doc-pro-students",
+    title: "내란 청산·사법개혁 전국 대학생 모임 선언 요지",
+    subtitle: "대학가 내 탄핵 반대 주류에 맞서 “비상계엄 방패막이 사법부 개혁”을 촉구한 청년 선언",
+    stance: "pro_impeachment",
+    stanceLabel: "탄핵 찬성 · 대학생 모임",
+    author: "내란 청산과 사법개혁을 바라는 전국 대학생 모임 (서울대지부 등)",
+    date: "2026.12 중순",
+    sourceNote:
+      "2026년 12월 중순 MBC 등 보도에 소개된 전국 대학생 모임(건국대 기자회견·서울대지부 등) 탄핵 지지 및 사법개혁 선언 요지 재구성",
+    summary:
+      "대학가 시국선언의 다수가 탄핵에 비판적인 가운데, 조희대 대법원장이 12·3 비상계엄과 내란 세력의 방패막이 역할을 했다며 탄핵 정당성과 근본적 사법개혁을 촉구한 대학생 측 맞대응 선언입니다.",
+    coveredIssues: ["I1", "I4"],
+    omittedIssues: ["I2", "I3", "I5", "I6"],
+    overallBlindspotNote:
+      "대학가 여론이 단일하지 않음을 보여주며 12·3 계엄 책임을 날카롭게 묻지만, ‘쿠데타 세력의 방패막이’라는 강한 동기 규정으로 실정법 입증 과정을 건너뛰고 6대 사유 중 4건을 생략했습니다.",
+    recommendedCounterDocId: "doc-korea-univ-assembly",
+    focusProfile: {
+      p1Impeachment: 45,
+      p2Control: 90,
+      p1Independence: 10,
+      p2Deliberation: 20,
+    },
+    logicFlow: [
+      {
+        id: "f1",
+        stageLabel: "1. 출발 전제",
+        headline: "12·3 계엄 침묵 · 내란 재판 파기환송에 대한 청년 분노",
+        detail: "헌정 위기 당시 사법부가 민주주의 수호 역할을 방기했다고 비판.",
+        status: "solid",
+        linkedParagraphId: "p1",
+      },
+      {
+        id: "f2",
+        stageLabel: "2. 성격 규정",
+        headline: "조희대 대법원장 = ‘쿠데타·내란 세력의 방패막이’",
+        detail: "부작위와 개별 상고심 결론을 내란 옹호 동기로 직결해 규정.",
+        status: "fractured",
+        fractureLabel: "⚡ 동기 추궁 · 논점 선취",
+        droppedUnderBridge: "계엄 당시 긴급 간부회의 내부 조치 반론 및 헌법 제103조 재판 독립 경계 생략",
+        linkedParagraphId: "p1",
+      },
+      {
+        id: "f3",
+        stageLabel: "3. 대학가 반론",
+        headline: "탄핵 반대 대학 선언만 청년 전체의 뜻이 아님",
+        detail: "사법개혁 없는 사법 독립 수호는 기득권 보호라고 반박.",
+        status: "detour",
+        fractureLabel: "↪ 4개 소추 사유(I2·I3·I5·I6) 검증 생략",
+        droppedUnderBridge: "고려대 학생총회 등이 제기한 ‘국회 속전속결 절차·다수결 남용’ 우려 미응답",
+        linkedParagraphId: "p2",
+      },
+      {
+        id: "f4",
+        stageLabel: "4. 최종 결론",
+        headline: "탄핵 인용과 철저한 사법개혁 동시 촉구",
+        detail: "내란 청산 완수를 위한 파면 결정을 요구.",
+        status: "solid",
+        linkedParagraphId: "p2",
+      },
+    ],
+    paragraphs: [
+      {
+        id: "p1",
+        order: 1,
+        label: "비상계엄·내란 사건 책임 추궁",
+        excerpt:
+          "조희대 대법원장은 12·3 비상계엄 당시 헌법 수호의 책무를 저버렸을 뿐 아니라 내란 관련 상고심 파기환송으로 사실상 쿠데타 세력의 방패막이 노릇을 했다. 이러한 사법부 수장을 탄핵하는 것은 정당한 민주적 청산이다.",
+        highlightSpan: "사실상 쿠데타 세력의 방패막이 노릇을 했다",
+        validStartingPoint:
+          "12·3 비상계엄이라는 중대한 헌정 위기 앞에서 사법부 수장이 어떤 책임을 졌는지 청년 세대가 묻는 것은 정당한 시민적 문제 제기입니다.",
+        addressedIssues: ["I1", "I4"],
+        fallacyIds: ["appeal_to_motive", "begging_question"],
+        fallacyAnalysis:
+          "개별 상고심 판결(한덕수 전 총리 사건)과 계엄 시 대응을 ‘쿠데타 세력의 방패막이’라는 정치적 의도로 단정하는 동기 추궁의 오류와, 위법성 입증을 건너뛰는 논점 선취가 결합되어 있습니다.",
+        principle1Omission: {
+          missingArticles: ["헌법 제103조 (판결 내용의 독립)", "형사·헌재 증거 법칙"],
+          explanation:
+            "대법원 전원합의체 판결의 법리적 당부를 검토하지 않은 채 정치적 동기로 단정하면, 헌법 제103조가 보호하는 법관의 독립 심판 원칙과 정면 충돌합니다.",
+        },
+        principle2Omission: {
+          missingValues: ["가치 2 · 사법 독립", "가치 3 · 숙의 절차"],
+          explanation:
+            "국회가 충분한 사실 조사와 숙의 없이 하루 만에 탄핵안을 의결한 절차적 정당성 논란을 전혀 다루지 않았습니다.",
+        },
+        counterViewpoints: [
+          {
+            attribution: "고려대 학생총회 결의안 (2026.12.18)",
+            summary:
+              "판결 결과나 정치적 불만을 이유로 입법 다수파가 충분한 숙의 없이 대법원장을 탄핵하는 것은 삼권분립의 근간을 흔든다고 맞섭니다.",
+            linkedDocId: "doc-korea-univ-assembly",
+          },
+        ],
+      },
+      {
+        id: "p2",
+        order: 2,
+        label: "사법개혁 당위와 대학가 다양성 강조",
+        excerpt:
+          "사법부의 과오를 덮어둔 채 ‘사법 독립’만 외치는 것은 특권 지키기에 불과하다. 일부 대학가의 탄핵 반대 움직임이 청년 전체의 목소리가 아니며, 내란 청산과 사법개혁을 위해 탄핵은 반드시 인용되어야 한다.",
+        highlightSpan: "‘사법 독립’만 외치는 것은 특권 지키기에 불과하다",
+        validStartingPoint:
+          "대학가 내에서도 사법개혁을 중시하는 다양한 의견이 공존한다는 지적은 공론장의 흑백 이분법을 깨는 데 유의미합니다.",
+        addressedIssues: ["I1"],
+        fallacyIds: ["straw_man"],
+        fallacyAnalysis:
+          "고려대 학생총회·서울대 로스쿨생 등이 제기하는 삼권분립과 절차적 숙의 우려를 일괄해 ‘특권 지키기’로 축소하는 허수아비 공격이 나타납니다.",
+        principle1Omission: {
+          missingArticles: ["I2·I3·I5·I6 사유 검증 누락"],
+          explanation:
+            "탄핵소추안의 6가지 사유 중 4가지에 대한 법리·사실 검토 없이 사법개혁 당위로 결론을 도출했습니다.",
+        },
+        principle2Omission: {
+          missingValues: ["가치 3 · 반대 의견에 대한 상호 존중 숙의"],
+          explanation:
+            "다수 대학생이 우려하는 의회 다수결의 절제 문제를 ‘특권 옹호’로 치부하면 청년 공론장 내 실질적 토론이 차단됩니다.",
+        },
+        counterViewpoints: [
+          {
+            attribution: "서울대 로스쿨생 성명 「양심에 따라 독립하여」 (2026.12.18)",
+            summary:
+              "사법 독립은 법관의 특권이 아니라 정치권력으로부터 국민의 공정한 재판을 지키는 최후의 장치라고 반박합니다.",
+            linkedDocId: "doc-kba-snu-lawschool",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "doc-korea-univ-assembly",
+    title: "고려대 학생총회 「대법원장 탄핵안 통과 규탄 결의안」",
+    subtitle: "비상계엄 이후 2년 만의 첫 학생총회 성사 — 투표 2,201명 중 98.4%(2,166명) 가결",
+    stance: "anti_impeachment",
+    stanceLabel: "탄핵 반대 · 대학 학생총회",
+    author: "고려대학교 학생총회 (중앙비상대책위원회 주관)",
+    date: "2026.12.18",
+    sourceNote:
+      "2026년 12월 17일 소집~18일 새벽 정족수 돌파 가결(투표 2,201명·찬성 2,166명) 고려대 학생총회 결의안 및 연합뉴스·언론 보도 요지 재구성",
+    summary:
+      "단순 연명 시국선언을 넘어 2년 만에 정족수를 채운 대학 최초의 공식 학생총회 의결로, 국회의 일방적 대법원장 탄핵소추 가결을 삼권분립 훼손과 숙의 파괴로 규탄하고 헌재의 공정한 판단을 촉구했습니다.",
+    coveredIssues: ["I2", "I4"],
+    omittedIssues: ["I1", "I3", "I5", "I6"],
+    overallBlindspotNote:
+      "공식 학생총회라는 높은 절차적 대표성을 확보해 국회의 숙의 부족(민주주의 가치)을 강하게 비판했으나, 정작 조희대 대법원장 측에 제기된 비(非)재판 4개 사유(계엄 침묵·제청 지연·증언 거부·예산)의 실체 검증은 다루지 않았습니다.",
+    recommendedCounterDocId: "doc-pro-students",
+    focusProfile: {
+      p1Impeachment: 12,
+      p2Control: 16,
+      p1Independence: 85,
+      p2Deliberation: 96,
+    },
+    logicFlow: [
+      {
+        id: "f1",
+        stageLabel: "1. 공식 의결",
+        headline: "2,201명 현장 투표·98.4% 찬성으로 학생총회 성사",
+        detail: "12·3 계엄 이후 2년 만에 정족수를 채워 대학가 첫 공식 집단 결의.",
+        status: "solid",
+        linkedParagraphId: "p1",
+      },
+      {
+        id: "f2",
+        stageLabel: "2. 절차·독립 비판",
+        headline: "충분한 숙의 없는 탄핵 의결 = 삼권분립 근간 파괴",
+        detail: "다수 의석의 일방적 탄핵 추진이 재판 독립을 위협한다고 규탄.",
+        status: "solid",
+        linkedParagraphId: "p1",
+      },
+      {
+        id: "f3",
+        stageLabel: "3. 실체 검증 공백",
+        headline: "재판 불복 프레임 집중 → 비(非)재판 4개 사유 생략",
+        detail: "국회 절차 비판과 재판 독립 방어에 집중하며 사법행정 의혹은 미검토.",
+        status: "fractured",
+        fractureLabel: "⚡ 논점 축소 · 실체 검증 분리 미흡",
+        droppedUnderBridge: "계엄 침묵(I1)·대법관 제청 장기 지연(I3)·국회 증언 거부(I5)·예산(I6) 사실 확인 생략",
+        linkedParagraphId: "p2",
+      },
+      {
+        id: "f4",
+        stageLabel: "4. 최종 결론",
+        headline: "국회 탄핵안 규탄 및 헌법재판소의 엄정 판단 촉구",
+        detail: "타 대학 공동행동 연대 및 헌정 질서 수호 요구.",
+        status: "solid",
+        linkedParagraphId: "p2",
+      },
+    ],
+    paragraphs: [
+      {
+        id: "p1",
+        order: 1,
+        label: "학생총회 성사와 삼권분립·숙의 훼손 규탄",
+        excerpt:
+          "고려대학교 학생총회는 충분한 사실 조사와 사회적 숙의 없이 국회 다수 의석만으로 헌정사 최초의 대법원장 탄핵안을 통과시킨 것을 강력히 규탄한다. 입법부가 재판 결과를 문제 삼아 사법부 수장의 직무를 정지시키는 것은 삼권분립의 근간을 무너뜨리는 행위이다.",
+        highlightSpan: "입법부가 재판 결과를 문제 삼아 사법부 수장의 직무를 정지시키는 것은",
+        validStartingPoint:
+          "헌정사 초유의 대법원장 탄핵이 충분한 숙의와 국민 설득 없이 하루 만에 처리된 절차적 하자를 비판하는 것은 숙의 민주주의 원칙에 정확히 부합합니다.",
+        addressedIssues: ["I2", "I4"],
+        fallacyIds: ["straw_man"],
+        fallacyAnalysis:
+          "절차적 숙의 비판은 타당하지만, 탄핵 사유 전체를 ‘재판 결과를 문제 삼은 것’으로 단순화(논점 축소)하면서 재판 외 사법행정·의회 통제 사유를 논의에서 제외했습니다.",
+        principle1Omission: {
+          missingArticles: ["헌법 제104조 (제청 의무)", "국회증언감정법·예산법령"],
+          explanation:
+            "소추안에 포함된 대법관 제청 장기 지연(I3), 국정감사 증언 거부(I5), 격려금·업추비 집행 의혹(I6) 등 재판과 무관한 실정법 쟁점이 검토되지 않았습니다.",
+        },
+        principle2Omission: {
+          missingValues: ["가치 1 · 사법 권력에 대한 견제와 설명 책임"],
+          explanation:
+            "입법부의 권력 남용은 경계하면서도, 비상계엄 당시 침묵과 이례적 재판 속도전으로 스스로 사법 신뢰를 훼손한 대법원장의 공적 책임 문제는 빠져 있습니다.",
+        },
+        counterViewpoints: [
+          {
+            attribution: "민변 · 참여연대 (제3입장)",
+            summary:
+              "국회의 속전속결 탄핵 절차는 비판받아야 마땅하지만, 조 대법원장이 사법 신뢰를 자초해 훼손한 책임 자체는 별개로 엄중히 물어야 한다고 짚습니다.",
+            linkedDocId: "doc-minbyun-pspd",
+          },
+        ],
+      },
+      {
+        id: "p2",
+        order: 2,
+        label: "압도적 가결(98.4%)과 대학가 연대 확산",
+        excerpt:
+          "2,201명이 참여한 학생총회에서 98.4%라는 압도적 찬성으로 규탄 결의안이 가결된 것은 거대 권력의 독주를 좌시하지 않겠다는 청년 세대의 준엄한 경고다. 정치권은 사법부 압박을 중단하고 헌법 질서로 돌아가야 한다.",
+        highlightSpan: "98.4%라는 압도적 찬성으로 규탄 결의안이 가결된 것은 ... 청년 세대의 준엄한 경고",
+        validStartingPoint:
+          "2년 만에 정족수를 돌파해 공식 현장 의결을 이룬 것은 단순 온라인 서명보다 높은 공론장 참여도를 보여줍니다.",
+        addressedIssues: ["I2"],
+        fallacyIds: ["ad_populum"],
+        fallacyAnalysis:
+          "현장 총회에 자발적으로 모인 참여자의 98.4% 찬성률을 청년 세대 전체의 단일한 결론처럼 확장 해석하는 경향(다수에 호소·표본 편향 간과)이 나타납니다.",
+        principle1Omission: {
+          missingArticles: ["헌법 제65조 (법관 탄핵 제도 존재 이유)"],
+          explanation:
+            "국회의 절차적 남용을 비판하더라도, 헌재가 6대 사유의 사실관계와 법 위반 중대성을 가리는 헌법적 심판 절차 자체가 무효가 되지는 않습니다.",
+        },
+        principle2Omission: {
+          missingValues: ["가치 4 · 대학가 내부 이견과 사법개혁 논의"],
+          explanation:
+            "탄핵에 찬성하거나 사법개혁을 요구하는 소수 대학생들의 문제의식(12·3 계엄 책임 등)과 어떻게 대화할지가 생략되었습니다.",
+        },
+        counterViewpoints: [
+          {
+            attribution: "내란 청산·사법개혁 전국 대학생 모임",
+            summary:
+              "탄핵 반대 총회·선언이 청년 전체의 뜻이 아니며, 사법부의 계엄 당시 책임과 구조 개혁을 외면해서는 안 된다고 반론합니다.",
+            linkedDocId: "doc-pro-students",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "doc-kba-snu-lawschool",
+    title: "대한변호사협회 성명 & 서울대 로스쿨생 「양심에 따라 독립하여」",
+    subtitle: "법정 변호사단체와 예비 법조인들이 경고한 '사법 행정 공백과 국민 기본권 침해'",
+    stance: "anti_impeachment",
+    stanceLabel: "탄핵 반대 · 변협·로스쿨",
+    author: "대한변호사협회(김정욱 협회장) · 서울대 로스쿨 재학생 일동",
+    date: "2026.11 말 ~ 12.18",
+    sourceNote:
+      "대한변호사협회 공식 성명 및 2026년 12월 18일 발표 서울대 법학전문대학원 재학생 일동 성명 「양심에 따라 독립하여」(조선일보·대한변협 보도) 요지 재구성",
+    summary:
+      "탄핵은 중대한 위헌·위법 행위에 대한 최후 수단이어야 하며, 충분한 사실 확정 없는 대법원장 직무 정지는 사법 공백과 재판 지연을 초래해 국민 기본권을 침해하고 헌법 제103조의 양심에 따른 독립 심판을 위협한다고 지적했습니다.",
+    coveredIssues: ["I2", "I4"],
+    omittedIssues: ["I1", "I3", "I5", "I6"],
+    overallBlindspotNote:
+      "‘탄핵의 최후수단성’과 ‘국민의 재판받을 권리 보호’라는 정교한 법리(헌법·법률)를 제시하지만, 6대 사유 중 사법행정·의회 증언·예산 쟁점의 개별 사실 확인과 사법부 신뢰 위기 자성 과제를 비워두었습니다.",
+    recommendedCounterDocId: "doc-civic-350-coalition",
+    focusProfile: {
+      p1Impeachment: 22,
+      p2Control: 18,
+      p1Independence: 95,
+      p2Deliberation: 80,
+    },
+    logicFlow: [
+      {
+        id: "f1",
+        stageLabel: "1. 헌법 원리",
+        headline: "헌법 제103조 ‘양심에 따라 독립하여’ + 탄핵의 최후수단성",
+        detail: "탄핵은 중대한 법 위반에 대한 최후 법적 책임 수단이지 정치 수단이 아님.",
+        status: "solid",
+        linkedParagraphId: "p1",
+      },
+      {
+        id: "f2",
+        stageLabel: "2. 기본권 우려",
+        headline: "사실 미확정 직무정지 → 사법 공백·재판 지연 피해",
+        detail: "사법행정 공백의 피해가 결국 일반 국민 기본권 침해로 귀결된다고 지적.",
+        status: "fractured",
+        fractureLabel: "⚡ 대행 체제 · 제왕적 구조 쟁점 생략",
+        droppedUnderBridge: "법원조직법상 권한대행 규정 및 대법원장 1인 집중 구조 개혁 필요성 누락",
+        linkedParagraphId: "p1",
+      },
+      {
+        id: "f3",
+        stageLabel: "3. 사유 검증 공백",
+        headline: "재판 독립 침해 중심 비판 → 비(非)재판 4개 사유 미언급",
+        detail: "계엄 부작위·제청 지연·국회 증언 거부·예산 집행의 사실 다툼은 생략.",
+        status: "fractured",
+        fractureLabel: "⚡ 논점 축소 (Cherry-Picking)",
+        droppedUnderBridge: "대법관 공석 장기화(I3) 역시 국민 재판 지연과 직결된다는 역설 누락",
+        linkedParagraphId: "p2",
+      },
+      {
+        id: "f4",
+        stageLabel: "4. 최종 결론",
+        headline: "삼권분립 수호와 헌재의 엄정·신속한 기각 심리 촉구",
+        detail: "법치주의와 사법부 안정성 회복을 요구.",
+        status: "solid",
+        linkedParagraphId: "p2",
+      },
+    ],
+    paragraphs: [
+      {
+        id: "p1",
+        order: 1,
+        label: "탄핵의 최후수단성과 국민 기본권 피해 우려",
+        excerpt:
+          "탄핵 제도는 중대한 위헌·위법 행위에 대한 최후의 법적 책임을 묻는 장치이지 정치적 압박 수단이 아니다. 충분한 사실관계 확정 없이 대법원장 직무가 정지되면 사법행정 공백과 재판 지연이 심화되어 그 피해는 고스란히 국민에게 돌아간다.",
+        highlightSpan: "대법원장 직무가 정지되면 사법행정 공백과 재판 지연이 심화되어 그 피해는 고스란히 국민에게",
+        validStartingPoint:
+          "탄핵권이 최후수단성의 원칙을 지켜야 하며, 사법부 혼란이 국민의 신속한 재판받을 권리를 해쳐서는 안 된다는 법리적 지적은 무겁게 경청할 대목입니다.",
+        addressedIssues: ["I2"],
+        fallacyIds: ["slippery_slope"],
+        fallacyAnalysis:
+          "권한대행 체제하에서도 재판 기능이 유지되는 현행 법원조직법 구조를 생략한 채 직무 정지를 곧바로 전면 재판 지연으로 연결하며, 정작 대법관 공석 장기화(I3)가 야기한 재판 지연 문제는 함께 다루지 않습니다.",
+        principle1Omission: {
+          missingArticles: ["헌법 제104조 (대법관 제청 지연·공석)", "법원조직법 권한대행 규정"],
+          explanation:
+            "국민의 재판 지연 피해를 우려한다면, 대법관 임명 제청 장기 지연으로 대법원 심리가 지체된 사유(I3) 역시 동일한 잣대로 검증해야 일관성이 유지됩니다.",
+        },
+        principle2Omission: {
+          missingValues: ["가치 4 · 제왕적 대법원장 권한 분산"],
+          explanation:
+            "대법원장 1인의 공백이 곧 사법행정 마비로 이어지는 구조라면, 사법행정 권한을 합의제 기구로 분산하는 개혁 과제가 함께 제시되어야 합니다.",
+        },
+        counterViewpoints: [
+          {
+            attribution: "국회 탄핵소추안 · 민변 성명",
+            summary:
+              "대법관 제청 장기 불행사 자체가 최고법원 구성과 국민의 신속한 재판권을 해친 사안이며, 제왕적 대법원장 체제 개편이 근본 해법이라고 지적합니다.",
+            linkedDocId: "doc-assembly-impeachment",
+          },
+        ],
+      },
+      {
+        id: "p2",
+        order: 2,
+        label: "서울대 로스쿨생 「양심에 따라 독립하여」 성명",
+        excerpt:
+          "헌법 제103조의 ‘양심에 따라 독립하여’라는 문구는 법관의 특권이 아니라 정치권력으로부터 국민을 지키는 마지막 방파제다. 재판에 대한 불만이 대법원장 탄핵으로 귀결되는 선례를 결코 용납해서는 안 된다.",
+        highlightSpan: "재판에 대한 불만이 대법원장 탄핵으로 귀결되는 선례를 결코 용납해서는 안 된다",
+        validStartingPoint:
+          "헌법 제103조의 재판 독립이 법관 개인의 특권이 아닌 국민 기본권 보호 장치라는 헌법 해석은 법치주의의 핵심 원리입니다.",
+        addressedIssues: ["I2", "I4"],
+        fallacyIds: ["straw_man"],
+        fallacyAnalysis:
+          "소추안의 6개 사유 중 재판 관련 2개 사유만 부각해 탄핵 전체를 ‘재판에 대한 불만’으로 축소하면서, 계엄 당시 대응(I1)·국회 증언 거부(I5)·예산 집행(I6) 등 비(非)재판 사유를 생략했습니다.",
+        principle1Omission: {
+          missingArticles: ["헌법 제65조 (법관 탄핵 병렬 규정)", "국회증언감정법·예산법령"],
+          explanation:
+            "헌법은 제103조(재판 독립)와 제65조(법관 탄핵)를 함께 규정하고 있어, 재판 외 직무 위법 사유까지 제103조로 일괄 방어할 수는 없습니다.",
+        },
+        principle2Omission: {
+          missingValues: ["가치 1 · 사법 신뢰 자성과 민주적 설명 책임"],
+          explanation:
+            "재판 독립을 지키기 위해서라도 사법부 스스로 비상계엄 침묵과 이례적 9일 파기환송에 대해 국민에게 충분히 설명해야 할 책무가 누락되었습니다.",
+        },
+        counterViewpoints: [
+          {
+            attribution: "350여 개 시민사회단체 연대 · 참여연대",
+            summary:
+              "사법 독립의 위기는 외부 압력뿐 아니라 사법부 스스로 공정성과 헌정 수호 신뢰를 무너뜨릴 때도 발생한다고 강조합니다.",
+            linkedDocId: "doc-civic-350-coalition",
           },
         ],
       },

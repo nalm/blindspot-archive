@@ -144,12 +144,22 @@ export default function HomeConstellation({
               <button
                 type="button"
                 onClick={() => {
-                  setPrimaryId("doc-mincheong-support");
-                  setCompareId("doc-university-declarations");
+                  setPrimaryId("doc-korea-univ-assembly");
+                  setCompareId("doc-pro-students");
                 }}
                 className="cursor-pointer rounded-sm border border-[#cfc7b6] bg-[#fdfbf7] px-2.5 py-1 text-[11px] font-medium text-[#2c2924] hover:bg-[#efeae0]"
               >
-                찬성 지지 성명 vs 대학가 시국선언
+                고려대 학생총회(12.18) vs 대학생 찬성 모임
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPrimaryId("doc-civic-350-coalition");
+                  setCompareId("doc-kba-snu-lawschool");
+                }}
+                className="cursor-pointer rounded-sm border border-[#cfc7b6] bg-[#fdfbf7] px-2.5 py-1 text-[11px] font-medium text-[#2c2924] hover:bg-[#efeae0]"
+              >
+                350여 시민사회 연대 vs 대한변협·서울대 로스쿨
               </button>
               <button
                 type="button"

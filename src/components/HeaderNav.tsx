@@ -6,7 +6,7 @@ import { BookOpen, Scale, ScanEye } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/", label: "URL · 글 점검", mobileLabel: "URL 점검", icon: ScanEye },
-  { href: "/archive", label: "아카이브 (8)", mobileLabel: "아카이브", icon: BookOpen },
+  { href: "/archive", label: "아카이브 (12)", mobileLabel: "아카이브", icon: BookOpen },
   { href: "/reference", label: "헌법 · 쟁점 사전", mobileLabel: "헌법 사전", icon: Scale },
 ];
 

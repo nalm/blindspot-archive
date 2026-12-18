@@ -53,7 +53,7 @@ export default function RootLayout({
               </p>
             </div>
             <div className="font-mono text-[11px] text-[#756e62]">
-              기준 시점: 2026년 12월 10일 국회 의결 이후 공개 자료
+              기준 시점: 2026년 12월 18일 공개 자료 (12개 큐레이션 문서)
             </div>
           </div>
         </footer>

@@ -12,9 +12,9 @@ interface ArchiveExplorerProps {
 }
 
 const FILTER_OPTIONS: { value: "all" | StanceCategory; label: string }[] = [
-  { value: "all", label: "전체 문서 (8)" },
-  { value: "pro_impeachment", label: "탄핵 찬성 (2)" },
-  { value: "anti_impeachment", label: "탄핵 반대 (4)" },
+  { value: "all", label: "전체 문서 (12)" },
+  { value: "pro_impeachment", label: "탄핵 찬성 (4)" },
+  { value: "anti_impeachment", label: "탄핵 반대 (6)" },
   { value: "third_position", label: "복합 비판 · 제3입장 (1)" },
   { value: "media_framing", label: "언론 보도 프레이밍 (1)" },
 ];
