@@ -147,7 +147,6 @@ async function callClaudeModel(
     body: JSON.stringify({
       model,
       max_tokens: 4096,
-      temperature: 0.1,
       system: SYSTEM_INSTRUCTION,
       messages: [
         {
