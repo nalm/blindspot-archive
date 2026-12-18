@@ -1152,10 +1152,40 @@ export default function VisualXrayStage() {
         </div>
 
         <div className="flex flex-col justify-between rounded-sm border border-[#d6cebc] bg-[#fdfbf7] p-5 xl:col-span-4">
-          <div className="border-b border-[#e5dfd2] pb-2.5">
-            <h2 className="font-editorial text-base font-bold text-[#1a1917] sm:text-lg">
-              4축 사각지대 지도
-            </h2>
+          <div className="space-y-2.5 border-b border-[#e5dfd2] pb-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-editorial text-base font-bold text-[#1a1917] sm:text-lg">
+                4축 사각지대 지도
+              </h2>
+              {compareDoc && (
+                <button
+                  type="button"
+                  onClick={() => setCompareDocId("none")}
+                  className="cursor-pointer text-xs font-semibold text-[#6e675c] hover:text-[#9b3d26] hover:underline"
+                >
+                  겹침 해제
+                </button>
+              )}
+            </div>
+
+            {!isGeneralTopic && (
+              <div className="flex items-center gap-2">
+                <Layers className="h-4 w-4 shrink-0 text-[#264b3c]" />
+                <select
+                  aria-label="4축 지도에 겹쳐 볼 아카이브 문서 선택"
+                  value={compareDocId}
+                  onChange={(e) => setCompareDocId(e.target.value)}
+                  className="min-w-0 flex-1 rounded-sm border border-[#bfd4c8] bg-[#f2f7f4] px-2.5 py-1.5 text-xs font-semibold text-[#1c382c] sm:text-sm"
+                >
+                  <option value="none">겹쳐 보기 없음 (이 글만 보기)</option>
+                  {CURATED_DOCUMENTS.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      [{d.stanceLabel.split(" · ")[0]}] {d.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
 
           {activeProfile && (
@@ -1164,7 +1194,13 @@ export default function VisualXrayStage() {
                 primary={activeProfile}
                 primaryLabel="이 글"
                 compare={compareDoc?.focusProfile}
-                compareLabel={compareDoc?.stanceLabel}
+                compareLabel={
+                  compareDoc
+                    ? compareDoc.title.length > 18
+                      ? `${compareDoc.title.slice(0, 18)}…`
+                      : compareDoc.title
+                    : undefined
+                }
                 isGeneralTopic={isGeneralTopic}
                 size={255}
               />
