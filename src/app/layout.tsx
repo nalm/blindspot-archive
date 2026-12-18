@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { IBM_Plex_Mono, Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 import HeaderNav from "@/components/HeaderNav";
+import { CURATED_DOCUMENTS } from "@/data/documents";
 import { SITE_URL, shareImage } from "@/lib/site";
 import "./globals.css";
 
@@ -73,9 +75,24 @@ export default function RootLayout({
             </div>
             <div className="font-mono text-[11px] text-[#756e62]">
               기준 시점: 2026년 12월 18일 공개 자료 (12개 큐레이션 문서)
+              <details
+                id="work-stats"
+                hidden
+                data-doc-paths={CURATED_DOCUMENTS.map(({ id }) => `/doc/${id}`).join(" ")}
+                className="mt-2 max-w-xs font-sans text-xs text-[#4e4940]"
+              >
+                <summary className="cursor-pointer">방문 통계</summary>
+                <p className="mt-2 leading-relaxed">
+                  Cloudflare로 공개 페이지의 방문과 조회를 집계합니다. 분석 쿠키를 사용하지 않으며
+                  입력한 주소와 본문은 통계에 보내지 않습니다.
+                </p>
+                <button type="button" className="mt-2 cursor-pointer underline underline-offset-2" />
+                <span role="status" className="block" />
+              </details>
             </div>
           </div>
         </footer>
+        <Script src="/public-project-analytics.js" strategy="afterInteractive" />
       </body>
     </html>
   );
