@@ -20,7 +20,7 @@ const FALLBACK_CHAIN: Record<AllowedModel, AllowedModel[]> = {
 };
 
 const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이론·비판적 사고(논리학)에 정통한 초당파적 팩트·논리 검증 편집자입니다.
-입력된 뉴스 기사·사설·시국선언문을 분석할 때 아래 5대 수칙을 절대적으로 준수하세요.
+입력된 뉴스 기사·사설·시국선언문을 분석할 때 아래 5대 수칙을 절대적으로 준수하고, 반드시 submit_blindspot_analysis 도구를 호출해 결과를 제출하세요.
 
 [절대 중립성 및 검증 수칙]
 1. 우열 없는 양대 기준: 「민주주의가 지향하는 가치」와 「헌법과 법률」 사이에 순위나 우열을 두지 말고, 두 대등한 기둥에서 누락된 지점을 동등한 강도로 짚으세요.
@@ -28,7 +28,7 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이�
 3. 강철인간화(Steel-Manning) 분리: 각 문단에서 논리적 비약이나 생략을 지적하기 전에, 먼저 validStartingPoint 필드에 이 문장이 서 있는 합당한 법리·민주주의적 출발점을 1문장으로 공정하게 인정하세요.
 4. 원문 인용 엄격성: excerpt와 highlightSpan은 반드시 사용자가 입력한 원문에 실제로 존재하는 텍스트만 그대로 복사하며, 원문에 없는 문구를 지어내지 마세요.
 5. 주제 자동 판별 (범용 확장):
-   - 입력 글이 '조희대 대법원장 탄핵' 관련 사안이면 isGeneralTopic을 false로 설정하고, 아래 조희대 탄핵 6대 쟁점 코드(I1~I6)로 coveredIssues/omittedIssues를 분류하세요.
+   - 입력 글이 '조희대 대법원장 탄핵' 관련 사안이면 isGeneralTopic을 false로 설정하고, 아래 6대 쟁점 코드(I1~I6)로 coveredIssues/omittedIssues를 분류하세요.
    - 입력 글이 조희대 탄핵과 무관한 다른 공적·정치·사회 사안이면 isGeneralTopic을 true로 설정하고, 해당 사안에서 찬반이 맞서는 핵심 쟁점 4~6개를 dynamicIssues 배열로 추출해 이 글이 다룬 쟁점(covered: true)과 생략한 쟁점(covered: false)을 균형 있게 구성하세요.
 
 조희대 대법원장 탄핵 6대 핵심 쟁점 코드 (isGeneralTopic=false일 때 사용):
@@ -40,97 +40,200 @@ const SYSTEM_INSTRUCTION = `당신은 대한민국 헌법학·민주주의 이�
 - I6: 대법관 격려금 부당 지급 및 업무추진비 부정 집행 의혹
 
 허용된 fallacyIds 값 (이 목록 외의 문자열 금지):
-"red_herring", "straw_man", "equivocation", "begging_question", "appeal_to_motive", "overgeneralization", "slippery_slope", "ad_populum", "false_dilemma"
+"red_herring", "straw_man", "equivocation", "begging_question", "appeal_to_motive", "overgeneralization", "slippery_slope", "ad_populum", "false_dilemma"`;
 
-반드시 아래 JSON 스키마만 출력하세요. 마크다운 코드 펜스(\`\`\`)나 앞뒤 설명 문장 없이 순수 JSON 객체({ ... })만 응답하세요:
-{
-  "isGeneralTopic": false,
-  "topicLabel": "사안 주제명 (예: 조희대 대법원장 탄핵 또는 입력 기사의 핵심 공적 의제)",
-  "title": "입력 텍스트의 중립적 요약 제목",
-  "subtitle": "핵심 논지 한 줄 요약",
-  "stance": "pro_impeachment" | "anti_impeachment" | "third_position" | "media_framing",
-  "stanceLabel": "추정 입장 라벨 (예: 탄핵 찬성 성향 / 찬성 입장 / 비판 입장 / 복합 비판 / 언론 보도)",
-  "summary": "2문장 이내의 건조하고 중립적인 요약",
-  "coveredIssues": ["I1"],
-  "omittedIssues": ["I3"],
-  "dynamicIssues": [
-    {
-      "id": "D1",
-      "shortTitle": "6자 이내 짧은 쟁점명",
-      "title": "핵심 쟁점 한 줄 제목",
-      "covered": true,
-      "proClaim": "이 쟁점에 대한 찬성/문제제기 측 논리",
-      "antiRebuttal": "이 쟁점에 대한 반대/방어 측 논리",
-      "constitutionalCore": "헌법·법률 또는 민주주의 가치의 핵심 충돌 지점"
-    }
-  ],
-  "relevantLaws": [
-    {
-      "code": "헌법 제65조 (또는 이 사안과 직결된 헌법·법률 조항명)",
-      "title": "조항 핵심 제목",
-      "fullText": "조항 원문 요지 (정확히 아는 헌법·법률 조항일 때만 기입, 불확실하면 빈 문자열)",
-      "tensionNote": "이 글과 관련해 해당 조항이 어떻게 쟁점이 되는지 1~2문장"
-    }
-  ],
-  "overallBlindspotNote": "이 글만 읽었을 때 독자가 놓치기 쉬운 핵심 사각지대 2~3문장",
-  "focusProfile": {
-    "p1Impeachment": 0~100 숫자 (헌법·법률상 책임 추궁·통제 언급 비중),
-    "p2Control": 0~100 숫자 (민주적 통제·공적 신뢰 언급 비중),
-    "p1Independence": 0~100 숫자 (헌법상 독립·권리 보호·재량 존중 언급 비중),
-    "p2Deliberation": 0~100 숫자 (숙의 절차·다원성·권력 절제 언급 비중)
+const ANALYSIS_TOOL = {
+  name: "submit_blindspot_analysis",
+  description:
+    "민주주의 가치와 헌법·법률의 우열 없는 양대 기준으로 분석한 뉴스·시국선언문의 논리 흐름, 4축 프로필, 쟁점 누락, 문단별 1:1 대조 결과를 구조화해 제출합니다.",
+  input_schema: {
+    type: "object",
+    required: [
+      "isGeneralTopic",
+      "topicLabel",
+      "title",
+      "subtitle",
+      "stance",
+      "stanceLabel",
+      "summary",
+      "coveredIssues",
+      "omittedIssues",
+      "relevantLaws",
+      "overallBlindspotNote",
+      "focusProfile",
+      "logicFlow",
+      "paragraphs",
+    ],
+    properties: {
+      isGeneralTopic: { type: "boolean" },
+      topicLabel: { type: "string" },
+      title: { type: "string" },
+      subtitle: { type: "string" },
+      stance: {
+        type: "string",
+        enum: [
+          "pro_impeachment",
+          "anti_impeachment",
+          "third_position",
+          "media_framing",
+        ],
+      },
+      stanceLabel: { type: "string" },
+      summary: { type: "string" },
+      coveredIssues: {
+        type: "array",
+        items: { type: "string", enum: ["I1", "I2", "I3", "I4", "I5", "I6"] },
+      },
+      omittedIssues: {
+        type: "array",
+        items: { type: "string", enum: ["I1", "I2", "I3", "I4", "I5", "I6"] },
+      },
+      dynamicIssues: {
+        type: "array",
+        items: {
+          type: "object",
+          required: [
+            "id",
+            "shortTitle",
+            "title",
+            "covered",
+            "proClaim",
+            "antiRebuttal",
+            "constitutionalCore",
+          ],
+          properties: {
+            id: { type: "string" },
+            shortTitle: { type: "string" },
+            title: { type: "string" },
+            covered: { type: "boolean" },
+            proClaim: { type: "string" },
+            antiRebuttal: { type: "string" },
+            constitutionalCore: { type: "string" },
+          },
+        },
+      },
+      relevantLaws: {
+        type: "array",
+        items: {
+          type: "object",
+          required: ["code", "title", "tensionNote"],
+          properties: {
+            code: { type: "string" },
+            title: { type: "string" },
+            fullText: { type: "string" },
+            tensionNote: { type: "string" },
+          },
+        },
+      },
+      overallBlindspotNote: { type: "string" },
+      focusProfile: {
+        type: "object",
+        required: [
+          "p1Impeachment",
+          "p2Control",
+          "p1Independence",
+          "p2Deliberation",
+        ],
+        properties: {
+          p1Impeachment: { type: "number" },
+          p2Control: { type: "number" },
+          p1Independence: { type: "number" },
+          p2Deliberation: { type: "number" },
+        },
+      },
+      logicFlow: {
+        type: "array",
+        items: {
+          type: "object",
+          required: ["id", "stageLabel", "headline", "detail", "status"],
+          properties: {
+            id: { type: "string" },
+            stageLabel: { type: "string" },
+            headline: { type: "string" },
+            detail: { type: "string" },
+            status: { type: "string", enum: ["solid", "fractured", "detour"] },
+            fractureLabel: { type: "string" },
+            droppedUnderBridge: { type: "string" },
+            linkedParagraphId: { type: "string" },
+          },
+        },
+      },
+      paragraphs: {
+        type: "array",
+        items: {
+          type: "object",
+          required: [
+            "id",
+            "order",
+            "label",
+            "excerpt",
+            "validStartingPoint",
+            "addressedIssues",
+            "fallacyIds",
+            "fallacyAnalysis",
+            "principle1Omission",
+            "principle2Omission",
+            "counterViewpoints",
+          ],
+          properties: {
+            id: { type: "string" },
+            order: { type: "number" },
+            label: { type: "string" },
+            excerpt: { type: "string" },
+            highlightSpan: { type: "string" },
+            validStartingPoint: { type: "string" },
+            addressedIssues: { type: "array", items: { type: "string" } },
+            fallacyIds: {
+              type: "array",
+              items: {
+                type: "string",
+                enum: [
+                  "red_herring",
+                  "straw_man",
+                  "equivocation",
+                  "begging_question",
+                  "appeal_to_motive",
+                  "overgeneralization",
+                  "slippery_slope",
+                  "ad_populum",
+                  "false_dilemma",
+                ],
+              },
+            },
+            fallacyAnalysis: { type: "string" },
+            principle1Omission: {
+              type: "object",
+              required: ["missingArticles", "explanation"],
+              properties: {
+                missingArticles: { type: "array", items: { type: "string" } },
+                explanation: { type: "string" },
+              },
+            },
+            principle2Omission: {
+              type: "object",
+              required: ["missingValues", "explanation"],
+              properties: {
+                missingValues: { type: "array", items: { type: "string" } },
+                explanation: { type: "string" },
+              },
+            },
+            counterViewpoints: {
+              type: "array",
+              items: {
+                type: "object",
+                required: ["attribution", "summary"],
+                properties: {
+                  attribution: { type: "string" },
+                  summary: { type: "string" },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
   },
-  "logicFlow": [
-    {
-      "id": "ai-f1",
-      "stageLabel": "1. 출발 전제",
-      "headline": "25자 이내의 짧고 선명한 핵심 명제",
-      "detail": "1~2문장 중립 설명",
-      "status": "solid" | "fractured" | "detour",
-      "fractureLabel": "오류나 비약이 있을 때만 예: ⚡ 애매어의 오류",
-      "droppedUnderBridge": "이 단계에서 생략된 법조문이나 반론(있을 때만, 45자 이내)",
-      "linkedParagraphId": "ai-p1"
-    }
-  ],
-  "paragraphs": [
-    {
-      "id": "ai-p1",
-      "order": 1,
-      "label": "문단 소제목",
-      "excerpt": "입력된 원문 문단 그대로",
-      "highlightSpan": "오류나 비약이 두드러진 원문 내 정확한 부분 문자열(없으면 빈 문자열)",
-      "validStartingPoint": "강철인간화: 이 문단이 의지하는 합당한 법리·민주주의 출발점 1문장",
-      "addressedIssues": ["I1"],
-      "fallacyIds": ["equivocation"],
-      "fallacyAnalysis": "정확히 어느 지점에서 논리적 비약·생략·프레이밍이 발생하는지 중립적 분석",
-      "principle1Omission": {
-        "missingArticles": ["헌법 제65조", "헌법 제103조"],
-        "explanation": "헌법과 법률 관점에서 이 문단이 생략한 법조문·법리·사실관계"
-      },
-      "principle2Omission": {
-        "missingValues": ["숙의 민주주의"],
-        "explanation": "민주주의 가치 관점에서 이 문단이 생략한 가치 긴장"
-      },
-      "counterViewpoints": [
-        {
-          "attribution": "상대 측 또는 제3입장 주체 명시",
-          "summary": "이 문단에 대해 제기되는 핵심 반론"
-        }
-      ]
-    }
-  ]
-}`;
-
-function extractJsonObject(raw: string): string {
-  const trimmed = raw.trim();
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(trimmed);
-  const candidate = fenced ? fenced[1].trim() : trimmed;
-  const firstBrace = candidate.indexOf("{");
-  const lastBrace = candidate.lastIndexOf("}");
-  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-    return candidate.slice(firstBrace, lastBrace + 1);
-  }
-  return candidate;
-}
+};
 
 async function callClaudeModel(
   model: string,
@@ -146,8 +249,10 @@ async function callClaudeModel(
     },
     body: JSON.stringify({
       model,
-      max_tokens: 4096,
+      max_tokens: 8192,
       system: SYSTEM_INSTRUCTION,
+      tools: [ANALYSIS_TOOL],
+      tool_choice: { type: "tool", name: "submit_blindspot_analysis" },
       messages: [
         {
           role: "user",
@@ -202,7 +307,7 @@ export async function POST(request: NextRequest) {
 
     const userPrompt = `${
       body.title ? `제목: ${body.title}\n\n` : ""
-    }아래 뉴스 기사 또는 시국선언문을 우열 없는 양대 기준(민주주의가 지향하는 가치 · 헌법과 법률)으로 1:1 문단 대조 분석하고, 요청된 순수 JSON 객체만 출력해 주세요:\n\n${text.slice(
+    }아래 뉴스 기사 또는 시국선언문을 우열 없는 양대 기준(민주주의가 지향하는 가치 · 헌법과 법률)으로 1:1 문단 대조 분석하고, submit_blindspot_analysis 도구로 결과를 제출해 주세요:\n\n${text.slice(
       0,
       8000
     )}`;
@@ -246,21 +351,28 @@ export async function POST(request: NextRequest) {
     }
 
     const data = (await finalRes.json()) as {
-      content?: Array<{ type?: string; text?: string }>;
+      content?: Array<{
+        type?: string;
+        name?: string;
+        input?: Record<string, unknown>;
+      }>;
     };
-    const rawText = data?.content
-      ?.filter((block) => block.type === "text" && typeof block.text === "string")
-      .map((block) => block.text)
-      .join("\n");
 
-    if (!rawText) {
+    const toolBlock = data?.content?.find(
+      (block) =>
+        block.type === "tool_use" &&
+        block.name === "submit_blindspot_analysis" &&
+        block.input
+    );
+
+    if (!toolBlock?.input) {
       return NextResponse.json(
-        { error: "Claude 응답에서 텍스트 결과를 추출하지 못했습니다." },
+        { error: "Claude 응답에서 구조화된 분석 결과를 추출하지 못했습니다." },
         { status: 502 }
       );
     }
 
-    const parsed = JSON.parse(extractJsonObject(rawText));
+    const parsed = toolBlock.input as Partial<CuratedDocument>;
 
     const normalized: CuratedDocument = {
       id: "custom-ai-result",
