@@ -1389,7 +1389,7 @@ export default function VisualXrayStage() {
                         <div className="rounded-sm border border-[#c1d6ca] bg-[#f2f7f4] p-3.5 leading-relaxed">
                           <div className="flex items-center gap-1.5 font-bold text-[#264b3c]">
                             <CheckCircle2 className="h-4 w-4 shrink-0" />
-                            <span>인정할 출발점 (강철인간화)</span>
+                            <span>타당한 출발점 · 문제의식</span>
                           </div>
                           <p className="mt-1 text-[#213b30]">
                             {para.validStartingPoint}
