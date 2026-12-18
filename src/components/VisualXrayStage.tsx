@@ -838,7 +838,7 @@ export default function VisualXrayStage() {
                   ].map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-sm border border-[#e3c3b8] bg-[#fbf3ef] px-2.5 py-1.5 text-[#8d311b]"
+                      className="whitespace-nowrap rounded-sm border border-[#e3c3b8] bg-[#fbf3ef] px-2.5 py-1.5 text-[#8d311b]"
                     >
                       {tag}
                     </span>
@@ -855,7 +855,7 @@ export default function VisualXrayStage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-between p-5 text-center">
+              <div className="flex flex-1 flex-col justify-between px-4 py-5 text-center">
                 <div>
                   <span className="font-mono text-xs font-bold tracking-wider text-[#243b53]">
                     BLINDSPOT · 빈칸 체크
@@ -865,7 +865,7 @@ export default function VisualXrayStage() {
                   </h3>
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold sm:grid-cols-3 sm:text-sm">
+                <div className="mt-4 grid grid-cols-3 gap-1.5 text-xs font-semibold md:grid-cols-2 lg:grid-cols-3 lg:text-[13px]">
                   {[
                     { label: "계엄", on: true },
                     { label: "선거법", on: true },
@@ -876,13 +876,16 @@ export default function VisualXrayStage() {
                   ].map((item) => (
                     <span
                       key={item.label}
-                      className={`rounded-sm border px-2 py-1.5 ${
+                      className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-sm border px-1.5 py-1.5 tracking-tight ${
                         item.on
                           ? "border-[#1a1917] bg-[#1a1917] text-[#fdfbf7]"
                           : "border-dashed border-[#c7755e] bg-[#fbf0ec] text-[#9b3d26]"
                       }`}
                     >
-                      {item.on ? "●" : "○"} {item.label}
+                      <span className="text-[11px] leading-none">
+                        {item.on ? "●" : "○"}
+                      </span>
+                      <span>{item.label}</span>
                     </span>
                   ))}
                 </div>
