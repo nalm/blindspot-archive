@@ -495,7 +495,7 @@ export default function VisualXrayStage() {
       activeDoc?.overallBlindspotNote
         ? `• 종합 사각지대: ${activeDoc.overallBlindspotNote}`
         : "",
-      `— https://blindspot-archive.vercel.app`,
+      `— https://impeach.nalm.info`,
     ].filter(Boolean);
 
     try {
