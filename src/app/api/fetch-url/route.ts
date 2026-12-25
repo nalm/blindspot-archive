@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getSessionFromRequest } from "@/lib/auth";
 
 function isDisallowedHost(hostname: string): boolean {
   const lower = hostname.toLowerCase();
@@ -122,6 +123,17 @@ function extractArticleFromHtml(html: string): {
 
 export async function POST(request: NextRequest) {
   try {
+    const sessionUser = getSessionFromRequest(request);
+    if (!sessionUser) {
+      return NextResponse.json(
+        {
+          error: "‘빈틈 비추기’ URL 불러오기는 Google 로그인 후 이용할 수 있습니다.",
+          code: "AUTH_REQUIRED",
+        },
+        { status: 401 }
+      );
+    }
+
     const body = (await request.json()) as { url?: string };
     const rawUrl = body.url?.trim();
     if (!rawUrl) {

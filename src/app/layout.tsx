@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { IBM_Plex_Mono, Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
+import { AuthProvider } from "@/components/AuthProvider";
 import HeaderNav from "@/components/HeaderNav";
 import { CURATED_DOCUMENTS } from "@/data/documents";
 import { SITE_URL, shareImage } from "@/lib/site";
@@ -59,8 +60,10 @@ export default function RootLayout({
       className={`${notoSansKr.variable} ${notoSerifKr.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#f6f3ec] text-[#1a1917]">
-        <HeaderNav />
-        <main className="flex-1">{children}</main>
+        <AuthProvider>
+          <HeaderNav />
+          <main className="flex-1">{children}</main>
+        </AuthProvider>
         <footer className="mt-16 border-t border-[#d8d0bf] bg-[#efeae0] py-8 text-xs text-[#5d574d]">
           <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <div>

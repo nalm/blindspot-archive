@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getSessionFromRequest } from "@/lib/auth";
 import { CuratedDocument, FallacyId, IssueId } from "@/types/archive";
 
 export const maxDuration = 180;
@@ -378,6 +379,17 @@ async function callClaudeModel(
 
 export async function POST(request: NextRequest) {
   try {
+    const sessionUser = getSessionFromRequest(request);
+    if (!sessionUser) {
+      return NextResponse.json(
+        {
+          error: "‘빈틈 비추기’ AI 정밀 분석은 Google 로그인 후 이용할 수 있습니다.",
+          code: "AUTH_REQUIRED",
+        },
+        { status: 401 }
+      );
+    }
+
     const body = (await request.json()) as {
       text?: string;
       title?: string;

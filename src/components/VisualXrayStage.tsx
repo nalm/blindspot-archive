@@ -16,6 +16,7 @@ import {
   KeyRound,
   Layers,
   Link2,
+  Lock,
   MessageSquareQuote,
   RefreshCw,
   RotateCcw,
@@ -41,6 +42,7 @@ import BalanceRadarSvg from "@/components/BalanceRadarSvg";
 import MissingSlotsBar from "@/components/MissingSlotsBar";
 import DynamicSlotsBar from "@/components/DynamicSlotsBar";
 import ScanningInterstitial from "@/components/ScanningInterstitial";
+import { GoogleLogoIcon, useAuth } from "@/components/AuthProvider";
 
 type InputMode = "url" | "text";
 type DrawerKey = "sentences" | "omitted" | "compare" | "laws" | null;
@@ -89,7 +91,18 @@ interface RecentHistoryItem {
 
 const ACTIVE_STORAGE_KEY = "blindspot_active_state_v1";
 const HISTORY_STORAGE_KEY = "blindspot_recent_history_v1";
+const PENDING_DRAFT_KEY = "blindspot_pending_draft_v1";
 const MAX_HISTORY_ITEMS = 5;
+
+const AUTH_ERROR_MESSAGES: Record<string, string> = {
+  not_configured:
+    "서버에 Google OAuth 환경변수(GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET)가 아직 등록되지 않았습니다.",
+  cancelled: "Google 로그인이 취소되었습니다.",
+  invalid_state: "로그인 보안 검증이 만료되었습니다. 다시 시도해 주세요.",
+  token_exchange_failed: "Google 인증 토큰 교환에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+  userinfo_failed: "Google 계정 정보를 불러오지 못했습니다. 다시 시도해 주세요.",
+  oauth_failed: "Google 로그인 처리 중 오류가 발생했습니다. 다시 시도해 주세요.",
+};
 
 const QUICK_EXAMPLES = [
   { id: "doc-assembly-impeachment", label: "국회 탄핵소추안", tag: "찬성" },
@@ -114,6 +127,14 @@ function renderHighlightedExcerpt(excerpt: string, highlightSpan?: string) {
 }
 
 export default function VisualXrayStage() {
+  const {
+    user: authUser,
+    loading: authLoading,
+    oauthConfigured,
+    refresh: refreshAuth,
+    startGoogleLogin,
+  } = useAuth();
+
   const [inputMode, setInputMode] = useState<InputMode>("url");
   const [urlInput, setUrlInput] = useState("");
   const [textInput, setTextInput] = useState("");
@@ -158,6 +179,36 @@ export default function VisualXrayStage() {
         if (Array.isArray(parsedHistory)) {
           setRecentHistory(parsedHistory.slice(0, MAX_HISTORY_ITEMS));
         }
+      }
+
+      // Restore draft saved prior to Google Login redirect
+      const savedDraft = window.sessionStorage.getItem(PENDING_DRAFT_KEY);
+      if (savedDraft) {
+        const draft = JSON.parse(savedDraft) as {
+          inputMode?: InputMode;
+          urlInput?: string;
+          textInput?: string;
+        };
+        if (draft.inputMode === "url" || draft.inputMode === "text") {
+          setInputMode(draft.inputMode);
+        }
+        if (draft.urlInput) setUrlInput(draft.urlInput);
+        if (draft.textInput) setTextInput(draft.textInput);
+        window.sessionStorage.removeItem(PENDING_DRAFT_KEY);
+      }
+
+      // Surface any OAuth callback error clearly and clean query string
+      const params = new URLSearchParams(window.location.search);
+      const authErrorCode = params.get("authError");
+      if (authErrorCode) {
+        setInputError(
+          AUTH_ERROR_MESSAGES[authErrorCode] || AUTH_ERROR_MESSAGES.oauth_failed
+        );
+        params.delete("authError");
+        const nextUrl = `${window.location.pathname}${
+          params.toString() ? `?${params.toString()}` : ""
+        }${window.location.hash}`;
+        window.history.replaceState({}, "", nextUrl);
       }
     } catch {
       // Ignore storage parsing errors
@@ -227,6 +278,18 @@ export default function VisualXrayStage() {
     });
   }
 
+  function saveDraftAndLogin() {
+    try {
+      window.sessionStorage.setItem(
+        PENDING_DRAFT_KEY,
+        JSON.stringify({ inputMode, urlInput, textInput })
+      );
+    } catch {
+      // Ignore storage errors
+    }
+    startGoogleLogin("/");
+  }
+
   function cancelOngoingScan() {
     abortRef.current?.abort();
     abortRef.current = null;
@@ -263,6 +326,15 @@ export default function VisualXrayStage() {
         }),
       });
       const data = await res.json();
+
+      if (res.status === 401) {
+        void refreshAuth();
+        setScanPhase("idle");
+        setInputError(
+          "‘빈틈 비추기’ AI 분석은 Google 로그인 후 이용할 수 있습니다."
+        );
+        return;
+      }
 
       if (!res.ok || !data.document) {
         setFailedScan({
@@ -311,6 +383,11 @@ export default function VisualXrayStage() {
     const trimmed = urlInput.trim();
     if (!trimmed) return;
 
+    if (!authLoading && !authUser) {
+      saveDraftAndLogin();
+      return;
+    }
+
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -328,6 +405,15 @@ export default function VisualXrayStage() {
         body: JSON.stringify({ url: trimmed }),
       });
       const data = await res.json();
+
+      if (res.status === 401) {
+        void refreshAuth();
+        setScanPhase("idle");
+        setInputError(
+          "‘빈틈 비추기’ URL 불러오기는 Google 로그인 후 이용할 수 있습니다."
+        );
+        return;
+      }
 
       if (!res.ok) {
         setScanPhase("idle");
@@ -361,6 +447,12 @@ export default function VisualXrayStage() {
       setInputError("분석할 기사나 시국선언문 내용을 30자 이상 입력해 주세요.");
       return;
     }
+
+    if (!authLoading && !authUser) {
+      saveDraftAndLogin();
+      return;
+    }
+
     setInputError(null);
     const firstLine = trimmed.split(/\n/)[0].slice(0, 48);
     const derivedTitle =
@@ -666,8 +758,16 @@ export default function VisualXrayStage() {
                   disabled={!urlInput.trim()}
                   className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#9b3d26] px-5 py-3 text-base font-semibold text-[#fdfbf7] transition-colors hover:bg-[#7d2e1b] disabled:cursor-not-allowed disabled:opacity-45"
                 >
-                  <ScanEye className="h-4 w-4" />
-                  <span>빈틈 비추기</span>
+                  {!authLoading && !authUser ? (
+                    <Lock className="h-4 w-4" />
+                  ) : (
+                    <ScanEye className="h-4 w-4" />
+                  )}
+                  <span>
+                    {!authLoading && !authUser
+                      ? "로그인 후 빈틈 비추기"
+                      : "빈틈 비추기"}
+                  </span>
                 </button>
               </form>
             ) : (
@@ -685,11 +785,43 @@ export default function VisualXrayStage() {
                     disabled={!textInput.trim()}
                     className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#9b3d26] px-5 py-3 text-base font-semibold text-[#fdfbf7] transition-colors hover:bg-[#7d2e1b] disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
                   >
-                    <ScanEye className="h-4 w-4" />
-                    <span>빈틈 비추기</span>
+                    {!authLoading && !authUser ? (
+                      <Lock className="h-4 w-4" />
+                    ) : (
+                      <ScanEye className="h-4 w-4" />
+                    )}
+                    <span>
+                      {!authLoading && !authUser
+                        ? "로그인 후 빈틈 비추기"
+                        : "빈틈 비추기"}
+                    </span>
                   </button>
                 </div>
               </form>
+            )}
+
+            {!authLoading && !authUser && (
+              <div className="mt-3.5 flex flex-col gap-2.5 rounded-sm border border-[#d6cebc] bg-[#f6f3ec] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-2 text-xs leading-relaxed text-[#4a453c] sm:items-center sm:text-sm">
+                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#243b53] sm:mt-0" />
+                  <span>
+                    AI <strong className="text-[#1a1917]">빈틈 비추기</strong>는
+                    Google 로그인 후 이용할 수 있습니다.{" "}
+                    <span className="text-[#6e675c]">
+                      (아래 바로 체험·아카이브는 비로그인 열람 가능)
+                    </span>
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={saveDraftAndLogin}
+                  disabled={!oauthConfigured}
+                  className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-sm border border-[#c7bfb0] bg-[#ffffff] px-3.5 py-2 text-xs font-semibold text-[#1a1917] shadow-2xs transition-colors hover:border-[#8e8575] hover:bg-[#faf8f3] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+                >
+                  <GoogleLogoIcon className="h-4 w-4 shrink-0" />
+                  <span>Google로 로그인</span>
+                </button>
+              </div>
             )}
 
             {inputError && (
@@ -1027,15 +1159,19 @@ export default function VisualXrayStage() {
             </div>
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                if (!authLoading && !authUser) {
+                  startGoogleLogin("/");
+                  return;
+                }
                 void executeAiAnalysis({
                   title: inspection.title,
                   sourceLabel: inspection.sourceLabel,
                   sourceUrl: inspection.sourceUrl,
                   rawText: inspection.rawText!,
                   modelToUse: selectedModel,
-                })
-              }
+                });
+              }}
               className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#243b53] px-4 py-2.5 text-sm font-semibold text-[#fdfbf7] hover:bg-[#1a2b3c]"
             >
               <RefreshCw className="h-4 w-4" />
