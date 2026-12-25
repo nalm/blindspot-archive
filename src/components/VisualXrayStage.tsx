@@ -11,11 +11,14 @@ import {
   ChevronUp,
   Clock,
   Copy,
+  FileDown,
   FileText,
   Globe,
+  ImageDown,
   KeyRound,
   Layers,
   Link2,
+  Loader2,
   Lock,
   MessageSquareQuote,
   RefreshCw,
@@ -42,7 +45,9 @@ import BalanceRadarSvg from "@/components/BalanceRadarSvg";
 import MissingSlotsBar from "@/components/MissingSlotsBar";
 import DynamicSlotsBar from "@/components/DynamicSlotsBar";
 import ScanningInterstitial from "@/components/ScanningInterstitial";
+import ExportSummaryCard from "@/components/ExportSummaryCard";
 import { GoogleLogoIcon, useAuth } from "@/components/AuthProvider";
+import { downloadSummaryPdf, downloadSummaryPng } from "@/lib/exportReport";
 
 type InputMode = "url" | "text";
 type DrawerKey = "sentences" | "omitted" | "compare" | "laws" | null;
@@ -155,6 +160,14 @@ export default function VisualXrayStage() {
   const [showModelPopover, setShowModelPopover] = useState(false);
   const [customApiKey, setCustomApiKey] = useState("");
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [exportingFormat, setExportingFormat] = useState<"png" | "pdf" | null>(
+    null
+  );
+  const [exportedFormat, setExportedFormat] = useState<"png" | "pdf" | null>(
+    null
+  );
+  const [exportError, setExportError] = useState<string | null>(null);
+  const exportCardRef = useRef<HTMLDivElement | null>(null);
 
   // Restore active inspection & recent history across page navigation
   useEffect(() => {
@@ -596,6 +609,27 @@ export default function VisualXrayStage() {
       setTimeout(() => setCopiedSummary(false), 2400);
     } catch {
       // Clipboard blocked fallback ignored silently
+    }
+  }
+
+  async function handleExport(format: "png" | "pdf") {
+    if (!inspection || !exportCardRef.current || exportingFormat) return;
+    setExportingFormat(format);
+    setExportError(null);
+    try {
+      if (format === "png") {
+        await downloadSummaryPng(exportCardRef.current, inspection.title);
+      } else {
+        await downloadSummaryPdf(exportCardRef.current, inspection.title);
+      }
+      setExportedFormat(format);
+      setTimeout(() => setExportedFormat(null), 2400);
+    } catch {
+      setExportError(
+        `${format === "png" ? "이미지(PNG)" : "PDF"} 내보내기 중 오류가 발생했습니다. 다시 시도해 주세요.`
+      );
+    } finally {
+      setExportingFormat(null);
     }
   }
 
@@ -1087,6 +1121,50 @@ export default function VisualXrayStage() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              disabled={exportingFormat !== null}
+              onClick={() => void handleExport("png")}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#c1d6ca] bg-[#eef5f1] px-3 py-2 text-xs font-semibold text-[#204234] transition-colors hover:bg-[#dfece5] disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+            >
+              {exportingFormat === "png" ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : exportedFormat === "png" ? (
+                <Check className="h-4 w-4 text-[#264b3c]" />
+              ) : (
+                <ImageDown className="h-4 w-4" />
+              )}
+              <span>
+                {exportingFormat === "png"
+                  ? "생성 중…"
+                  : exportedFormat === "png"
+                    ? "PNG 저장됨"
+                    : "이미지(PNG)"}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              disabled={exportingFormat !== null}
+              onClick={() => void handleExport("pdf")}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#e3c3b8] bg-[#fbf3ef] px-3 py-2 text-xs font-semibold text-[#8d311b] transition-colors hover:bg-[#f5e3dc] disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+            >
+              {exportingFormat === "pdf" ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : exportedFormat === "pdf" ? (
+                <Check className="h-4 w-4 text-[#264b3c]" />
+              ) : (
+                <FileDown className="h-4 w-4" />
+              )}
+              <span>
+                {exportingFormat === "pdf"
+                  ? "생성 중…"
+                  : exportedFormat === "pdf"
+                    ? "PDF 저장됨"
+                    : "PDF 저장"}
+              </span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => void handleCopySummary()}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-[#243b53] bg-[#ebf0f5] px-3 py-2 text-xs font-semibold text-[#243b53] transition-colors hover:bg-[#dce6ef] sm:text-sm"
             >
@@ -1179,9 +1257,47 @@ export default function VisualXrayStage() {
             </button>
           </div>
         )}
+        {exportError && (
+          <div className="mt-3 rounded-sm border border-[#e3b7a8] bg-[#fbf0ec] px-3.5 py-2.5 text-xs font-medium text-[#8d311b]">
+            {exportError}
+          </div>
+        )}
       </div>
 
-      {/* 3-GAUGE AT-A-GLANCE VISUAL STRIP */}
+      {/* Offscreen 1200px Landscape Summary Card for Crisp PNG / A4 PDF Export */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-[-10000px] z-[-1]"
+      >
+        <ExportSummaryCard
+          ref={exportCardRef}
+          title={inspection.title}
+          sourceLabel={inspection.sourceLabel}
+          sourceUrl={inspection.sourceUrl}
+          topicLabel={activeDoc?.topicLabel}
+          usedAiModel={inspection.usedAiModel}
+          isLocalFallback={inspection.kind === "local_fallback"}
+          isGeneralTopic={isGeneralTopic}
+          fractureCount={fractureCount}
+          omittedCount={omittedCount}
+          totalIssuesCount={totalIssuesCount}
+          activeCovered={activeCovered}
+          dynamicIssues={dynamicIssues}
+          blindAxisNames={blindAxisNames}
+          logicFlow={activeFlow}
+          overallBlindspotNote={activeDoc?.overallBlindspotNote}
+          focusProfile={activeProfile}
+          compareProfile={compareDoc?.focusProfile}
+          compareLabel={
+            compareDoc
+              ? compareDoc.title.length > 20
+                ? `${compareDoc.title.slice(0, 20)}…`
+                : compareDoc.title
+              : undefined
+          }
+          dateLabel={activeDoc?.date}
+        />
+      </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <button
           type="button"
